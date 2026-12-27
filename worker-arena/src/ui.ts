@@ -5,7 +5,6 @@ export interface UiEngineOption {
   label: string;
   shortLabel: string;
   accent: string;
-  bundleNote: string;
   available: boolean;
 }
 
@@ -39,22 +38,29 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     )
     .join("");
 
+  const barsHtml = opts.engines
+    .map(
+      (e) => `
+      <div class="bar-row" id="barrow-${e.id}" style="--eng: ${e.accent};">
+        <div class="bar-head">
+          <span class="bar-label"><span class="dot"></span>${e.label}</span>
+          <span class="bar-value" id="barval-${e.id}">Waiting…</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="barfill-${e.id}"></div>
+        </div>
+      </div>`,
+    )
+    .join("");
+
   const headersHtml = opts.engines
     .map(
       (e) => `
       <div class="col-header" id="hdr-${e.id}" style="--eng: ${e.accent};">
-        <div class="col-title-row">
-          <span class="dot"></span>
-          <span class="col-title">${e.label}</span>
-          <span class="col-bundle">${e.bundleNote}</span>
-          <span class="pill neutral" id="status-${e.id}">Waiting</span>
-        </div>
-        <div class="col-metrics" id="metrics-${e.id}">
-          <div class="metric"><span class="k">Edge RTT</span><span class="v">—</span></div>
-          <div class="metric"><span class="k">Pages</span><span class="v">—</span></div>
-          <div class="metric"><span class="k">SVG</span><span class="v">—</span></div>
-          <div class="metric"><span class="k">SHA-256</span><span class="v">—</span></div>
-        </div>
+        <span class="dot"></span>
+        <span class="col-title">${e.label}</span>
+        <span class="col-sha" id="sha-${e.id}"></span>
+        <span class="pill neutral" id="status-${e.id}">Waiting</span>
       </div>`,
     )
     .join("");
@@ -111,7 +117,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    padding: 9px 16px;
+    padding: 8px 16px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
@@ -168,10 +174,11 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     color: var(--ink);
     padding: 5px 10px;
     cursor: pointer;
-    transition: background 120ms ease, border-color 120ms ease;
+    transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
   }
 
   select:hover, button:hover { border-color: #78716c; }
+  button:active { transform: scale(0.98); }
 
   button.primary {
     background: var(--ink);
@@ -186,33 +193,26 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   button.primary:hover { background: #27272a; }
   button.primary:disabled { opacity: 0.6; cursor: progress; }
 
-  .spacer { flex: 1; }
-
-  .verdict {
+  button.results-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
-  .verdict-speed {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #fff;
+  button.results-pill:hover {
+    background: #e4e1d9;
   }
 
-  .verdict-parity {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--ink-muted);
-  }
-
-  .verdict-parity.ok { color: var(--ok); }
-  .verdict-parity.bad { color: var(--err); }
+  .spacer { flex: 1; }
 
   .repo-link {
     font-size: 11.5px;
@@ -223,6 +223,197 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   }
 
   .repo-link:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Centered Race & Timing Bar-Chart Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 1;
+    transition: opacity 160ms ease;
+  }
+
+  .modal-backdrop.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-variant-numeric: tabular-nums;
+    transform: translateY(0) scale(1);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .modal-backdrop.hidden .modal-card {
+    transform: translateY(8px) scale(0.98);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .modal-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+  }
+
+  .modal-close-x {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .modal-close-x:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .bar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .bar-row.winner .bar-label {
+    font-weight: 700;
+  }
+
+  .bar-value {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .bar-row.running .bar-value {
+    color: var(--ink-muted);
+  }
+
+  .bar-row.winner .bar-value {
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .bar-row.failed .bar-value {
+    color: var(--err);
+  }
+
+  .bar-track {
+    height: 22px;
+    background: #eceae4;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--eng);
+    border-radius: 6px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .bar-row.running .bar-fill {
+    opacity: 0.45;
+  }
+
+  .bar-row.failed .bar-fill {
+    background: var(--err);
+    opacity: 0.35;
+  }
+
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .verdict-parity {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .verdict-parity.ok { color: var(--ok); }
+  .verdict-parity.bad { color: var(--err); }
+
+  .verdict-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
   /* Single native compositor-thread scroller across all 3 columns */
   .stage-scroll {
@@ -248,11 +439,10 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   .col-header {
     background: var(--surface);
     border-top: 3px solid var(--eng);
-    padding: 8px 12px;
+    padding: 6px 12px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-variant-numeric: tabular-nums;
+    align-items: center;
+    gap: 7px;
     min-width: 0;
   }
 
@@ -268,16 +458,9 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     background: #fef2f2;
   }
 
-  .col-title-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-
   .dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--eng);
     flex-shrink: 0;
@@ -285,45 +468,16 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .col-title {
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
 
-  .col-bundle {
+  .col-sha {
     font-family: var(--mono);
     font-size: 10.5px;
     color: var(--ink-muted);
     margin-right: auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .col-metrics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .metric {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-  }
-
-  .metric .k {
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ink-muted);
-  }
-
-  .metric .v {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
     white-space: nowrap;
   }
 
@@ -455,8 +609,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   @keyframes spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 960px) {
-    .col-bundle { display: none; }
-    .col-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .col-sha { display: none; }
     .page-cell { padding: 8px 6px 2px; }
   }
 </style>
@@ -475,14 +628,13 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
         <select id="preset">${presetOptionsHtml}</select>
       </div>
 
-      <button id="rerun-btn" class="primary" type="button">Re-run</button>
+      <button id="rerun-btn" class="primary" type="button">Compile</button>
 
       <span class="spacer"></span>
 
-      <div class="verdict" aria-live="polite">
-        <span class="verdict-speed" id="verdict-speed">Running…</span>
-        <span class="verdict-parity" id="verdict-parity">0/3 finished</span>
-      </div>
+      <button id="open-results-btn" class="results-pill" type="button" title="Show timing bar chart">
+        <span id="pill-summary">Compiling…</span>
+      </button>
 
       <a class="repo-link" href="https://github.com/jmorrell/typst-workers-bench" target="_blank" rel="noopener">Benchmarks ↗</a>
     </div>
@@ -495,8 +647,36 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   </div>
 </div>
 
+<!-- Centered Compile Progress & Timing Bar Chart Modal -->
+<div class="modal-backdrop" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="modal-title">Compiling on Cloudflare Edge…</h2>
+        <div class="modal-sub" id="modal-sub">Waiting for Rust, Blood, and MoonBit</div>
+      </div>
+      <button class="modal-close-x" id="modal-close-x" type="button" aria-label="Close">×</button>
+    </div>
+
+    <div class="bar-chart">${barsHtml}
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-verdict">
+        <span class="verdict-parity" id="verdict-parity">0/3 finished</span>
+        <span class="verdict-meta" id="verdict-meta">Edge compile RTT (TTFB)</span>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-rerun-btn" type="button">Re-run</button>
+        <button id="modal-view-btn" class="primary" type="button">View Output</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const BOOTSTRAP = ${bootstrap};
+const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Inline Web Worker: splits a Typst merged SVG off the main thread into
 // individual per-page SVGs with subsetted <defs>, avoiding 113k-node Blink stalls.
@@ -664,22 +844,33 @@ function splitSvgOffThread(buf) {
 const els = {
   preset: document.getElementById("preset"),
   rerunBtn: document.getElementById("rerun-btn"),
-  verdictSpeed: document.getElementById("verdict-speed"),
+  openResultsBtn: document.getElementById("open-results-btn"),
+  pillSummary: document.getElementById("pill-summary"),
+  modal: document.getElementById("results-modal"),
+  modalTitle: document.getElementById("modal-title"),
+  modalSub: document.getElementById("modal-sub"),
+  modalCloseX: document.getElementById("modal-close-x"),
+  modalRerunBtn: document.getElementById("modal-rerun-btn"),
+  modalViewBtn: document.getElementById("modal-view-btn"),
   verdictParity: document.getElementById("verdict-parity"),
+  verdictMeta: document.getElementById("verdict-meta"),
   stageScroll: document.getElementById("stage-scroll"),
   pagesGrid: document.getElementById("pages-grid"),
   headers: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("hdr-" + e.id)])),
   statuses: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("status-" + e.id)])),
-  metrics: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("metrics-" + e.id)])),
+  shas: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("sha-" + e.id)])),
+  barRows: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barrow-" + e.id)])),
+  barFills: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barfill-" + e.id)])),
+  barVals: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barval-" + e.id)])),
 };
 
 const state = {
   runSeq: 0,
+  runStartTs: 0,
+  barRafId: null,
   controller: null,
   results: new Map(),
-  // Per-engine split page blobs: engineId -> { pageW, pageH, blobs }
   enginePages: new Map(),
-  // Grid cells: key = engineId + ":" + pageIdx -> { card, canvas, placeholder, renderedWidth, state }
   cells: new Map(),
   visibleRows: new Set(),
   pageCount: 0,
@@ -695,12 +886,120 @@ function fmtSize(b) {
   return (b / 1024).toFixed(1) + " KB";
 }
 
+function fmtMs(ms) {
+  if (ms >= 1000) return (ms / 1000).toFixed(2) + " s";
+  return Math.round(ms) + " ms";
+}
+
 function escapeHtml(s) {
   return String(s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function openModal() {
+  els.modal.classList.remove("hidden");
+}
+
+function closeModal() {
+  els.modal.classList.add("hidden");
+}
+
+function updateBarChart(nowTs) {
+  const allDone = state.results.size === BOOTSTRAP.engines.length;
+  const elapsed = Math.max(0, (nowTs ?? performance.now()) - state.runStartTs);
+
+  let maxMs = 0;
+  let fastestId = null;
+  let fastestMs = Infinity;
+  let okCount = 0;
+
+  for (const e of BOOTSTRAP.engines) {
+    const r = state.results.get(e.id);
+    if (r) {
+      const ms = r.ok ? r.effectiveMs : r.ttfbMs;
+      if (ms > maxMs) maxMs = ms;
+      if (r.ok) {
+        okCount++;
+        if (ms < fastestMs) {
+          fastestMs = ms;
+          fastestId = e.id;
+        }
+      }
+    } else if (!REDUCED_MOTION) {
+      if (elapsed > maxMs) maxMs = elapsed;
+    }
+  }
+
+  const scaleMax = allDone ? Math.max(1, maxMs) : Math.max(1200, maxMs * 1.15);
+
+  for (const e of BOOTSTRAP.engines) {
+    const row = els.barRows[e.id];
+    const fill = els.barFills[e.id];
+    const val = els.barVals[e.id];
+    const r = state.results.get(e.id);
+
+    row.classList.remove("running", "winner", "failed");
+
+    if (!r) {
+      row.classList.add("running");
+      if (REDUCED_MOTION) {
+        fill.style.transform = "scaleX(0)";
+        val.textContent = "Compiling…";
+      } else {
+        const frac = Math.min(1, Math.max(0.015, elapsed / scaleMax));
+        fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
+        val.textContent = fmtMs(elapsed) + "…";
+      }
+      continue;
+    }
+
+    if (!r.ok) {
+      row.classList.add("failed");
+      const frac = Math.min(1, Math.max(0.02, r.ttfbMs / scaleMax));
+      fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
+      val.textContent = "HTTP " + r.status + " (" + fmtMs(r.ttfbMs) + ")";
+      continue;
+    }
+
+    const isWinner = allDone && okCount >= 2 && e.id === fastestId;
+    if (isWinner) row.classList.add("winner");
+    const frac = Math.min(1, Math.max(0.02, r.effectiveMs / scaleMax));
+    fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
+    const rel = allDone && !isWinner && fastestMs > 0
+      ? " (" + (r.effectiveMs / fastestMs).toFixed(2) + "×)"
+      : isWinner
+        ? " · fastest ★"
+        : "";
+    val.textContent = fmtMs(r.effectiveMs) + rel;
+  }
+}
+
+function startBarTicker(runSeq) {
+  stopBarTicker();
+  if (REDUCED_MOTION) {
+    updateBarChart();
+    return;
+  }
+  function tick(now) {
+    if (runSeq !== state.runSeq) return;
+    updateBarChart(now);
+    if (state.results.size < BOOTSTRAP.engines.length) {
+      state.barRafId = requestAnimationFrame(tick);
+    } else {
+      state.barRafId = null;
+    }
+  }
+  state.barRafId = requestAnimationFrame(tick);
+}
+
+function stopBarTicker() {
+  if (state.barRafId !== null) {
+    cancelAnimationFrame(state.barRafId);
+    state.barRafId = null;
+  }
 }
 
 function buildSkeletonGrid(pageCount, pageW, pageH) {
@@ -754,7 +1053,7 @@ function buildSkeletonGrid(pageCount, pageW, pageH) {
         canvas,
         placeholder,
         renderedWidth: 0,
-        status: "empty", // empty | rendering | done
+        status: "empty",
       });
     }
 
@@ -763,7 +1062,6 @@ function buildSkeletonGrid(pageCount, pageW, pageH) {
 
   els.pagesGrid.appendChild(frag);
 
-  // Observe rows with generous vertical margin so pages rasterize just ahead of scroll
   state.rowObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -889,27 +1187,22 @@ async function pumpOnePage() {
   } finally {
     URL.revokeObjectURL(blobUrl);
     state.renderBusy = false;
-    // Yield to the next animation frame before rasterizing the next page
     if (runSeq === state.runSeq && pickNextRenderTask()) {
       scheduleRenderPump();
     }
   }
 }
 
-function renderColumnMetrics(engine, r) {
+function renderColumnHeader(engine, r) {
   const hdr = els.headers[engine.id];
-  const metricsEl = els.metrics[engine.id];
   const st = els.statuses[engine.id];
+  const shaEl = els.shas[engine.id];
 
   if (!r.ok) {
     hdr.classList.add("failed");
     st.className = "pill err";
     st.textContent = "HTTP " + r.status;
-    metricsEl.innerHTML =
-      '<div class="metric"><span class="k">Edge RTT</span><span class="v">' + r.ttfbMs.toFixed(0) + ' ms</span></div>' +
-      '<div class="metric"><span class="k">Pages</span><span class="v">—</span></div>' +
-      '<div class="metric"><span class="k">SVG</span><span class="v">—</span></div>' +
-      '<div class="metric"><span class="k">SHA-256</span><span class="v">—</span></div>';
+    shaEl.textContent = "";
     return;
   }
 
@@ -920,21 +1213,8 @@ function renderColumnMetrics(engine, r) {
     st.className = "pill warm";
     st.textContent = "WARM";
   }
-
-  const timeLabel = r.compileMs > 0 ? "Compile" : "Edge RTT";
-  const timeVal = r.compileMs > 0 ? r.compileMs.toFixed(0) + " ms" : r.ttfbMs.toFixed(0) + " ms";
-  const timeTitle =
-    r.compileMs > 0
-      ? "In-isolate compile time (browser TTFB: " + r.ttfbMs.toFixed(0) + " ms)"
-      : "Time to first byte from Cloudflare edge (full compile + 1 RTT, before SVG body download; total: " + r.clientMs.toFixed(0) + " ms)";
-
-  const shaShort = r.sha256 ? r.sha256.slice(0, 8) : "—";
-
-  metricsEl.innerHTML =
-    '<div class="metric" title="' + escapeHtml(timeTitle) + '"><span class="k">' + timeLabel + '</span><span class="v">' + timeVal + '</span></div>' +
-    '<div class="metric"><span class="k">Pages</span><span class="v">' + r.pages + '</span></div>' +
-    '<div class="metric"><span class="k">SVG</span><span class="v">' + fmtSize(r.outBytes) + '</span></div>' +
-    '<div class="metric" title="' + escapeHtml(r.sha256 || "") + '"><span class="k">SHA-256</span><span class="v">' + shaShort + '</span></div>';
+  shaEl.textContent = r.sha256 ? r.sha256.slice(0, 8) : "";
+  shaEl.title = r.sha256 ? "SVG SHA-256: " + r.sha256 : "";
 }
 
 function updateVerdict() {
@@ -948,20 +1228,25 @@ function updateVerdict() {
     if (r && r.ok) okResults.push({ engine: e, r });
   }
 
+  updateBarChart();
+
   if (done < total) {
-    els.verdictSpeed.textContent = "Running… (" + done + "/" + total + ")";
+    els.modalTitle.textContent = "Compiling on Cloudflare Edge…";
+    els.modalSub.textContent = "Waiting for all 3 engines (" + done + "/" + total + " done)";
     els.verdictParity.className = "verdict-parity";
-    els.verdictParity.textContent =
-      okResults.length > 0
-        ? okResults.map((x) => x.engine.shortLabel + " " + x.r.effectiveMs.toFixed(0) + "ms").join(" · ")
-        : "Waiting on edge…";
+    els.verdictParity.textContent = done + "/" + total + " finished";
+    els.pillSummary.textContent = "Compiling (" + done + "/" + total + ")…";
     return;
   }
 
+  stopBarTicker();
+
   if (okResults.length === 0) {
-    els.verdictSpeed.textContent = "All failed";
+    els.modalTitle.textContent = "All 3 compiles failed";
+    els.modalSub.textContent = "Check individual error panes";
     els.verdictParity.className = "verdict-parity bad";
-    els.verdictParity.textContent = "Check error panes";
+    els.verdictParity.textContent = "0/3 succeeded";
+    els.pillSummary.textContent = "Results · 0/3 ok";
     return;
   }
 
@@ -972,27 +1257,37 @@ function updateVerdict() {
   if (okResults.length >= 2) {
     const second = okResults[1];
     const ratio = (second.r.effectiveMs / Math.max(1, fastest.r.effectiveMs)).toFixed(2);
-    els.verdictSpeed.textContent = fastest.engine.label + " fastest (" + ratio + "×)";
+    els.modalTitle.textContent = fastest.engine.label + " finished first (" + ratio + "×)";
   } else {
-    els.verdictSpeed.textContent = fastest.engine.label + " succeeded";
+    els.modalTitle.textContent = fastest.engine.label + " finished";
   }
+
+  const presetMeta = BOOTSTRAP.presets.find((p) => p.id === els.preset.value);
+  els.modalSub.textContent =
+    (presetMeta ? presetMeta.label + " · " : "") + "Edge compile RTT (TTFB, lower is faster)";
+  els.verdictMeta.textContent =
+    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG";
 
   if (okResults.length === total) {
     const hashes = new Set(okResults.map((x) => x.r.sha256).filter(Boolean));
     const pages = new Set(okResults.map((x) => x.r.pages));
     if (hashes.size === 1 && pages.size === 1) {
       els.verdictParity.className = "verdict-parity ok";
-      els.verdictParity.textContent = "3/3 Byte-identical ✓ (" + fastest.r.pages + "p)";
+      els.verdictParity.textContent = "3/3 Byte-identical ✓";
+      els.pillSummary.textContent = "Chart · " + fastest.engine.shortLabel + " " + fmtMs(fastest.r.effectiveMs) + " · 3/3 ✓";
     } else if (pages.size === 1) {
       els.verdictParity.className = "verdict-parity bad";
-      els.verdictParity.textContent = "SVG hash differs (" + fastest.r.pages + "p)";
+      els.verdictParity.textContent = "SVG hash differs";
+      els.pillSummary.textContent = "Chart · Hash differs";
     } else {
       els.verdictParity.className = "verdict-parity bad";
       els.verdictParity.textContent = "Page count mismatch";
+      els.pillSummary.textContent = "Chart · Page mismatch";
     }
   } else {
     els.verdictParity.className = "verdict-parity bad";
     els.verdictParity.textContent = okResults.length + "/" + total + " succeeded";
+    els.pillSummary.textContent = "Chart · " + okResults.length + "/" + total + " ok";
   }
 }
 
@@ -1031,7 +1326,7 @@ async function compileEngine(engine, presetId, runSeq, signal) {
         error: errJson.error || "HTTP " + res.status,
       };
       state.results.set(engine.id, result);
-      renderColumnMetrics(engine, result);
+      renderColumnHeader(engine, result);
       showColumnError(engine, res.status, result.error);
       updateVerdict();
       return;
@@ -1063,10 +1358,9 @@ async function compileEngine(engine, presetId, runSeq, signal) {
     };
 
     state.results.set(engine.id, result);
-    renderColumnMetrics(engine, result);
+    renderColumnHeader(engine, result);
     updateVerdict();
 
-    // Split into per-page SVGs off the main thread so Blink never parses a 113k-node SVG at once
     const split = await splitSvgOffThread(buf);
     if (runSeq !== state.runSeq) return;
 
@@ -1076,7 +1370,6 @@ async function compileEngine(engine, presetId, runSeq, signal) {
     }
 
     if (split.blobs.length !== state.pageCount) {
-      // Rebuild only if actual page count differs from preset metadata
       buildSkeletonGrid(split.blobs.length, split.pageW, split.pageH);
     } else {
       updateGridAspectRatio(split.pageW, split.pageH);
@@ -1088,7 +1381,6 @@ async function compileEngine(engine, presetId, runSeq, signal) {
       blobs: split.blobs,
     });
 
-    // Update page 0 placeholder text while waiting for its 1-frame canvas paint
     const rec0 = state.cells.get(engine.id + ":0");
     if (rec0 && rec0.status === "empty") {
       rec0.placeholder.textContent = "Rendering…";
@@ -1106,7 +1398,7 @@ async function compileEngine(engine, presetId, runSeq, signal) {
       error: err && err.message ? err.message : String(err),
     };
     state.results.set(engine.id, result);
-    renderColumnMetrics(engine, result);
+    renderColumnHeader(engine, result);
     showColumnError(engine, 0, result.error);
     updateVerdict();
   }
@@ -1116,6 +1408,7 @@ async function runAll() {
   if (state.controller) state.controller.abort();
   state.controller = new AbortController();
   const runSeq = ++state.runSeq;
+  state.runStartTs = performance.now();
   state.results.clear();
   state.enginePages.clear();
 
@@ -1124,18 +1417,25 @@ async function runAll() {
   const isA4 = presetId === "04-stress-tables-math";
 
   els.rerunBtn.disabled = true;
-  els.verdictSpeed.textContent = "Running… (0/3)";
+  els.modalRerunBtn.disabled = true;
+  els.modalTitle.textContent = "Compiling on Cloudflare Edge…";
+  els.modalSub.textContent = presetMeta.label + " · Waiting for Rust, Blood, and MoonBit";
   els.verdictParity.className = "verdict-parity";
-  els.verdictParity.textContent = "Dispatching 3 parallel edge compiles…";
+  els.verdictParity.textContent = "0/3 finished";
+  els.verdictMeta.textContent = presetMeta.pages + " pages · Edge compile RTT (TTFB)";
+  els.pillSummary.textContent = "Compiling (0/3)…";
 
   for (const engine of BOOTSTRAP.engines) {
     els.headers[engine.id].classList.remove("winner", "failed");
     els.statuses[engine.id].className = "pill neutral";
     els.statuses[engine.id].textContent = "Compiling…";
+    els.shas[engine.id].textContent = "";
   }
 
+  openModal();
   els.stageScroll.scrollTop = 0;
   buildSkeletonGrid(presetMeta.pages, isA4 ? 595.28 : 612, isA4 ? 841.89 : 792);
+  startBarTicker(runSeq);
 
   await Promise.all(
     BOOTSTRAP.engines.map((engine) =>
@@ -1144,12 +1444,25 @@ async function runAll() {
   );
 
   if (runSeq === state.runSeq) {
+    stopBarTicker();
+    updateBarChart();
     els.rerunBtn.disabled = false;
+    els.modalRerunBtn.disabled = false;
   }
 }
 
 els.preset.addEventListener("change", () => runAll());
 els.rerunBtn.addEventListener("click", () => runAll());
+els.modalRerunBtn.addEventListener("click", () => runAll());
+els.openResultsBtn.addEventListener("click", () => openModal());
+els.modalCloseX.addEventListener("click", () => closeModal());
+els.modalViewBtn.addEventListener("click", () => closeModal());
+els.modal.addEventListener("click", (e) => {
+  if (e.target === els.modal) closeModal();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
 
 let resizeTimer = null;
 window.addEventListener("resize", () => {

@@ -18,7 +18,6 @@ export interface EngineMeta {
   label: string;
   shortLabel: string;
   accent: string;
-  bundleNote: string;
   bindingKey: keyof Pick<ArenaEnv, "RUST" | "BLOOD" | "MBT_WASM_GC">;
 }
 
@@ -35,7 +34,6 @@ const ENGINES: readonly EngineMeta[] = [
     label: "Rust WASM",
     shortLabel: "Rust",
     accent: "#ea580c",
-    bundleNote: "19.0 MiB raw · 7.6 MiB gz",
     bindingKey: "RUST",
   },
   {
@@ -43,7 +41,6 @@ const ENGINES: readonly EngineMeta[] = [
     label: "Blood WASM",
     shortLabel: "Blood",
     accent: "#dc2626",
-    bundleNote: "11.4 MiB raw · 4.2 MiB gz",
     bindingKey: "BLOOD",
   },
   {
@@ -51,7 +48,6 @@ const ENGINES: readonly EngineMeta[] = [
     label: "MoonBit WasmGC",
     shortLabel: "MoonBit",
     accent: "#7c3aed",
-    bundleNote: "7.8 MiB raw · 4.2 MiB gz",
     bindingKey: "MBT_WASM_GC",
   },
 ];
@@ -162,7 +158,6 @@ function resolveEngines(env: ArenaEnv) {
     label: e.label,
     shortLabel: e.shortLabel,
     accent: e.accent,
-    bundleNote: e.bundleNote,
     available: Boolean(env[e.bindingKey]),
   }));
 }
