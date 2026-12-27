@@ -1,6 +1,6 @@
 import { renderArenaHtml } from "./ui";
 
-export type EngineId = "rust" | "mbt-wasm" | "mbt-wasm-gc" | "mbt-js";
+export type EngineId = "rust" | "blood" | "mbt-wasm" | "mbt-wasm-gc" | "mbt-js";
 export type ArenaFormat = "svg-pages" | "svg-page" | "svg" | "pdf";
 export type ArenaCacheMode = "stateless" | "live-do";
 const DEFAULT_DO_EVICT_MAX_AGE = 1;
@@ -12,6 +12,7 @@ export interface FetcherBinding {
 export interface ArenaEnv {
   ASSETS: FetcherBinding;
   RUST?: FetcherBinding;
+  BLOOD?: FetcherBinding;
   MBT_WASM?: FetcherBinding;
   MBT_WASM_GC?: FetcherBinding;
   MBT_JS?: FetcherBinding;
@@ -21,7 +22,7 @@ export interface EngineMeta {
   id: EngineId;
   label: string;
   shortLabel: string;
-  bindingKey: keyof Pick<ArenaEnv, "RUST" | "MBT_WASM" | "MBT_WASM_GC" | "MBT_JS">;
+  bindingKey: keyof Pick<ArenaEnv, "RUST" | "BLOOD" | "MBT_WASM" | "MBT_WASM_GC" | "MBT_JS">;
   runtimeNote: string;
   supportsStreaming: boolean;
   supportsLiveDo: boolean;
@@ -33,7 +34,7 @@ const ENGINES: readonly EngineMeta[] = [
     label: "Rust WASM (typst 0.15)",
     shortLabel: "Rust WASM",
     bindingKey: "RUST",
-    runtimeNote: "wasm32 linear memory (19.0 MB raw / 7.7 MB gz)",
+    runtimeNote: "wasm32 linear memory (19.0 MiB raw / 7.6 MiB gz)",
     supportsStreaming: true,
     supportsLiveDo: true,
   },
@@ -42,16 +43,25 @@ const ENGINES: readonly EngineMeta[] = [
     label: "MoonBit WasmGC (wasm:js-string)",
     shortLabel: "MoonBit WasmGC",
     bindingKey: "MBT_WASM_GC",
-    runtimeNote: "V8 WasmGC heap + JS string builtins (15.3 MB raw / 5.1 MB gz)",
+    runtimeNote: "V8 WasmGC heap + JS string builtins (7.8 MiB raw / 4.2 MiB gz)",
     supportsStreaming: true,
     supportsLiveDo: true,
+  },
+  {
+    id: "blood",
+    label: "Blood WASM (typst-blood)",
+    shortLabel: "Blood WASM",
+    bindingKey: "BLOOD",
+    runtimeNote: "Zero-GC freestanding wasm32, 0 imports (11.4 MiB raw / 4.2 MiB gz)",
+    supportsStreaming: false,
+    supportsLiveDo: false,
   },
   {
     id: "mbt-wasm",
     label: "MoonBit Linear WASM",
     shortLabel: "MoonBit WASM",
     bindingKey: "MBT_WASM",
-    runtimeNote: "wasm32 linear memory (23.6 MB raw / 5.3 MB gz)",
+    runtimeNote: "wasm32 linear memory (23.6 MiB raw / 5.3 MiB gz)",
     supportsStreaming: false,
     supportsLiveDo: false,
   },
@@ -60,7 +70,7 @@ const ENGINES: readonly EngineMeta[] = [
     label: "MoonBit JS (ESM)",
     shortLabel: "MoonBit JS",
     bindingKey: "MBT_JS",
-    runtimeNote: "Native V8 JS bundle (54.8 MB raw / 6.9 MB gz)",
+    runtimeNote: "Native V8 JS bundle (54.8 MiB raw / 6.9 MiB gz)",
     supportsStreaming: false,
     supportsLiveDo: false,
   },
@@ -77,10 +87,10 @@ export const QUICK_STARTER_TYP = `#set page(paper: "us-letter", margin: (x: 0.75
     CLOUDFLARE WORKERS · SIDE-BY-SIDE ARENA
   ]
   #v(4pt)
-  #text(size: 21pt, weight: "bold")[Rust Typst vs. MoonBit \`typst.mbt\`]
+  #text(size: 21pt, weight: "bold")[Rust vs. MoonBit vs. Blood Typst]
   #v(2pt)
   #text(size: 10pt, style: "italic", fill: rgb("#52525b"))[
-    Per-page streaming SVG + Durable Object incremental \`comemo\` caching on Cloudflare edge
+    Byte-identical Typst 0.15.1 compilation on Cloudflare Workers via Service Bindings
   ]
 ]
 
@@ -116,7 +126,8 @@ export const QUICK_STARTER_TYP = `#set page(paper: "us-letter", margin: (x: 0.75
     [*Target*], [*Memory*], [*Caching*],
     [Rust WASM], [Linear], [DO + \`comemo\`],
     [MoonBit WasmGC], [V8 GC], [DO + \`@library\`],
-    [MoonBit WASM], [Linear], [Stateless],
+    [Blood WASM], [Zero-GC Linear], [Stateless],
+    [MoonBit WASM], [Linear RC], [Stateless],
     [MoonBit JS], [V8 Heap], [Stateless],
   )
 
@@ -624,6 +635,74 @@ export default {
       return Response.json({ ok: true, sessionId, results });
     }
 
+    if (request.method === "POST" && url.pathname === "/api/pdf") {
+      let raw: unknown;
+      try {
+        raw = await request.json();
+      } catch {
+        return Response.json({ error: "invalid JSON body" }, { status: 400 });
+      }
+      if (!isRecord(raw)) {
+        return Response.json({ error: "body must be a JSON object" }, { status: 400 });
+      }
+      const source =
+        typeof raw.source === "string" ? raw.source : typeof raw.doc === "string" ? raw.doc : null;
+      if (source === null) {
+        return Response.json({ error: "missing string field `source`" }, { status: 400 });
+      }
+      const engineId = typeof raw.engine === "string" ? raw.engine : "rust";
+      const cacheMode: ArenaCacheMode = raw.cacheMode === "live-do" ? "live-do" : "stateless";
+      const sessionId =
+        typeof raw.sessionId === "string" && raw.sessionId.trim().length > 0
+          ? raw.sessionId.trim()
+          : null;
+      const evictMaxAge =
+        cacheMode === "live-do"
+          ? typeof raw.evictMaxAge === "number" && Number.isInteger(raw.evictMaxAge)
+            ? Math.max(0, Math.min(20, raw.evictMaxAge))
+            : DEFAULT_DO_EVICT_MAX_AGE
+          : 0;
+      const needsAssets =
+        raw.includeCorpusAssets === true || CORPUS_ASSET_NAMES.some((name) => source.includes(name));
+      const assets: Record<string, string> = {};
+      if (needsAssets) {
+        Object.assign(assets, await getCorpusAssets(env));
+      }
+      if (isRecord(raw.assets)) {
+        for (const [k, v] of Object.entries(raw.assets)) {
+          if (typeof v === "string") assets[k] = v;
+        }
+      }
+
+      const result = await compileOnBinding(env, engineId, {
+        source,
+        format: "pdf",
+        page: 0,
+        assets,
+        cacheMode,
+        sessionId,
+        evictMaxAge,
+        reset: false,
+      });
+      if (!result.ok || !result.pdfBase64) {
+        return Response.json(
+          { error: result.error || `PDF export failed (HTTP ${result.status})` },
+          { status: result.status >= 400 ? result.status : 500 },
+        );
+      }
+      const bin = atob(result.pdfBase64);
+      const pdfBytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) pdfBytes[i] = bin.charCodeAt(i);
+      return new Response(pdfBytes, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/pdf",
+          "Content-Disposition": `attachment; filename="typst-${engineId}.pdf"`,
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+
     if (request.method === "POST" && url.pathname === "/api/compile") {
       let raw: unknown;
       try {
@@ -687,9 +766,20 @@ export default {
         }
       }
 
+      // If either engine doesn't support per-page streaming (e.g., Blood, linear WASM, JS)
+      // and the user requested all-pages SVG, dispatch merged `svg` to both sides so we get
+      // apples-to-apples rendering and live byte-for-byte SHA-256 parity.
+      const leftMeta = ENGINES.find((e) => e.id === leftId);
+      const rightMeta = ENGINES.find((e) => e.id === rightId);
+      const effectiveDispatchFormat: ArenaFormat =
+        format === "svg-pages" &&
+        ((leftMeta && !leftMeta.supportsStreaming) || (rightMeta && !rightMeta.supportsStreaming))
+          ? "svg"
+          : format;
+
       const dispatchOpts: CompileDispatchOptions = {
         source,
-        format,
+        format: effectiveDispatchFormat,
         page,
         assets,
         cacheMode,

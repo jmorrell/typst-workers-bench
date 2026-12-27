@@ -34,7 +34,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Typst Workers Arena — Rust WASM vs MoonBit typst.mbt</title>
+<title>Typst Workers Arena — Rust vs. Blood vs. MoonBit</title>
 <style>
   :root {
     --bg: #f6f5f2;
@@ -475,6 +475,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   .preview-scroll {
     flex: 1;
     overflow: auto;
+    overscroll-behavior: contain;
     padding: 14px;
     position: relative;
   }
@@ -590,7 +591,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   <header class="topbar">
     <div class="brand">
       <h1>Typst Workers Arena</h1>
-      <span class="tag">PHASE 3 · STREAM + DO</span>
+      <span class="tag">3-WAY · RUST / BLOOD / MOONBIT</span>
     </div>
 
     <div class="controls">
@@ -742,7 +743,6 @@ const state = {
   debounceTimer: null,
   blobUrls: [],
   editorHidden: false,
-  syncingScroll: false,
 };
 
 const els = {
@@ -916,6 +916,24 @@ function base64ToUint8Array(b64) {
   return out;
 }
 
+function extractSvgAspectRatio(svgStr) {
+  const head = svgStr.slice(0, 400);
+  const vb = head.match(/viewBox="\\s*[-0-9.]+\\s+[-0-9.]+\\s+([0-9.]+)\\s+([0-9.]+)\\s*"/);
+  if (vb) {
+    const w = parseFloat(vb[1]);
+    const h = parseFloat(vb[2]);
+    if (w > 0 && h > 0) return w + " / " + h;
+  }
+  const wm = head.match(/\\bwidth="([0-9.]+)/);
+  const hm = head.match(/\\bheight="([0-9.]+)/);
+  if (wm && hm) {
+    const w = parseFloat(wm[1]);
+    const h = parseFloat(hm[1]);
+    if (w > 0 && h > 0) return w + " / " + h;
+  }
+  return null;
+}
+
 function renderSideOutput(scrollEl, actionsEl, titleEl, side) {
   const modeTag = side.effectiveFormat === "svg-pages"
     ? "Streamed SVG"
@@ -938,30 +956,65 @@ function renderSideOutput(scrollEl, actionsEl, titleEl, side) {
   }
 
   if (Array.isArray(side.svgPages) && side.svgPages.length > 0) {
-    const firstBlob = new Blob([side.svgPages[0]], { type: "image/svg+xml;charset=utf-8" });
-    const dlUrl = URL.createObjectURL(firstBlob);
-    state.blobUrls.push(dlUrl);
-
-    const dl = document.createElement("a");
-    dl.href = dlUrl;
-    dl.download = "typst-" + side.engine + (side.pageIndex !== null ? "-p" + (side.pageIndex + 1) : "") + ".svg";
-    dl.textContent = side.svgPages.length > 1 ? "Download p.1 SVG" : "Download SVG";
-    actionsEl.appendChild(dl);
+    const dlBtn = document.createElement("button");
+    dlBtn.type = "button";
+    dlBtn.textContent = "Download PDF";
+    dlBtn.addEventListener("click", async () => {
+      const origText = dlBtn.textContent;
+      dlBtn.disabled = true;
+      dlBtn.textContent = "Exporting PDF…";
+      try {
+        const res = await fetch("/api/pdf", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            engine: side.engine,
+            source: els.source.value,
+            cacheMode: state.cacheMode,
+            evictMaxAge: state.cacheMode === "live-do" ? state.evictMaxAge : undefined,
+            sessionId: state.cacheMode === "live-do" ? state.sessionId : undefined,
+            includeCorpusAssets: els.preset.value !== "quick-starter",
+          }),
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || "PDF export failed (HTTP " + res.status + ")");
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "typst-" + side.engine + ".pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      } catch (err) {
+        alert(err && err.message ? err.message : String(err));
+      } finally {
+        dlBtn.disabled = false;
+        dlBtn.textContent = origText;
+      }
+    });
+    actionsEl.appendChild(dlBtn);
 
     const stage = document.createElement("div");
     stage.className = "svg-stage";
 
     for (let i = 0; i < side.svgPages.length; i++) {
       const svgStr = side.svgPages[i];
-      const pageBlob = i === 0 ? firstBlob : new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-      const pageUrl = i === 0 ? dlUrl : URL.createObjectURL(pageBlob);
-      if (i > 0) state.blobUrls.push(pageUrl);
+      const pageBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const pageUrl = URL.createObjectURL(pageBlob);
+      state.blobUrls.push(pageUrl);
 
       const card = document.createElement("div");
       card.className = "svg-page-card";
 
       const img = document.createElement("img");
       img.className = "svg-page-img";
+      img.decoding = "async";
+      const ratio = extractSvgAspectRatio(svgStr);
+      if (ratio) img.style.aspectRatio = ratio;
       img.src = pageUrl;
       img.alt = side.label + " page " + (side.pageIndex !== null ? side.pageIndex + 1 : i + 1);
       if (i > 2) img.loading = "lazy";
@@ -1256,22 +1309,62 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-function wireSyncScroll(src, dst) {
-  src.addEventListener("scroll", () => {
-    if (!els.syncScroll.checked || state.syncingScroll) return;
-    state.syncingScroll = true;
+// Smooth bidirectional scroll sync without ping-pong fighting.
+// Tracks the active user-driven leader pane so consecutive 120Hz trackpad/wheel
+// events flow through immediately, while programmatic echoes on the follower are ignored.
+(function setupSyncScroll(leftEl, rightEl) {
+  let leader = null;
+  let releaseTimer = null;
+  const expectedTop = new WeakMap();
+
+  function claimLeader(el) {
+    leader = el;
+    if (releaseTimer) clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(() => {
+      leader = null;
+      releaseTimer = null;
+    }, 140);
+  }
+
+  function syncFrom(src, dst) {
+    if (!els.syncScroll.checked) return;
+    const expected = expectedTop.get(src);
+    if (expected !== undefined && Math.abs(src.scrollTop - expected) <= 1.5 && leader === dst) {
+      expectedTop.delete(src);
+      return;
+    }
+    if (leader && leader !== src) return;
+    claimLeader(src);
+
     const maxSrc = src.scrollHeight - src.clientHeight;
     const maxDst = dst.scrollHeight - dst.clientHeight;
-    if (maxSrc > 0 && maxDst > 0) {
-      dst.scrollTop = (src.scrollTop / maxSrc) * maxDst;
-    } else {
-      dst.scrollTop = src.scrollTop;
+    const targetTop =
+      maxSrc > 0 && maxDst > 0
+        ? (src.scrollTop / maxSrc) * maxDst
+        : src.scrollTop;
+
+    if (Math.abs(dst.scrollTop - targetTop) > 0.5) {
+      expectedTop.set(dst, targetTop);
+      dst.scrollTop = targetTop;
     }
-    requestAnimationFrame(() => { state.syncingScroll = false; });
-  });
-}
-wireSyncScroll(els.leftScroll, els.rightScroll);
-wireSyncScroll(els.rightScroll, els.leftScroll);
+  }
+
+  for (const [el, other] of [[leftEl, rightEl], [rightEl, leftEl]]) {
+    el.addEventListener("wheel", () => claimLeader(el), { passive: true });
+    el.addEventListener("touchstart", () => claimLeader(el), { passive: true });
+    el.addEventListener("pointerdown", () => claimLeader(el), { passive: true });
+    el.addEventListener("scroll", () => syncFrom(el, other), { passive: true });
+    el.addEventListener("scrollend", () => {
+      if (leader === el) {
+        leader = null;
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = null;
+        }
+      }
+    }, { passive: true });
+  }
+})(els.leftScroll, els.rightScroll);
 
 // Initial compile on load
 runCompile();

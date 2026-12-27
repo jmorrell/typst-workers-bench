@@ -1,7 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
-  accountId: process.env.CLOUDFLARE_ACCOUNT_ID ?? "",
+  ...(process.env.CLOUDFLARE_ACCOUNT_ID ? { accountId: process.env.CLOUDFLARE_ACCOUNT_ID } : {}),
   worker: {
     name: "typst-bench-blood",
     compatibilityDate: "2026-12-01",

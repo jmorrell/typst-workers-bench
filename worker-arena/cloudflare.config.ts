@@ -1,7 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
-  accountId: process.env.CLOUDFLARE_ACCOUNT_ID ?? "",
+  ...(process.env.CLOUDFLARE_ACCOUNT_ID ? { accountId: process.env.CLOUDFLARE_ACCOUNT_ID } : {}),
   worker: {
     name: "typst-bench-arena",
     compatibilityDate: "2026-12-01",
@@ -15,6 +15,7 @@ export default defineConfig({
     },
     env: {
       RUST: bindings.worker({ worker: "typst-bench-rust" }),
+      BLOOD: bindings.worker({ worker: "typst-bench-blood" }),
       MBT_WASM: bindings.worker({ worker: "typst-bench-mbt" }),
       MBT_WASM_GC: bindings.worker({ worker: "typst-bench-mbt-wasm-gc" }),
       MBT_JS: bindings.worker({ worker: "typst-bench-mbt-js" }),
