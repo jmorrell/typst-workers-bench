@@ -127,8 +127,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .brand {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
+    align-items: center;
     padding-right: 14px;
     border-right: 1px solid var(--border);
   }
@@ -139,12 +138,6 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     font-weight: 650;
     letter-spacing: -0.015em;
     color: var(--ink);
-  }
-
-  .brand .sub {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink-muted);
   }
 
   .controls {
@@ -170,7 +163,12 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   }
 
   select {
-    padding-right: 26px;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0 32px 0 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2357534e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
   }
 
   select:hover, button:hover { border-color: #78716c; }
@@ -408,8 +406,8 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     flex-shrink: 0;
   }
 
+  .pill.hidden { display: none; }
   .pill.neutral { background: var(--surface-muted); color: var(--ink-muted); }
-  .pill.warm { background: var(--ok-bg); color: var(--ok); }
   .pill.cold { background: var(--warn-bg); color: var(--warn); }
   .pill.err { background: var(--err-bg); color: var(--err); }
 
@@ -549,7 +547,6 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   <header class="topbar">
     <div class="brand">
       <h1>Typst Workers Arena</h1>
-      <span class="sub">v0.15.1</span>
     </div>
 
     <div class="controls">
@@ -1099,10 +1096,10 @@ function renderColumnHeader(engine, r) {
 
   if (r.cold || r.initMs > 0) {
     st.className = "pill cold";
-    st.textContent = r.initMs > 0 ? "Cold +" + r.initMs.toFixed(0) + "ms" : "Cold";
+    st.textContent = "Cold start";
   } else {
-    st.className = "pill warm";
-    st.textContent = "Warm";
+    st.className = "pill hidden";
+    st.textContent = "";
   }
   if (r.sha256) {
     shaEl.innerHTML = 'hash: <code>' + escapeHtml(r.sha256.slice(0, 8)) + '</code>';
