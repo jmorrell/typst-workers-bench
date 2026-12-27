@@ -11,9 +11,7 @@
   "services": [
     { "binding": "RUST", "service": "typst-bench-rust" },
     { "binding": "BLOOD", "service": "typst-bench-blood" },
-    { "binding": "MBT_WASM", "service": "typst-bench-mbt" },
-    { "binding": "MBT_WASM_GC", "service": "typst-bench-mbt-wasm-gc" },
-    { "binding": "MBT_JS", "service": "typst-bench-mbt-js" }
+    { "binding": "MBT_WASM_GC", "service": "typst-bench-mbt-wasm-gc" }
   ],
   "observability": {
     "enabled": true,

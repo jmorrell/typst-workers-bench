@@ -16,9 +16,7 @@ export default defineConfig({
     env: {
       RUST: bindings.worker({ worker: "typst-bench-rust" }),
       BLOOD: bindings.worker({ worker: "typst-bench-blood" }),
-      MBT_WASM: bindings.worker({ worker: "typst-bench-mbt" }),
       MBT_WASM_GC: bindings.worker({ worker: "typst-bench-mbt-wasm-gc" }),
-      MBT_JS: bindings.worker({ worker: "typst-bench-mbt-js" }),
       ASSETS: bindings.assets(),
     },
   },
