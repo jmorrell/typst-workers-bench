@@ -3,11 +3,12 @@
 Dynamic 3-Way Publication Chart Generator (Rust vs. Blood vs. MoonBit)
 
 Reads 100% dynamically from `results/*.json` (ZERO hardcoded benchmark numbers!)
-and generates all 4 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
-  1. typst_3way_latency.{svg,png}   — 3-panel PDF (Cold Local · Warm Local · Live Edge)
-  2. typst_3way_footprint.{svg,png} — 2x2 (Bundle Size · Cold Init · Wasm Build · workerd Footprint)
-  3. typst_3way_native.{svg,png}    — 2x2 PDF (Grouped Native Wall · Native 1T Memory · Native Build w/ moonc+clang · Binary Size Code vs Fonts)
-  4. typst_3way_builds.{svg,png}    — Side-by-side Wasm Release Build Time (left) vs. Native arm64 Release Build Time (right) on a shared x-axis
+and generates all 5 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
+  1. typst_3way_latency.{svg,png}                — 3-panel PDF (Cold Local · Warm Local · Live Edge)
+  2. typst_3way_footprint.{svg,png}              — 2x2 (Bundle Size · Cold Init · Wasm Build · workerd Footprint)
+  3. typst_3way_native.{svg,png}                 — 2x2 PDF (Grouped Native Wall · Native 1T Memory · Native Build w/ moonc+clang · Binary Size Code vs Fonts)
+  4. typst_3way_builds.{svg,png}                 — Side-by-side Wasm Release Build Time (left) vs. Native arm64 Release Build Time (right) on a shared x-axis
+  5. typst_3way_native_vs_workerd_cold.{svg,png} — Side-by-side Native CLI Wall Time (left) vs. Local workerd Cold Compile (right) on a shared x-axis
 
 Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
 """
@@ -1144,6 +1145,104 @@ def generate_chart_4_builds(
     )
 
 
+def generate_chart_5_native_vs_workerd_cold(
+    nat: dict,
+    wd: dict,
+    tc_versions: dict,
+    svg2png_bin: Path,
+) -> None:
+    chip = nat["system"]["chip"]
+    cores = nat["system"]["logical_cores"]
+    runs_per_cell = nat["methodology"]["runs_per_cell"]
+    total_pages = sum(p for _, _, p in DOC_META)
+    rv = short_ver(tc_versions.get("rustc", ""), "1.100.1")
+    bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    mv = short_ver(tc_versions.get("moon", ""), "0.1")
+
+    W5, H5 = 1420, 690
+    s5 = svg_header(W5, H5)
+    s5.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst PDF Latency (Native arm64 vs. Local workerd Cold): Rust vs. Blood vs. MoonBit</text>'
+    )
+    s5.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">4 multi-page docs ({total_pages} pages, Typst 0.15.1) on {esc(chip)} · Rust {rv} · Blood {bv} · MoonBit {mv} · Shared x-axis · Lower is faster</text>'
+    )
+
+    native_series_5 = [
+        ("Rust (1T)", "Rust (1T)"),
+        (f"Rust (MT · {cores}c)", "Rust (MT)"),
+        ("Blood (1T)", "Blood (1T)"),
+        (f"Blood (MT · {cores}c)", "Blood (MT)"),
+        ("MoonBit (1T / WasmGC)", "MoonBit (1T)"),
+    ]
+    draw_legend(s5, 32, 95, native_series_5)
+
+    # Left panel data: Native CLI Wall Time (PDF)
+    cfg_order = ["rust-1t", "rust-mt", "blood-1t", "blood-mt", "mbt"]
+    native_time_groups = []
+    blood_mt_wins = []
+    for doc_id, short_lbl, pages in DOC_META:
+        vals = [nat["docs"][doc_id]["formats"]["pdf"][c]["median_wall_ms"] for c in cfg_order]
+        native_time_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals})
+        if argmin_non_none(vals) == 3:
+            blood_mt_wins.append(doc_id[:2])
+
+    t83 = nat["totals_83_pages"]
+    r_mt_pdf = t83["rust-mt"]["pdf"]["sum_median_wall_ms"]
+    b_mt_pdf = t83["blood-mt"]["pdf"]["sum_median_wall_ms"]
+    gap_pct = abs(b_mt_pdf - r_mt_pdf) / min(r_mt_pdf, b_mt_pdf) * 100
+    wins_str = f"; Blood wins {' & '.join(blood_mt_wins)}" if blood_mt_wins else ""
+
+    # Right panel data: Local workerd Cold Compile (PDF)
+    uncon = wd["unconstrained"]
+    eng_keys = ["rust", "blood", "mbt-wasm-gc"]
+    series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
+    cold_groups = []
+    cold_ratios = []
+    for doc_id, short_lbl, pages in DOC_META:
+        vals = [uncon[k]["docs"][doc_id]["pdf"]["cold_compile_ms"] for k in eng_keys]
+        cold_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals})
+        if vals[0] and vals[2]:
+            cold_ratios.append(vals[0] / vals[2])
+
+    # Shared axis across both panels for 1:1 visual comparison
+    all_vals = [v for g in native_time_groups for v in g["vals"]] + [v for g in cold_groups for v in g["vals"]]
+    shared_max, shared_ticks = nice_axis(all_vals, headroom=1.08, min_ceiling=200.0)
+
+    grouped_bar_panel(
+        s5, 32, 114, 666, 550,
+        f"Native CLI Wall Time (ms, Median of {runs_per_cell} Runs)",
+        f"4-doc sum: Rust MT {int(round(r_mt_pdf))}ms vs Blood MT {int(round(b_mt_pdf))}ms ({gap_pct:.1f}% gap){wins_str}",
+        native_time_groups, native_series_5, shared_max, "ms", shared_ticks,
+        note=f"Rust & Blood use {cores}-core parallelism (rayon / std.tasks.PoolTasks); MoonBit is single-threaded.",
+        note2="Measured with /usr/bin/time -l; all 3 load the identical 17 corpus fonts from disk.",
+        left_label_w=132, right_margin=72,
+        bar_gaps=[2.8, 10.0, 2.8, 10.0],
+    )
+
+    cold_mbt_wins = sum(1 for g in cold_groups if argmin_non_none(g["vals"]) == 2)
+    r_cold_sum = sum(g["vals"][0] for g in cold_groups)
+    b_cold_sum = sum(g["vals"][1] for g in cold_groups)
+    m_cold_sum = sum(g["vals"][2] for g in cold_groups)
+    grouped_bar_panel(
+        s5, 722, 114, 666, 550,
+        "Local workerd: Cold Compile (ms)",
+        f"1st request after init (V8 Liftoff JIT) · 4-doc sum: MoonBit {int(round(m_cold_sum))}ms · Rust {int(round(r_cold_sum))}ms · Blood {int(round(b_cold_sum))}ms",
+        cold_groups, series_3, shared_max, "ms", shared_ticks,
+        note=f"MoonBit WasmGC wins {cold_mbt_wins}/4 cold ({min(cold_ratios):.2f}x–{max(cold_ratios):.2f}x faster than Rust WASM).",
+        note2="Single-threaded inside workerd isolate (caches evicted between compiles).",
+        left_label_w=132, right_margin=72,
+    )
+
+    s5.append("</svg>")
+    validate_and_render(
+        s5,
+        CHARTS_DIR / "typst_3way_native_vs_workerd_cold.svg",
+        CHARTS_DIR / "typst_3way_native_vs_workerd_cold.png",
+        W5, H5, svg2png_bin,
+    )
+
+
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
@@ -1174,7 +1273,8 @@ def main() -> None:
         nat["system"]["logical_cores"],
         svg2png_bin,
     )
-    print(f"All 4 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
+    generate_chart_5_native_vs_workerd_cold(nat, wd, tc_versions, svg2png_bin)
+    print(f"All 5 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
 
 
 if __name__ == "__main__":

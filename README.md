@@ -66,6 +66,12 @@ Every number below is measured on the same **4 multi-page Typst documents (83 pa
 
 ---
 
+## 5. Native `arm64` CLI vs. Local `workerd` Cold Compile
+
+![Typst PDF Latency (Native arm64 vs. Local workerd Cold): Rust vs. Blood vs. MoonBit](results/charts/typst_3way_native_vs_workerd_cold.png)
+
+---
+
 ## Repository Layout
 
 | Path | Contents |
