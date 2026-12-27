@@ -42,13 +42,14 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     .map(
       (e) => `
       <div class="bar-row" id="barrow-${e.id}" style="--eng: ${e.accent};">
-        <div class="bar-head">
-          <span class="bar-label"><span class="dot"></span>${e.label}</span>
-          <span class="bar-value" id="barval-${e.id}">Waiting…</span>
+        <div class="bar-label">
+          <span class="dot"></span>
+          <span>${e.label}</span>
         </div>
         <div class="bar-track">
           <div class="bar-fill" id="barfill-${e.id}"></div>
         </div>
+        <div class="bar-value" id="barval-${e.id}">Waiting…</div>
       </div>`,
     )
     .join("");
@@ -193,151 +194,90 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   button.primary:hover { background: #27272a; }
   button.primary:disabled { opacity: 0.6; cursor: progress; }
 
-  button.results-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: var(--surface-muted);
-    border: 1px solid var(--border-strong);
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
-  button.results-pill:hover {
-    background: #e4e1d9;
-  }
-
   .spacer { flex: 1; }
 
   .repo-link {
     font-size: 11.5px;
     color: var(--ink-muted);
     text-decoration: none;
-    border-left: 1px solid var(--border);
-    padding-left: 10px;
   }
 
   .repo-link:hover { color: var(--ink); text-decoration: underline; }
 
-  /* Centered Race & Timing Bar-Chart Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
+  /* Always-visible Live Timing Bar Chart Strip */
+  section.timing-strip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(15, 23, 42, 0.42);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    opacity: 1;
-    transition: opacity 160ms ease;
-  }
-
-  .modal-backdrop.hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 560px;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    padding: 20px 22px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    gap: 20px;
+    padding: 10px 16px;
+    background: #faf9f6;
+    border-bottom: 1px solid var(--border-strong);
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
-    transform: translateY(0) scale(1);
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .modal-backdrop.hidden .modal-card {
-    transform: translateY(8px) scale(0.98);
-  }
-
-  .modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .modal-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  .modal-sub {
-    margin-top: 2px;
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-family: var(--mono);
-  }
-
-  .modal-close-x {
-    border: none;
-    background: transparent;
-    color: var(--ink-muted);
-    font-size: 18px;
-    line-height: 1;
-    padding: 4px 6px;
-    border-radius: 6px;
-  }
-
-  .modal-close-x:hover {
-    background: var(--surface-muted);
-    color: var(--ink);
   }
 
   .bar-chart {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 6px;
+    min-width: 0;
   }
 
   .bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .bar-head {
-    display: flex;
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) 152px;
     align-items: center;
-    justify-content: space-between;
     gap: 10px;
   }
 
   .bar-label {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--ink);
+    white-space: nowrap;
   }
 
   .bar-row.winner .bar-label {
     font-weight: 700;
   }
 
+  .bar-track {
+    height: 18px;
+    background: #e7e5e0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--eng);
+    border-radius: 5px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .bar-row.running .bar-fill {
+    opacity: 0.45;
+  }
+
+  .bar-row.failed .bar-fill {
+    background: var(--err);
+    opacity: 0.35;
+  }
+
   .bar-value {
     font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--ink);
+    text-align: right;
+    white-space: nowrap;
   }
 
   .bar-row.running .bar-value {
@@ -353,51 +293,33 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     color: var(--err);
   }
 
-  .bar-track {
-    height: 22px;
-    background: #eceae4;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    width: 100%;
-    background: var(--eng);
-    border-radius: 6px;
-    transform-origin: left center;
-    transform: scaleX(0);
-    will-change: transform;
-  }
-
-  .bar-row.running .bar-fill {
-    opacity: 0.45;
-  }
-
-  .bar-row.failed .bar-fill {
-    background: var(--err);
-    opacity: 0.35;
-  }
-
-  .modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
-
-  .modal-verdict {
+  .verdict-box {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+    min-width: 225px;
+  }
+
+  .verdict-speed {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    white-space: nowrap;
   }
 
   .verdict-parity {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--ink-muted);
+    white-space: nowrap;
   }
 
   .verdict-parity.ok { color: var(--ok); }
@@ -405,14 +327,9 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .verdict-meta {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--ink-muted);
-  }
-
-  .modal-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    white-space: nowrap;
   }
 
   /* Single native compositor-thread scroller across all 3 columns */
@@ -609,6 +526,21 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   @keyframes spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 960px) {
+    section.timing-strip {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .bar-row {
+      grid-template-columns: 112px minmax(0, 1fr) 128px;
+    }
+    .verdict-box {
+      align-items: flex-start;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-left: 0;
+      padding-top: 8px;
+      min-width: 0;
+    }
     .col-sha { display: none; }
     .page-cell { padding: 8px 6px 2px; }
   }
@@ -632,45 +564,24 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
       <span class="spacer"></span>
 
-      <button id="open-results-btn" class="results-pill" type="button" title="Show timing bar chart">
-        <span id="pill-summary">Compiling…</span>
-      </button>
-
       <a class="repo-link" href="https://github.com/jmorrell/typst-workers-bench" target="_blank" rel="noopener">Benchmarks ↗</a>
     </div>
   </header>
+
+  <section class="timing-strip" aria-label="Compile timing comparison">
+    <div class="bar-chart">${barsHtml}
+    </div>
+    <div class="verdict-box" aria-live="polite">
+      <span class="verdict-speed" id="verdict-speed">Compiling… (0/3)</span>
+      <span class="verdict-parity" id="verdict-parity">Waiting for all 3 engines</span>
+      <span class="verdict-meta" id="verdict-meta">Edge compile RTT (TTFB)</span>
+    </div>
+  </section>
 
   <div class="stage-scroll" id="stage-scroll">
     <div class="col-headers-sticky">${headersHtml}
     </div>
     <main class="pages-grid" id="pages-grid"></main>
-  </div>
-</div>
-
-<!-- Centered Compile Progress & Timing Bar Chart Modal -->
-<div class="modal-backdrop" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-card">
-    <div class="modal-header">
-      <div>
-        <h2 class="modal-title" id="modal-title">Compiling on Cloudflare Edge…</h2>
-        <div class="modal-sub" id="modal-sub">Waiting for Rust, Blood, and MoonBit</div>
-      </div>
-      <button class="modal-close-x" id="modal-close-x" type="button" aria-label="Close">×</button>
-    </div>
-
-    <div class="bar-chart">${barsHtml}
-    </div>
-
-    <div class="modal-footer">
-      <div class="modal-verdict">
-        <span class="verdict-parity" id="verdict-parity">0/3 finished</span>
-        <span class="verdict-meta" id="verdict-meta">Edge compile RTT (TTFB)</span>
-      </div>
-      <div class="modal-actions">
-        <button id="modal-rerun-btn" type="button">Re-run</button>
-        <button id="modal-view-btn" class="primary" type="button">View Output</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -844,14 +755,7 @@ function splitSvgOffThread(buf) {
 const els = {
   preset: document.getElementById("preset"),
   rerunBtn: document.getElementById("rerun-btn"),
-  openResultsBtn: document.getElementById("open-results-btn"),
-  pillSummary: document.getElementById("pill-summary"),
-  modal: document.getElementById("results-modal"),
-  modalTitle: document.getElementById("modal-title"),
-  modalSub: document.getElementById("modal-sub"),
-  modalCloseX: document.getElementById("modal-close-x"),
-  modalRerunBtn: document.getElementById("modal-rerun-btn"),
-  modalViewBtn: document.getElementById("modal-view-btn"),
+  verdictSpeed: document.getElementById("verdict-speed"),
   verdictParity: document.getElementById("verdict-parity"),
   verdictMeta: document.getElementById("verdict-meta"),
   stageScroll: document.getElementById("stage-scroll"),
@@ -897,14 +801,6 @@ function escapeHtml(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function openModal() {
-  els.modal.classList.remove("hidden");
-}
-
-function closeModal() {
-  els.modal.classList.add("hidden");
 }
 
 function updateBarChart(nowTs) {
@@ -960,7 +856,7 @@ function updateBarChart(nowTs) {
       row.classList.add("failed");
       const frac = Math.min(1, Math.max(0.02, r.ttfbMs / scaleMax));
       fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
-      val.textContent = "HTTP " + r.status + " (" + fmtMs(r.ttfbMs) + ")";
+      val.textContent = "ERR " + fmtMs(r.ttfbMs);
       continue;
     }
 
@@ -1231,22 +1127,18 @@ function updateVerdict() {
   updateBarChart();
 
   if (done < total) {
-    els.modalTitle.textContent = "Compiling on Cloudflare Edge…";
-    els.modalSub.textContent = "Waiting for all 3 engines (" + done + "/" + total + " done)";
+    els.verdictSpeed.textContent = "Compiling… (" + done + "/" + total + ")";
     els.verdictParity.className = "verdict-parity";
-    els.verdictParity.textContent = done + "/" + total + " finished";
-    els.pillSummary.textContent = "Compiling (" + done + "/" + total + ")…";
+    els.verdictParity.textContent = "Waiting for all 3 engines";
     return;
   }
 
   stopBarTicker();
 
   if (okResults.length === 0) {
-    els.modalTitle.textContent = "All 3 compiles failed";
-    els.modalSub.textContent = "Check individual error panes";
+    els.verdictSpeed.textContent = "All 3 failed";
     els.verdictParity.className = "verdict-parity bad";
-    els.verdictParity.textContent = "0/3 succeeded";
-    els.pillSummary.textContent = "Results · 0/3 ok";
+    els.verdictParity.textContent = "Check error panes";
     return;
   }
 
@@ -1257,16 +1149,13 @@ function updateVerdict() {
   if (okResults.length >= 2) {
     const second = okResults[1];
     const ratio = (second.r.effectiveMs / Math.max(1, fastest.r.effectiveMs)).toFixed(2);
-    els.modalTitle.textContent = fastest.engine.label + " finished first (" + ratio + "×)";
+    els.verdictSpeed.textContent = fastest.engine.label + " fastest (" + ratio + "×)";
   } else {
-    els.modalTitle.textContent = fastest.engine.label + " finished";
+    els.verdictSpeed.textContent = fastest.engine.label + " succeeded";
   }
 
-  const presetMeta = BOOTSTRAP.presets.find((p) => p.id === els.preset.value);
-  els.modalSub.textContent =
-    (presetMeta ? presetMeta.label + " · " : "") + "Edge compile RTT (TTFB, lower is faster)";
   els.verdictMeta.textContent =
-    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG";
+    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG · Edge TTFB";
 
   if (okResults.length === total) {
     const hashes = new Set(okResults.map((x) => x.r.sha256).filter(Boolean));
@@ -1274,20 +1163,16 @@ function updateVerdict() {
     if (hashes.size === 1 && pages.size === 1) {
       els.verdictParity.className = "verdict-parity ok";
       els.verdictParity.textContent = "3/3 Byte-identical ✓";
-      els.pillSummary.textContent = "Chart · " + fastest.engine.shortLabel + " " + fmtMs(fastest.r.effectiveMs) + " · 3/3 ✓";
     } else if (pages.size === 1) {
       els.verdictParity.className = "verdict-parity bad";
       els.verdictParity.textContent = "SVG hash differs";
-      els.pillSummary.textContent = "Chart · Hash differs";
     } else {
       els.verdictParity.className = "verdict-parity bad";
       els.verdictParity.textContent = "Page count mismatch";
-      els.pillSummary.textContent = "Chart · Page mismatch";
     }
   } else {
     els.verdictParity.className = "verdict-parity bad";
     els.verdictParity.textContent = okResults.length + "/" + total + " succeeded";
-    els.pillSummary.textContent = "Chart · " + okResults.length + "/" + total + " ok";
   }
 }
 
@@ -1417,13 +1302,10 @@ async function runAll() {
   const isA4 = presetId === "04-stress-tables-math";
 
   els.rerunBtn.disabled = true;
-  els.modalRerunBtn.disabled = true;
-  els.modalTitle.textContent = "Compiling on Cloudflare Edge…";
-  els.modalSub.textContent = presetMeta.label + " · Waiting for Rust, Blood, and MoonBit";
+  els.verdictSpeed.textContent = "Compiling… (0/3)";
   els.verdictParity.className = "verdict-parity";
-  els.verdictParity.textContent = "0/3 finished";
-  els.verdictMeta.textContent = presetMeta.pages + " pages · Edge compile RTT (TTFB)";
-  els.pillSummary.textContent = "Compiling (0/3)…";
+  els.verdictParity.textContent = "Waiting for all 3 engines";
+  els.verdictMeta.textContent = presetMeta.pages + " pages · Edge TTFB";
 
   for (const engine of BOOTSTRAP.engines) {
     els.headers[engine.id].classList.remove("winner", "failed");
@@ -1432,7 +1314,6 @@ async function runAll() {
     els.shas[engine.id].textContent = "";
   }
 
-  openModal();
   els.stageScroll.scrollTop = 0;
   buildSkeletonGrid(presetMeta.pages, isA4 ? 595.28 : 612, isA4 ? 841.89 : 792);
   startBarTicker(runSeq);
@@ -1447,22 +1328,11 @@ async function runAll() {
     stopBarTicker();
     updateBarChart();
     els.rerunBtn.disabled = false;
-    els.modalRerunBtn.disabled = false;
   }
 }
 
 els.preset.addEventListener("change", () => runAll());
 els.rerunBtn.addEventListener("click", () => runAll());
-els.modalRerunBtn.addEventListener("click", () => runAll());
-els.openResultsBtn.addEventListener("click", () => openModal());
-els.modalCloseX.addEventListener("click", () => closeModal());
-els.modalViewBtn.addEventListener("click", () => closeModal());
-els.modal.addEventListener("click", (e) => {
-  if (e.target === els.modal) closeModal();
-});
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
-});
 
 let resizeTimer = null;
 window.addEventListener("resize", () => {
