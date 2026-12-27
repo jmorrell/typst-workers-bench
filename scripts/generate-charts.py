@@ -3,10 +3,11 @@
 Dynamic 3-Way Publication Chart Generator (Rust vs. Blood vs. MoonBit)
 
 Reads 100% dynamically from `results/*.json` (ZERO hardcoded benchmark numbers!)
-and generates all 3 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
+and generates all 4 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
   1. typst_3way_latency.{svg,png}   — 3-panel PDF (Cold Local · Warm Local · Live Edge)
   2. typst_3way_footprint.{svg,png} — 2x2 (Bundle Size · Cold Init · Wasm Build · workerd Footprint)
   3. typst_3way_native.{svg,png}    — 2x2 PDF (Grouped Native Wall · Native 1T Memory · Native Build w/ moonc+clang · Binary Size Code vs Fonts)
+  4. typst_3way_builds.{svg,png}    — Side-by-side Wasm Release Build Time (left) vs. Native arm64 Release Build Time (right) on a shared x-axis
 
 Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
 """
@@ -991,6 +992,158 @@ def generate_chart_3_native(nat: dict, native_builds: dict, svg2png_bin: Path) -
     )
 
 
+def generate_chart_4_builds(
+    wasm_builds: dict,
+    native_builds: dict,
+    tc_versions: dict,
+    sys_chip: str,
+    sys_cores: int,
+    svg2png_bin: Path,
+) -> None:
+    rv = short_ver(tc_versions.get("rustc", ""), "1.100.1")
+    bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    mv = short_ver(tc_versions.get("moon", ""), "0.1")
+
+    W4, H4 = 1420, 485
+    s4 = svg_header(W4, H4)
+    s4.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst Release Build Times (Wasm vs. Native arm64): Rust vs. Blood vs. MoonBit</text>'
+    )
+    s4.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Full clean build &amp; 1-line incremental rebuild on {esc(sys_chip)} ({sys_cores} cores) in detached /tmp worktrees · Rust {rv} · Blood {bv} · MoonBit {mv} · Lower is faster</text>'
+    )
+
+    series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
+    draw_legend(s4, 32, 95, series_3)
+
+    # Extra legend swatch for MoonBit clang portion on right panel
+    mn = native_builds["mbt-native"]
+    msplit = mn["split"]
+    cmd_c_mb = mn.get("generatedCMB", mn.get("generatedCBytes", 0) / 1_000_000)
+    s4.append('<rect x="330" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+    s4.append(
+        f'<text x="349" y="95" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang ({cmd_c_mb:.0f} MB cmd.c)</text>'
+    )
+
+    # Gather both panels' values to share an identical x-axis scale (apples-to-apples left vs right!)
+    w_keys = ["rust-wasm", "blood-wasm", "mbt-wasm-gc"]
+    w_clean = [wasm_builds[k]["cleanFullSec"] for k in w_keys]
+    w_inc = [wasm_builds[k]["incremental1LineSec"] for k in w_keys]
+    opt_secs = [wasm_builds[k]["wasmOptSec"] for k in w_keys if "wasmOptSec" in wasm_builds[k]]
+
+    rn = native_builds["rust-native"]
+    bn_thin = native_builds["blood-native-thin"]
+    bn_full = native_builds["blood-native-full"]
+    nat_rows = [
+        ("Clean Build", "Native Release", rn["cleanFullSec"], bn_thin["cleanFullSec"], (msplit["cleanMooncSec"], msplit["cleanClangSec"])),
+        ("1-Line Inc", "Rebuild", rn["incremental1LineSec"], bn_thin["incremental1LineSec"], (msplit["incMooncSec"], msplit["incClangSec"])),
+    ]
+
+    all_vals = w_clean + w_inc + [v for _, _, rv_, bv_, (mm, mc) in nat_rows for v in (rv_, bv_, mm + mc)]
+    shared_max, shared_ticks = nice_axis(all_vals, headroom=1.08, min_ceiling=40.0)
+
+    # Left Panel: Wasm Release Build Time
+    mbt_vs_rust_clean = w_clean[0] / w_clean[2] if w_clean[2] > 0 else 0
+    bl_vs_rust_inc = w_inc[0] / w_inc[1] if w_inc[1] > 0 else 0
+    opt_range = f"{min(opt_secs):.1f}–{max(opt_secs):.1f}s" if opt_secs else "n/a"
+    grouped_bar_panel(
+        s4, 32, 114, 666, 345,
+        "Wasm Release Build Time (seconds)",
+        "Full clean build & 1-line incremental rebuild (pre-wasm-opt)",
+        [
+            {"label": ("Clean Build", "Release Wasm"), "vals": w_clean, "fmt": lambda v: f"{v:.1f}s"},
+            {"label": ("1-Line Inc", "Rebuild"), "vals": w_inc, "fmt": lambda v: f"{v:.1f}s"},
+        ],
+        series_3, shared_max, "s", shared_ticks,
+        note=f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust clean ({w_clean[2]:.1f}s vs {w_clean[0]:.1f}s); Blood inc is {bl_vs_rust_inc:.1f}x faster.",
+        note2=f"Rust uses opt-level=\"z\" + full LTO; wasm-opt -Oz adds {opt_range}.",
+        left_label_w=132, right_margin=82,
+    )
+
+    # Right Panel: Native arm64 Release Build Time (stacked moonc + clang, shared axis)
+    tx0, ty0, tpw, tph = 722, 114, 666, 345
+    s4.append(
+        f'<rect x="{tx0}" y="{ty0}" width="{tpw}" height="{tph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    s4.append(
+        f'<text x="{tx0+20}" y="{ty0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Native arm64 Release Build Time (seconds)</text>'
+    )
+    s4.append(
+        f'<text x="{tx0+20}" y="{ty0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Full clean build &amp; 1-line incremental rebuild (thin LTO) · MoonBit split into moonc + clang</text>'
+    )
+
+    max_m_lbl = max(len(f"{mm:.1f} + {mc:.1f} = {mm+mc:.1f}s") for _, _, _, _, (mm, mc) in nat_rows)
+    t_rm = max(144, int(math.ceil(max_m_lbl * 6.8 + 18)))
+    tcx = tx0 + 132
+    tcy = ty0 + 68
+    tcw = tpw - 132 - t_rm
+    tch = tph - 68 - 60
+
+    for tv in shared_ticks:
+        tx = tcx + (tv / shared_max) * tcw
+        s4.append(
+            f'<line x1="{tx:.1f}" y1="{tcy}" x2="{tx:.1f}" y2="{tcy+tch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        lbl = f"{int(tv)}s" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}s"
+        s4.append(
+            f'<text x="{tx:.1f}" y="{tcy+tch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
+        )
+
+    bg_h = tch / len(nat_rows)
+    b_gap = 5.0
+    b_pad = 12.0
+    b_h = (bg_h - 2 * b_pad - 2 * b_gap) / 3.0
+
+    for gi, (l1, l2, r_val, bl_val, (m_moonc, m_clang)) in enumerate(nat_rows):
+        gy = tcy + gi * bg_h
+        if gi > 0:
+            s4.append(f'<line x1="{tx0+16}" y1="{gy:.1f}" x2="{tx0+tpw-16}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>')
+        s4.append(f'<text x="{tcx-12}" y="{gy+bg_h/2-3:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(l1)}</text>')
+        s4.append(f'<text x="{tcx-12}" y="{gy+bg_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="500" fill="#64748B">{esc(l2)}</text>')
+
+        tot_m = m_moonc + m_clang
+        win_idx = argmin_non_none([r_val, bl_val, tot_m])
+
+        # Rust
+        by0_r = gy + b_pad
+        rw = max(4.0, (r_val / shared_max) * tcw)
+        s4.append(f'<rect x="{tcx:.1f}" y="{by0_r:.1f}" width="{rw:.1f}" height="{b_h:.1f}" rx="4" fill="#EA580C"/>')
+        s4.append(f'<text x="{tcx+rw+7:.1f}" y="{by0_r+b_h*0.72:.1f}" font-family="{MONO}" font-size="10.8" font-weight="{"700" if win_idx==0 else "500"}" fill="{"#0F172A" if win_idx==0 else "#475569"}">{r_val:.1f}s</text>')
+
+        # Blood
+        by0_b = by0_r + b_h + b_gap
+        blw = max(4.0, (bl_val / shared_max) * tcw)
+        s4.append(f'<rect x="{tcx:.1f}" y="{by0_b:.1f}" width="{blw:.1f}" height="{b_h:.1f}" rx="4" fill="#DC2626"/>')
+        s4.append(f'<text x="{tcx+blw+7:.1f}" y="{by0_b+b_h*0.72:.1f}" font-family="{MONO}" font-size="10.8" font-weight="{"700" if win_idx==1 else "500"}" fill="{"#0F172A" if win_idx==1 else "#475569"}">{bl_val:.1f}s</text>')
+
+        # MoonBit stacked (moonc + clang)
+        by0_m = by0_b + b_h + b_gap
+        mw = max(3.5, (m_moonc / shared_max) * tcw)
+        cw_m = max(3.5, (m_clang / shared_max) * tcw)
+        s4.append(f'<rect x="{tcx:.1f}" y="{by0_m:.1f}" width="{mw:.1f}" height="{b_h:.1f}" rx="3.5" fill="#7C3AED"/>')
+        s4.append(f'<rect x="{tcx+mw+1.5:.1f}" y="{by0_m:.1f}" width="{max(2.0, cw_m-1.5):.1f}" height="{b_h:.1f}" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+        s4.append(
+            f'<text x="{tcx+mw+cw_m+7:.1f}" y="{by0_m+b_h*0.72:.1f}" font-family="{MONO}" font-size="10.5" font-weight="{"700" if win_idx==2 else "500"}" fill="{"#0F172A" if win_idx==2 else "#475569"}">{m_moonc:.1f} + {m_clang:.1f} = {tot_m:.1f}s</text>'
+        )
+
+    c_pct_lo = int(round(min(msplit["cleanClangPct"], msplit["incClangPct"])))
+    c_pct_hi = int(round(max(msplit["cleanClangPct"], msplit["incClangPct"])))
+    s4.append(
+        f'<text x="{tx0+20}" y="{ty0+tph-25}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="#475569">{c_pct_lo}–{c_pct_hi}% of MoonBit native build is clang compiling one {cmd_c_mb:.1f} MB cmd.c (moonc: {msplit["cleanMooncSec"]:.1f}s / {msplit["incMooncSec"]:.1f}s).</text>'
+    )
+    s4.append(
+        f'<text x="{tx0+20}" y="{ty0+tph-10}" font-family="{FONT}" font-size="10.5" fill="#64748B">Blood --lto full (used for native wall-time bench): {bn_full["cleanFullSec"]:.1f}s clean / {bn_full["incremental1LineSec"]:.1f}s inc. Rust uses thin LTO.</text>'
+    )
+
+    s4.append("</svg>")
+    validate_and_render(
+        s4,
+        CHARTS_DIR / "typst_3way_builds.svg",
+        CHARTS_DIR / "typst_3way_builds.png",
+        W4, H4, svg2png_bin,
+    )
+
+
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
@@ -1013,7 +1166,15 @@ def main() -> None:
         svg2png_bin,
     )
     generate_chart_3_native(nat, native_builds, svg2png_bin)
-    print(f"All 3 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
+    generate_chart_4_builds(
+        wasm_builds,
+        native_builds,
+        tc_versions,
+        nat["system"]["chip"],
+        nat["system"]["logical_cores"],
+        svg2png_bin,
+    )
+    print(f"All 4 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
 
 
 if __name__ == "__main__":

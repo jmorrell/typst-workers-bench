@@ -60,6 +60,12 @@ Every number below is measured on the same **4 multi-page Typst documents (83 pa
 
 ---
 
+## 4. Release Build Times: Wasm vs. Native `arm64`
+
+![Typst Release Build Times (Wasm vs. Native arm64): Rust vs. Blood vs. MoonBit](results/charts/typst_3way_builds.png)
+
+---
+
 ## Repository Layout
 
 | Path | Contents |
