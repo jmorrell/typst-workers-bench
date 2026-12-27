@@ -39,11 +39,10 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     )
     .join("");
 
-  const columnsHtml = opts.engines
+  const headersHtml = opts.engines
     .map(
       (e) => `
-    <section class="engine-col" id="col-${e.id}" style="--eng: ${e.accent};">
-      <div class="col-header">
+      <div class="col-header" id="hdr-${e.id}" style="--eng: ${e.accent};">
         <div class="col-title-row">
           <span class="dot"></span>
           <span class="col-title">${e.label}</span>
@@ -56,11 +55,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
           <div class="metric"><span class="k">SVG</span><span class="v">—</span></div>
           <div class="metric"><span class="k">SHA-256</span><span class="v">—</span></div>
         </div>
-      </div>
-      <div class="preview-scroll" id="scroll-${e.id}">
-        <div class="empty-state"><span class="spinner"></span> Compiling…</div>
-      </div>
-    </section>`,
+      </div>`,
     )
     .join("");
 
@@ -96,7 +91,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     margin: 0;
     padding: 0;
     height: 100%;
-    background: var(--bg);
+    background: var(--stage);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 13px;
@@ -119,6 +114,8 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     padding: 9px 16px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 20;
   }
 
   .brand {
@@ -227,42 +224,47 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .repo-link:hover { color: var(--ink); text-decoration: underline; }
 
-  /* 3-Column Arena Grid */
-  main.grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Single native compositor-thread scroller across all 3 columns */
+  .stage-scroll {
     flex: 1;
     min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    position: relative;
   }
 
-  .engine-col {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    min-width: 0;
-    background: var(--stage);
-  }
-
-  .engine-col + .engine-col {
-    border-left: 1px solid var(--border-strong);
+  .col-headers-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   }
 
   .col-header {
     background: var(--surface);
     border-top: 3px solid var(--eng);
-    border-bottom: 1px solid var(--border);
     padding: 8px 12px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     font-variant-numeric: tabular-nums;
+    min-width: 0;
   }
 
-  .engine-col.winner .col-header {
+  .col-header + .col-header {
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .col-header.winner {
     background: #f0fdf4;
   }
 
-  .engine-col.failed .col-header {
+  .col-header.failed {
     background: #fef2f2;
   }
 
@@ -270,6 +272,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     display: flex;
     align-items: center;
     gap: 7px;
+    min-width: 0;
   }
 
   .dot {
@@ -284,6 +287,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     font-weight: 700;
     font-size: 13px;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .col-bundle {
@@ -291,6 +295,9 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     font-size: 10.5px;
     color: var(--ink-muted);
     margin-right: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .col-metrics {
@@ -303,6 +310,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     display: flex;
     flex-direction: column;
     gap: 1px;
+    min-width: 0;
   }
 
   .metric .k {
@@ -328,6 +336,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     font-weight: 700;
     font-family: var(--mono);
     letter-spacing: 0.02em;
+    flex-shrink: 0;
   }
 
   .pill.neutral { background: var(--surface-muted); color: var(--ink-muted); }
@@ -335,43 +344,79 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   .pill.cold { background: var(--warn-bg); color: var(--warn); }
   .pill.err { background: var(--err-bg); color: var(--err); }
 
-  .preview-scroll {
-    flex: 1;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: 14px;
-    position: relative;
+  /* Aligned 3-column page rows inside the single native scroller */
+  .pages-grid {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 24px;
   }
 
-  .svg-stage {
+  .page-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    contain: layout style;
+  }
+
+  .page-cell {
+    padding: 12px 14px 2px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .page-cell + .page-cell {
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .page-card {
+    position: relative;
     width: 100%;
     max-width: 780px;
-    margin: 0 auto;
-  }
-
-  .svg-doc-card {
     background: #fff;
     border-radius: 3px;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
     overflow: hidden;
+    contain: strict;
   }
 
-  .svg-doc-img {
+  .page-canvas {
     width: 100%;
-    height: auto;
+    height: 100%;
     display: block;
     background: #fff;
   }
 
-  .empty-state {
+  .page-badge {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(24, 24, 27, 0.62);
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .page-placeholder {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: #475569;
-    padding: 56px 16px;
-    font-size: 12.5px;
+    color: #64748b;
+    font-size: 12px;
     font-weight: 500;
+    background: #f8fafc;
+    transition: opacity 120ms ease;
+  }
+
+  .page-placeholder.hidden {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .error-box {
@@ -380,12 +425,13 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     color: #7f1d1d;
     border-radius: 8px;
     padding: 14px 16px;
-    margin: 12px auto;
+    width: 100%;
     max-width: 620px;
     font-family: var(--mono);
     font-size: 11.5px;
     white-space: pre-wrap;
     word-break: break-word;
+    align-self: start;
   }
 
   .error-box .title {
@@ -408,18 +454,10 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  @media (max-width: 1080px) {
-    main.grid {
-      grid-template-columns: 1fr;
-      overflow-y: auto;
-    }
-    .engine-col {
-      min-height: 70vh;
-    }
-    .engine-col + .engine-col {
-      border-left: none;
-      border-top: 1px solid var(--border-strong);
-    }
+  @media (max-width: 960px) {
+    .col-bundle { display: none; }
+    .col-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .page-cell { padding: 8px 6px 2px; }
   }
 </style>
 </head>
@@ -450,34 +488,207 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     </div>
   </header>
 
-  <main class="grid">${columnsHtml}
-  </main>
+  <div class="stage-scroll" id="stage-scroll">
+    <div class="col-headers-sticky">${headersHtml}
+    </div>
+    <main class="pages-grid" id="pages-grid"></main>
+  </div>
 </div>
 
 <script>
 const BOOTSTRAP = ${bootstrap};
+
+// Inline Web Worker: splits a Typst merged SVG off the main thread into
+// individual per-page SVGs with subsetted <defs>, avoiding 113k-node Blink stalls.
+const WORKER_SRC = \`
+function splitMergedSvg(svg) {
+  const firstGt = svg.indexOf(">");
+  const rootOpen = svg.slice(0, firstGt + 1);
+  const defsStart = svg.indexOf("<defs");
+  const defsEnd = defsStart >= 0 ? svg.lastIndexOf("</defs>") : -1;
+  const bodyEnd = defsStart >= 0 ? defsStart : svg.lastIndexOf("</svg>");
+  const body = svg.slice(firstGt + 1, bodyEnd);
+
+  let pageW = 612, pageH = 792;
+  const mBg = body.slice(0, 220).match(/^<path\\\\b[^>]*\\\\bd="M 0 0v ([0-9.]+)h ([0-9.]+)v /);
+  if (mBg) {
+    pageH = Number(mBg[1]);
+    pageW = Number(mBg[2]);
+  } else {
+    const mVb = rootOpen.match(/viewBox="\\\\s*0\\\\s+0\\\\s+([0-9.]+)\\\\s+([0-9.]+)\\\\s*"/);
+    if (mVb) { pageW = Number(mVb[1]); pageH = Number(mVb[2]); }
+  }
+
+  const defsMap = new Map();
+  if (defsStart >= 0 && defsEnd > defsStart) {
+    const defsInner = svg.slice(svg.indexOf(">", defsStart) + 1, defsEnd);
+    let depth = 0, i = 0, start = 0;
+    const n = defsInner.length;
+    while (i < n) {
+      if (defsInner.charCodeAt(i) === 60) {
+        if (defsInner.charCodeAt(i + 1) === 47) {
+          const gt = defsInner.indexOf(">", i + 2);
+          if (gt < 0) break;
+          depth--;
+          i = gt + 1;
+          if (depth === 0) {
+            const chunk = defsInner.slice(start, i);
+            const idm = chunk.slice(0, 160).match(/\\\\bid="([^"]+)"/);
+            if (idm) defsMap.set(idm[1], chunk);
+          }
+          continue;
+        }
+        const gt = defsInner.indexOf(">", i + 1);
+        if (gt < 0) break;
+        const selfClose = defsInner.charCodeAt(gt - 1) === 47;
+        if (depth === 0) start = i;
+        if (!selfClose) depth++;
+        i = gt + 1;
+        if (depth === 0) {
+          const chunk = defsInner.slice(start, i);
+          const idm = chunk.slice(0, 160).match(/\\\\bid="([^"]+)"/);
+          if (idm) defsMap.set(idm[1], chunk);
+        }
+      } else {
+        const next = defsInner.indexOf("<", i + 1);
+        if (next < 0) break;
+        i = next;
+      }
+    }
+  }
+
+  const pageSlices = [];
+  let depth = 0, i = 0;
+  const bn = body.length;
+  let curPageStart = -1;
+  let curPageOpenEnd = -1;
+
+  while (i < bn) {
+    if (body.charCodeAt(i) === 60) {
+      if (body.charCodeAt(i + 1) === 47) {
+        const gt = body.indexOf(">", i + 2);
+        if (gt < 0) break;
+        depth--;
+        if (depth === 0 && curPageStart >= 0) {
+          pageSlices.push(body.slice(curPageOpenEnd, i));
+          curPageStart = -1;
+        }
+        i = gt + 1;
+        continue;
+      }
+      const gt = body.indexOf(">", i + 1);
+      if (gt < 0) break;
+      const selfClose = body.charCodeAt(gt - 1) === 47;
+      if (depth === 0 && !selfClose && body.charCodeAt(i + 1) === 103 && body.charCodeAt(i + 2) === 32) {
+        const tag = body.slice(i, gt + 1);
+        const mTr = tag.match(/^<g transform="translate\\\\(0 ([0-9.]+)\\\\)">$/);
+        if (mTr && Number(mTr[1]) >= pageH) {
+          if (pageSlices.length === 0) {
+            pageSlices.push(body.slice(0, i));
+          }
+          curPageStart = i;
+          curPageOpenEnd = gt + 1;
+        }
+      }
+      if (!selfClose) depth++;
+      i = gt + 1;
+    } else {
+      const next = body.indexOf("<", i + 1);
+      if (next < 0) break;
+      i = next;
+    }
+  }
+  if (pageSlices.length === 0) {
+    pageSlices.push(body);
+  }
+
+  const pageHeader = '<svg viewBox="0 0 ' + pageW + ' ' + pageH + '" width="' + pageW + 'pt" height="' + pageH + 'pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">';
+  const refRe = /(?:xlink:href|href)="#([^"]+)"|url\\\\(#([^)]+)\\\\)/g;
+  const blobs = [];
+
+  for (let p = 0; p < pageSlices.length; p++) {
+    const pBody = pageSlices[p];
+    const used = new Set();
+    let m;
+    refRe.lastIndex = 0;
+    while ((m = refRe.exec(pBody)) !== null) {
+      used.add(m[1] || m[2]);
+    }
+    let defsOut = "";
+    if (used.size > 0 && defsMap.size > 0) {
+      const parts = [];
+      for (const id of used) {
+        const d = defsMap.get(id);
+        if (d) parts.push(d);
+      }
+      defsOut = "<defs>" + parts.join("") + "</defs>";
+    }
+    blobs.push(new Blob([pageHeader, pBody, defsOut, "</svg>"], { type: "image/svg+xml;charset=utf-8" }));
+  }
+  return { pageW, pageH, blobs };
+}
+
+const decoder = new TextDecoder();
+self.onmessage = (e) => {
+  const { id, buf } = e.data;
+  try {
+    const svg = decoder.decode(buf);
+    const out = splitMergedSvg(svg);
+    self.postMessage({ id, ok: true, pageW: out.pageW, pageH: out.pageH, blobs: out.blobs });
+  } catch (err) {
+    self.postMessage({ id, ok: false, error: err && err.message ? err.message : String(err) });
+  }
+};
+\`;
+
+const splitterWorker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "application/javascript" })));
+let splitSeq = 0;
+const splitResolvers = new Map();
+splitterWorker.onmessage = (e) => {
+  const { id, ...rest } = e.data;
+  const resolve = splitResolvers.get(id);
+  if (resolve) {
+    splitResolvers.delete(id);
+    resolve(rest);
+  }
+};
+
+function splitSvgOffThread(buf) {
+  return new Promise((resolve) => {
+    const id = ++splitSeq;
+    splitResolvers.set(id, resolve);
+    splitterWorker.postMessage({ id, buf }, [buf]);
+  });
+}
 
 const els = {
   preset: document.getElementById("preset"),
   rerunBtn: document.getElementById("rerun-btn"),
   verdictSpeed: document.getElementById("verdict-speed"),
   verdictParity: document.getElementById("verdict-parity"),
-  cols: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("col-" + e.id)])),
+  stageScroll: document.getElementById("stage-scroll"),
+  pagesGrid: document.getElementById("pages-grid"),
+  headers: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("hdr-" + e.id)])),
   statuses: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("status-" + e.id)])),
   metrics: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("metrics-" + e.id)])),
-  scrolls: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("scroll-" + e.id)])),
 };
 
 const state = {
   runSeq: 0,
   controller: null,
-  blobUrls: new Map(),
   results: new Map(),
+  // Per-engine split page blobs: engineId -> { pageW, pageH, blobs }
+  enginePages: new Map(),
+  // Grid cells: key = engineId + ":" + pageIdx -> { card, canvas, placeholder, renderedWidth, state }
+  cells: new Map(),
+  visibleRows: new Set(),
+  pageCount: 0,
+  pageW: 612,
+  pageH: 792,
+  renderBusy: false,
+  renderScheduled: false,
+  rowObserver: null,
 };
-
-function fmtBytesMB(b) {
-  return (b / 1048576).toFixed(1);
-}
 
 function fmtSize(b) {
   if (b >= 1048576) return (b / 1048576).toFixed(2) + " MB";
@@ -492,29 +703,206 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function revokeEngineBlob(id) {
-  const prev = state.blobUrls.get(id);
-  if (prev) {
-    URL.revokeObjectURL(prev);
-    state.blobUrls.delete(id);
+function buildSkeletonGrid(pageCount, pageW, pageH) {
+  if (state.rowObserver) state.rowObserver.disconnect();
+  state.cells.clear();
+  state.visibleRows.clear();
+  state.pageCount = pageCount;
+  state.pageW = pageW;
+  state.pageH = pageH;
+  els.pagesGrid.innerHTML = "";
+
+  const ratio = pageW + " / " + pageH;
+  const frag = document.createDocumentFragment();
+
+  for (let p = 0; p < pageCount; p++) {
+    const row = document.createElement("div");
+    row.className = "page-row";
+    row.dataset.page = String(p);
+
+    for (const eng of BOOTSTRAP.engines) {
+      const cell = document.createElement("div");
+      cell.className = "page-cell";
+      cell.dataset.engine = eng.id;
+
+      const card = document.createElement("div");
+      card.className = "page-card";
+      card.style.aspectRatio = ratio;
+
+      const canvas = document.createElement("canvas");
+      canvas.className = "page-canvas";
+      card.appendChild(canvas);
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "page-placeholder";
+      placeholder.innerHTML = p === 0 ? '<span class="spinner"></span> Compiling…' : "Page " + (p + 1);
+      card.appendChild(placeholder);
+
+      const badge = document.createElement("span");
+      badge.className = "page-badge";
+      badge.textContent = "p." + (p + 1) + " / " + pageCount;
+      card.appendChild(badge);
+
+      cell.appendChild(card);
+      row.appendChild(cell);
+
+      state.cells.set(eng.id + ":" + p, {
+        engineId: eng.id,
+        pageIdx: p,
+        cell,
+        card,
+        canvas,
+        placeholder,
+        renderedWidth: 0,
+        status: "empty", // empty | rendering | done
+      });
+    }
+
+    frag.appendChild(row);
+  }
+
+  els.pagesGrid.appendChild(frag);
+
+  // Observe rows with generous vertical margin so pages rasterize just ahead of scroll
+  state.rowObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const p = Number(entry.target.dataset.page);
+        if (entry.isIntersecting) {
+          state.visibleRows.add(p);
+        } else {
+          state.visibleRows.delete(p);
+        }
+      }
+      evictDistantCanvases();
+      scheduleRenderPump();
+    },
+    { root: els.stageScroll, rootMargin: "1400px 0px" },
+  );
+
+  for (const row of els.pagesGrid.children) {
+    state.rowObserver.observe(row);
   }
 }
 
-function setLoadingColumn(engine) {
-  const col = els.cols[engine.id];
-  const st = els.statuses[engine.id];
-  col.classList.remove("winner", "failed");
-  st.className = "pill neutral";
-  st.textContent = "Compiling…";
-  els.scrolls[engine.id].innerHTML = '<div class="empty-state"><span class="spinner"></span> Compiling full document…</div>';
+function updateGridAspectRatio(pageW, pageH) {
+  if (Math.abs(pageW - state.pageW) < 0.5 && Math.abs(pageH - state.pageH) < 0.5) return;
+  state.pageW = pageW;
+  state.pageH = pageH;
+  const ratio = pageW + " / " + pageH;
+  for (const rec of state.cells.values()) {
+    rec.card.style.aspectRatio = ratio;
+  }
+}
+
+function evictDistantCanvases() {
+  if (state.visibleRows.size === 0) return;
+  let minVis = Infinity, maxVis = -Infinity;
+  for (const p of state.visibleRows) {
+    if (p < minVis) minVis = p;
+    if (p > maxVis) maxVis = p;
+  }
+  for (const rec of state.cells.values()) {
+    if (rec.status === "done" && (rec.pageIdx < minVis - 5 || rec.pageIdx > maxVis + 5)) {
+      rec.canvas.width = 0;
+      rec.canvas.height = 0;
+      rec.renderedWidth = 0;
+      rec.status = "empty";
+      rec.placeholder.textContent = "Page " + (rec.pageIdx + 1);
+      rec.placeholder.classList.remove("hidden");
+    }
+  }
+}
+
+function pickNextRenderTask() {
+  if (state.visibleRows.size === 0) return null;
+  const sortedRows = Array.from(state.visibleRows).sort((a, b) => a - b);
+  for (const p of sortedRows) {
+    for (const eng of BOOTSTRAP.engines) {
+      const ep = state.enginePages.get(eng.id);
+      if (!ep || p >= ep.blobs.length) continue;
+      const rec = state.cells.get(eng.id + ":" + p);
+      if (!rec || rec.status === "rendering") continue;
+      const targetCssW = Math.max(200, Math.round(rec.card.clientWidth));
+      if (rec.status === "empty" || Math.abs(rec.renderedWidth - targetCssW) > 40) {
+        return { rec, ep, targetCssW };
+      }
+    }
+  }
+  return null;
+}
+
+function scheduleRenderPump() {
+  if (state.renderBusy || state.renderScheduled) return;
+  state.renderScheduled = true;
+  requestAnimationFrame(() => {
+    state.renderScheduled = false;
+    pumpOnePage();
+  });
+}
+
+async function pumpOnePage() {
+  if (state.renderBusy) return;
+  const task = pickNextRenderTask();
+  if (!task) return;
+
+  const { rec, ep, targetCssW } = task;
+  const runSeq = state.runSeq;
+  rec.status = "rendering";
+  state.renderBusy = true;
+
+  const blob = ep.blobs[rec.pageIdx];
+  const blobUrl = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = blobUrl;
+    if (typeof img.decode === "function") {
+      await img.decode();
+    } else {
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+    }
+    if (runSeq !== state.runSeq) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pxW = Math.round(targetCssW * dpr);
+    const pxH = Math.round(pxW * (ep.pageH / ep.pageW));
+
+    rec.canvas.width = pxW;
+    rec.canvas.height = pxH;
+    const ctx = rec.canvas.getContext("2d", { alpha: false });
+    if (ctx) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, pxW, pxH);
+      ctx.drawImage(img, 0, 0, pxW, pxH);
+    }
+    rec.renderedWidth = targetCssW;
+    rec.status = "done";
+    rec.placeholder.classList.add("hidden");
+  } catch {
+    if (runSeq === state.runSeq) {
+      rec.status = "empty";
+    }
+  } finally {
+    URL.revokeObjectURL(blobUrl);
+    state.renderBusy = false;
+    // Yield to the next animation frame before rasterizing the next page
+    if (runSeq === state.runSeq && pickNextRenderTask()) {
+      scheduleRenderPump();
+    }
+  }
 }
 
 function renderColumnMetrics(engine, r) {
+  const hdr = els.headers[engine.id];
   const metricsEl = els.metrics[engine.id];
   const st = els.statuses[engine.id];
 
   if (!r.ok) {
-    els.cols[engine.id].classList.add("failed");
+    hdr.classList.add("failed");
     st.className = "pill err";
     st.textContent = "HTTP " + r.status;
     metricsEl.innerHTML =
@@ -555,7 +943,7 @@ function updateVerdict() {
   const okResults = [];
 
   for (const e of BOOTSTRAP.engines) {
-    els.cols[e.id].classList.remove("winner");
+    els.headers[e.id].classList.remove("winner");
     const r = state.results.get(e.id);
     if (r && r.ok) okResults.push({ engine: e, r });
   }
@@ -563,7 +951,10 @@ function updateVerdict() {
   if (done < total) {
     els.verdictSpeed.textContent = "Running… (" + done + "/" + total + ")";
     els.verdictParity.className = "verdict-parity";
-    els.verdictParity.textContent = okResults.length > 0 ? okResults.map((x) => x.engine.shortLabel + " " + x.r.effectiveMs.toFixed(0) + "ms").join(" · ") : "Waiting on edge…";
+    els.verdictParity.textContent =
+      okResults.length > 0
+        ? okResults.map((x) => x.engine.shortLabel + " " + x.r.effectiveMs.toFixed(0) + "ms").join(" · ")
+        : "Waiting on edge…";
     return;
   }
 
@@ -576,7 +967,7 @@ function updateVerdict() {
 
   okResults.sort((a, b) => a.r.effectiveMs - b.r.effectiveMs);
   const fastest = okResults[0];
-  els.cols[fastest.engine.id].classList.add("winner");
+  els.headers[fastest.engine.id].classList.add("winner");
 
   if (okResults.length >= 2) {
     const second = okResults[1];
@@ -605,15 +996,28 @@ function updateVerdict() {
   }
 }
 
+function showColumnError(engine, status, message) {
+  const firstRec = state.cells.get(engine.id + ":0");
+  if (firstRec) {
+    firstRec.cell.innerHTML =
+      '<div class="error-box"><div class="title">' + escapeHtml(engine.label) +
+      (status ? ' failed (HTTP ' + status + ')' : ' request error') + '</div>' +
+      escapeHtml(message) + '</div>';
+  }
+}
+
 async function compileEngine(engine, presetId, runSeq, signal) {
   const t0 = performance.now();
   try {
-    const res = await fetch("/api/compile/" + encodeURIComponent(engine.id) + "?preset=" + encodeURIComponent(presetId), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ preset: presetId }),
-      signal,
-    });
+    const res = await fetch(
+      "/api/compile/" + encodeURIComponent(engine.id) + "?preset=" + encodeURIComponent(presetId),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ preset: presetId }),
+        signal,
+      },
+    );
     const ttfbMs = performance.now() - t0;
 
     if (!res.ok) {
@@ -628,14 +1032,12 @@ async function compileEngine(engine, presetId, runSeq, signal) {
       };
       state.results.set(engine.id, result);
       renderColumnMetrics(engine, result);
-      els.scrolls[engine.id].innerHTML =
-        '<div class="error-box"><div class="title">' + escapeHtml(engine.label) + ' failed (HTTP ' + res.status + ')</div>' +
-        escapeHtml(result.error) + '</div>';
+      showColumnError(engine, res.status, result.error);
       updateVerdict();
       return;
     }
 
-    const blob = await res.blob();
+    const buf = await res.arrayBuffer();
     const clientMs = performance.now() - t0;
     if (runSeq !== state.runSeq) return;
 
@@ -643,9 +1045,8 @@ async function compileEngine(engine, presetId, runSeq, signal) {
     const initMs = Number(res.headers.get("x-init-ms")) || 0;
     const cold = res.headers.get("x-cold") === "1";
     const pages = Number(res.headers.get("x-pages")) || 0;
-    const outBytes = Number(res.headers.get("x-out-bytes")) || blob.size;
+    const outBytes = Number(res.headers.get("x-out-bytes")) || buf.byteLength;
     const sha256 = res.headers.get("x-sha256");
-    const aspectRatio = res.headers.get("x-svg-aspect-ratio");
 
     const result = {
       ok: true,
@@ -661,31 +1062,38 @@ async function compileEngine(engine, presetId, runSeq, signal) {
       sha256,
     };
 
-    revokeEngineBlob(engine.id);
-    const url = URL.createObjectURL(blob);
-    state.blobUrls.set(engine.id, url);
-
-    const scrollEl = els.scrolls[engine.id];
-    scrollEl.scrollTop = 0;
-    scrollEl.innerHTML = "";
-
-    const stage = document.createElement("div");
-    stage.className = "svg-stage";
-    const card = document.createElement("div");
-    card.className = "svg-doc-card";
-    const img = document.createElement("img");
-    img.className = "svg-doc-img";
-    img.decoding = "async";
-    if (aspectRatio) img.style.aspectRatio = aspectRatio;
-    img.src = url;
-    img.alt = engine.label + " rendered document (" + pages + " pages)";
-    card.appendChild(img);
-    stage.appendChild(card);
-    scrollEl.appendChild(stage);
-
     state.results.set(engine.id, result);
     renderColumnMetrics(engine, result);
     updateVerdict();
+
+    // Split into per-page SVGs off the main thread so Blink never parses a 113k-node SVG at once
+    const split = await splitSvgOffThread(buf);
+    if (runSeq !== state.runSeq) return;
+
+    if (!split.ok) {
+      showColumnError(engine, 0, "SVG split failed: " + split.error);
+      return;
+    }
+
+    if (split.blobs.length !== state.pageCount) {
+      // Rebuild only if actual page count differs from preset metadata
+      buildSkeletonGrid(split.blobs.length, split.pageW, split.pageH);
+    } else {
+      updateGridAspectRatio(split.pageW, split.pageH);
+    }
+
+    state.enginePages.set(engine.id, {
+      pageW: split.pageW,
+      pageH: split.pageH,
+      blobs: split.blobs,
+    });
+
+    // Update page 0 placeholder text while waiting for its 1-frame canvas paint
+    const rec0 = state.cells.get(engine.id + ":0");
+    if (rec0 && rec0.status === "empty") {
+      rec0.placeholder.textContent = "Rendering…";
+    }
+    scheduleRenderPump();
   } catch (err) {
     if (err && err.name === "AbortError") return;
     if (runSeq !== state.runSeq) return;
@@ -699,9 +1107,7 @@ async function compileEngine(engine, presetId, runSeq, signal) {
     };
     state.results.set(engine.id, result);
     renderColumnMetrics(engine, result);
-    els.scrolls[engine.id].innerHTML =
-      '<div class="error-box"><div class="title">' + escapeHtml(engine.label) + ' request error</div>' +
-      escapeHtml(result.error) + '</div>';
+    showColumnError(engine, 0, result.error);
     updateVerdict();
   }
 }
@@ -711,16 +1117,25 @@ async function runAll() {
   state.controller = new AbortController();
   const runSeq = ++state.runSeq;
   state.results.clear();
+  state.enginePages.clear();
 
   const presetId = els.preset.value;
+  const presetMeta = BOOTSTRAP.presets.find((p) => p.id === presetId) || BOOTSTRAP.presets[0];
+  const isA4 = presetId === "04-stress-tables-math";
+
   els.rerunBtn.disabled = true;
   els.verdictSpeed.textContent = "Running… (0/3)";
   els.verdictParity.className = "verdict-parity";
   els.verdictParity.textContent = "Dispatching 3 parallel edge compiles…";
 
   for (const engine of BOOTSTRAP.engines) {
-    setLoadingColumn(engine);
+    els.headers[engine.id].classList.remove("winner", "failed");
+    els.statuses[engine.id].className = "pill neutral";
+    els.statuses[engine.id].textContent = "Compiling…";
   }
+
+  els.stageScroll.scrollTop = 0;
+  buildSkeletonGrid(presetMeta.pages, isA4 ? 595.28 : 612, isA4 ? 841.89 : 792);
 
   await Promise.all(
     BOOTSTRAP.engines.map((engine) =>
@@ -736,60 +1151,11 @@ async function runAll() {
 els.preset.addEventListener("change", () => runAll());
 els.rerunBtn.addEventListener("click", () => runAll());
 
-// Smooth 3-way active-leader scroll sync without ping-pong fighting.
-(function setupSyncScroll(panes) {
-  let leader = null;
-  let releaseTimer = null;
-  const expectedTop = new WeakMap();
-
-  function claimLeader(el) {
-    leader = el;
-    if (releaseTimer) clearTimeout(releaseTimer);
-    releaseTimer = setTimeout(() => {
-      leader = null;
-      releaseTimer = null;
-    }, 140);
-  }
-
-  function syncFrom(src) {
-    const expected = expectedTop.get(src);
-    if (expected !== undefined && Math.abs(src.scrollTop - expected) <= 1.5 && leader && leader !== src) {
-      expectedTop.delete(src);
-      return;
-    }
-    if (leader && leader !== src) return;
-    claimLeader(src);
-
-    const maxSrc = src.scrollHeight - src.clientHeight;
-    const ratio = maxSrc > 0 ? src.scrollTop / maxSrc : 0;
-
-    for (const dst of panes) {
-      if (dst === src) continue;
-      const maxDst = dst.scrollHeight - dst.clientHeight;
-      const targetTop = maxSrc > 0 && maxDst > 0 ? ratio * maxDst : src.scrollTop;
-      if (Math.abs(dst.scrollTop - targetTop) > 0.5) {
-        expectedTop.set(dst, targetTop);
-        dst.scrollTop = targetTop;
-      }
-    }
-  }
-
-  for (const el of panes) {
-    el.addEventListener("wheel", () => claimLeader(el), { passive: true });
-    el.addEventListener("touchstart", () => claimLeader(el), { passive: true });
-    el.addEventListener("pointerdown", () => claimLeader(el), { passive: true });
-    el.addEventListener("scroll", () => syncFrom(el), { passive: true });
-    el.addEventListener("scrollend", () => {
-      if (leader === el) {
-        leader = null;
-        if (releaseTimer) {
-          clearTimeout(releaseTimer);
-          releaseTimer = null;
-        }
-      }
-    }, { passive: true });
-  }
-})(BOOTSTRAP.engines.map((e) => els.scrolls[e.id]));
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => scheduleRenderPump(), 150);
+}, { passive: true });
 
 runAll();
 </script>
