@@ -1,0 +1,1405 @@
+{
+  "timestamp": "2026-12-25T11:29:52.113Z",
+  "startTimeIso": "2026-12-25T11:29:52.113Z",
+  "workers": {
+    "mbt-wasm-gc": {
+      "worker": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "url": "https://typst-bench-mbt-wasm-gc.jeremymorrell.workers.dev",
+      "health": {
+        "status": 200,
+        "cfRay": "a6fa9eb76e66dfdb-YVR",
+        "wallMs": 373.69,
+        "body": {
+          "impl": "moonbit-wasm-gc",
+          "typstVersion": "0.15.1-e58a63a-mbt-wasm-gc",
+          "hasStagedApi": true,
+          "isSession": false,
+          "defaultSessionEvictMaxAge": 1,
+          "sessionEdits": 0,
+          "wasmLinearMemoryBytes": 1507328,
+          "wasmMemInitialBytes": 65536,
+          "wasmMemAfterInitBytes": 1507328,
+          "fontsLoaded": 17,
+          "initMs": 24,
+          "wasmInstantiateMs": 0,
+          "fontsFetchMs": 24,
+          "fontsLoadMs": 0
+        }
+      },
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "expectedPages": 11,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9eb91986dfdb-YVR",
+              "wallMs": 1591.7,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 1507328,
+              "pages": 11,
+              "cold": true,
+              "outBytes": 539065,
+              "validOutput": true,
+              "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+              "errorText": null
+            },
+            "coldCompileMs": {
+              "n": 1,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0
+              ]
+            },
+            "coldInitMs": {
+              "n": 1,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0
+              ]
+            },
+            "warmCompileMs": {
+              "n": 4,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 4,
+              "min": 752.55,
+              "p50": 848.8,
+              "mean": 893.4,
+              "p95": 1051.3,
+              "max": 1051.3,
+              "samples": [
+                752.55,
+                920.96,
+                1051.3,
+                848.8
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 752.55,
+              "p50": 920.96,
+              "mean": 1033.06,
+              "p95": 1591.7,
+              "max": 1591.7,
+              "samples": [
+                1591.7,
+                752.55,
+                920.96,
+                1051.3,
+                848.8
+              ]
+            },
+            "wasmMemBeforeMB": 1.44,
+            "wasmMemAfterMaxMB": 1.44,
+            "pages": 11,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 539065,
+            "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9eb91986dfdb-YVR",
+                "wallMs": 1591.7,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 1507328,
+                "pages": 11,
+                "cold": true,
+                "outBytes": 539065,
+                "validOutput": true,
+                "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ec2fc4adfdb-YVR",
+                "wallMs": 752.55,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 1507328,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 539065,
+                "validOutput": true,
+                "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ec7adaedfdb-YVR",
+                "wallMs": 920.96,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 1507328,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 539065,
+                "validOutput": true,
+                "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ecdd889dfdb-YVR",
+                "wallMs": 1051.3,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 1507328,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 539065,
+                "validOutput": true,
+                "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ed47e22dfdb-YVR",
+                "wallMs": 848.8,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 1507328,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 539065,
+                "validOutput": true,
+                "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+                "errorText": null
+              }
+            ]
+          },
+          "svg": {
+            "expectedPages": 11,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9ed95ec8dfdb-YVR",
+              "wallMs": 870.26,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 5570560,
+              "pages": 11,
+              "cold": false,
+              "outBytes": 5490268,
+              "validOutput": true,
+              "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 726.9,
+              "p50": 848.26,
+              "mean": 860.46,
+              "p95": 1066.77,
+              "max": 1066.77,
+              "samples": [
+                870.26,
+                726.9,
+                790.09,
+                1066.77,
+                848.26
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 726.9,
+              "p50": 848.26,
+              "mean": 860.46,
+              "p95": 1066.77,
+              "max": 1066.77,
+              "samples": [
+                870.26,
+                726.9,
+                790.09,
+                1066.77,
+                848.26
+              ]
+            },
+            "wasmMemBeforeMB": 1.44,
+            "wasmMemAfterMaxMB": 5.31,
+            "pages": 11,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 5490268,
+            "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9ed95ec8dfdb-YVR",
+                "wallMs": 870.26,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 1507328,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 5490268,
+                "validOutput": true,
+                "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9edec83ddfdb-YVR",
+                "wallMs": 726.9,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 5490268,
+                "validOutput": true,
+                "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ee35936dfdb-YVR",
+                "wallMs": 790.09,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 5490268,
+                "validOutput": true,
+                "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ee85ad9dfdb-YVR",
+                "wallMs": 1066.77,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 5490268,
+                "validOutput": true,
+                "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9eef0fc9dfdb-YVR",
+                "wallMs": 848.26,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 5490268,
+                "validOutput": true,
+                "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+                "errorText": null
+              }
+            ]
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "expectedPages": 11,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9ef46942dfdb-YVR",
+              "wallMs": 979.53,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 5570560,
+              "memAfterBytes": 5570560,
+              "pages": 11,
+              "cold": false,
+              "outBytes": 655338,
+              "validOutput": true,
+              "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 760,
+              "p50": 887.25,
+              "mean": 871.13,
+              "p95": 979.53,
+              "max": 979.53,
+              "samples": [
+                979.53,
+                917.4,
+                887.25,
+                811.47,
+                760
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 760,
+              "p50": 887.25,
+              "mean": 871.13,
+              "p95": 979.53,
+              "max": 979.53,
+              "samples": [
+                979.53,
+                917.4,
+                887.25,
+                811.47,
+                760
+              ]
+            },
+            "wasmMemBeforeMB": 5.31,
+            "wasmMemAfterMaxMB": 5.31,
+            "pages": 11,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 655338,
+            "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9ef46942dfdb-YVR",
+                "wallMs": 979.53,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 655338,
+                "validOutput": true,
+                "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9efa8bfcdfdb-YVR",
+                "wallMs": 917.4,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 655338,
+                "validOutput": true,
+                "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f004e2fdfdb-YVR",
+                "wallMs": 887.25,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 655338,
+                "validOutput": true,
+                "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f05c931dfdb-YVR",
+                "wallMs": 811.47,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 655338,
+                "validOutput": true,
+                "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f0aeb65dfdb-YVR",
+                "wallMs": 760,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 5570560,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 655338,
+                "validOutput": true,
+                "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+                "errorText": null
+              }
+            ]
+          },
+          "svg": {
+            "expectedPages": 11,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9f0fad79dfdb-YVR",
+              "wallMs": 734.11,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 5570560,
+              "memAfterBytes": 6553600,
+              "pages": 11,
+              "cold": false,
+              "outBytes": 6438828,
+              "validOutput": true,
+              "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 734.11,
+              "p50": 752.9,
+              "mean": 783.37,
+              "p95": 905.25,
+              "max": 905.25,
+              "samples": [
+                734.11,
+                905.25,
+                752.9,
+                788.1,
+                736.51
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 734.11,
+              "p50": 752.9,
+              "mean": 783.37,
+              "p95": 905.25,
+              "max": 905.25,
+              "samples": [
+                734.11,
+                905.25,
+                752.9,
+                788.1,
+                736.51
+              ]
+            },
+            "wasmMemBeforeMB": 5.31,
+            "wasmMemAfterMaxMB": 6.25,
+            "pages": 11,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 6438828,
+            "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9f0fad79dfdb-YVR",
+                "wallMs": 734.11,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 5570560,
+                "memAfterBytes": 6553600,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 6438828,
+                "validOutput": true,
+                "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f144e66dfdb-YVR",
+                "wallMs": 905.25,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 6438828,
+                "validOutput": true,
+                "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f19f982dfdb-YVR",
+                "wallMs": 752.9,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 6438828,
+                "validOutput": true,
+                "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f1ebbd9dfdb-YVR",
+                "wallMs": 788.1,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 6438828,
+                "validOutput": true,
+                "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f23adebdfdb-YVR",
+                "wallMs": 736.51,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 11,
+                "cold": false,
+                "outBytes": 6438828,
+                "validOutput": true,
+                "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+                "errorText": null
+              }
+            ]
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "expectedPages": 41,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9f284ec1dfdb-YVR",
+              "wallMs": 1175.52,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 6553600,
+              "memAfterBytes": 6553600,
+              "pages": 41,
+              "cold": false,
+              "outBytes": 910100,
+              "validOutput": true,
+              "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 1175.52,
+              "p50": 1219,
+              "mean": 1207.86,
+              "p95": 1235.01,
+              "max": 1235.01,
+              "samples": [
+                1175.52,
+                1235.01,
+                1230.18,
+                1179.57,
+                1219
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 1175.52,
+              "p50": 1219,
+              "mean": 1207.86,
+              "p95": 1235.01,
+              "max": 1235.01,
+              "samples": [
+                1175.52,
+                1235.01,
+                1230.18,
+                1179.57,
+                1219
+              ]
+            },
+            "wasmMemBeforeMB": 6.25,
+            "wasmMemAfterMaxMB": 6.25,
+            "pages": 41,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 910100,
+            "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9f284ec1dfdb-YVR",
+                "wallMs": 1175.52,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 910100,
+                "validOutput": true,
+                "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f2fadd8dfdb-YVR",
+                "wallMs": 1235.01,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 910100,
+                "validOutput": true,
+                "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f376ec5dfdb-YVR",
+                "wallMs": 1230.18,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 910100,
+                "validOutput": true,
+                "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f3f1caedfdb-YVR",
+                "wallMs": 1179.57,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 910100,
+                "validOutput": true,
+                "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f4679f0dfdb-YVR",
+                "wallMs": 1219,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 6553600,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 910100,
+                "validOutput": true,
+                "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+                "errorText": null
+              }
+            ]
+          },
+          "svg": {
+            "expectedPages": 41,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9f4e1fd6dfdb-YVR",
+              "wallMs": 1520.5,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 6553600,
+              "memAfterBytes": 13369344,
+              "pages": 41,
+              "cold": false,
+              "outBytes": 13296664,
+              "validOutput": true,
+              "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 1053.36,
+              "p50": 1403.99,
+              "mean": 1361.63,
+              "p95": 1520.5,
+              "max": 1520.5,
+              "samples": [
+                1520.5,
+                1376.61,
+                1053.36,
+                1453.67,
+                1403.99
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 1053.36,
+              "p50": 1403.99,
+              "mean": 1361.63,
+              "p95": 1520.5,
+              "max": 1520.5,
+              "samples": [
+                1520.5,
+                1376.61,
+                1053.36,
+                1453.67,
+                1403.99
+              ]
+            },
+            "wasmMemBeforeMB": 6.25,
+            "wasmMemAfterMaxMB": 12.75,
+            "pages": 41,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 13296664,
+            "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9f4e1fd6dfdb-YVR",
+                "wallMs": 1520.5,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 6553600,
+                "memAfterBytes": 13369344,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 13296664,
+                "validOutput": true,
+                "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f57a8f2dfdb-YVR",
+                "wallMs": 1376.61,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 13296664,
+                "validOutput": true,
+                "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f605a59dfdb-YVR",
+                "wallMs": 1053.36,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 13296664,
+                "validOutput": true,
+                "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f66fd8adfdb-YVR",
+                "wallMs": 1453.67,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 13296664,
+                "validOutput": true,
+                "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f700812dfdb-YVR",
+                "wallMs": 1403.99,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 41,
+                "cold": false,
+                "outBytes": 13296664,
+                "validOutput": true,
+                "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+                "errorText": null
+              }
+            ]
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "expectedPages": 20,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9f78d87edfdb-YVR",
+              "wallMs": 2296.22,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 13369344,
+              "memAfterBytes": 13369344,
+              "pages": 20,
+              "cold": false,
+              "outBytes": 1170029,
+              "validOutput": true,
+              "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 2124.92,
+              "p50": 2203.1,
+              "mean": 2344.63,
+              "p95": 2950.4,
+              "max": 2950.4,
+              "samples": [
+                2296.22,
+                2203.1,
+                2950.4,
+                2124.92,
+                2148.49
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 2124.92,
+              "p50": 2203.1,
+              "mean": 2344.63,
+              "p95": 2950.4,
+              "max": 2950.4,
+              "samples": [
+                2296.22,
+                2203.1,
+                2950.4,
+                2124.92,
+                2148.49
+              ]
+            },
+            "wasmMemBeforeMB": 12.75,
+            "wasmMemAfterMaxMB": 12.75,
+            "pages": 20,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 1170029,
+            "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9f78d87edfdb-YVR",
+                "wallMs": 2296.22,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 1170029,
+                "validOutput": true,
+                "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f873bb7dfdb-YVR",
+                "wallMs": 2203.1,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 1170029,
+                "validOutput": true,
+                "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9f950e69dfdb-YVR",
+                "wallMs": 2950.4,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 1170029,
+                "validOutput": true,
+                "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9fa779e5dfdb-YVR",
+                "wallMs": 2124.92,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 1170029,
+                "validOutput": true,
+                "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9fb4bb48dfdb-YVR",
+                "wallMs": 2148.49,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 1170029,
+                "validOutput": true,
+                "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+                "errorText": null
+              }
+            ]
+          },
+          "svg": {
+            "expectedPages": 20,
+            "attempts": 5,
+            "successes": 5,
+            "failures": 0,
+            "firstRun": {
+              "status": 200,
+              "cfRay": "a6fa9fc22ce2dfdb-YVR",
+              "wallMs": 2578.03,
+              "compileMs": 0,
+              "initMs": 0,
+              "memBeforeBytes": 13369344,
+              "memAfterBytes": 13369344,
+              "pages": 20,
+              "cold": false,
+              "outBytes": 7374836,
+              "validOutput": true,
+              "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+              "errorText": null
+            },
+            "coldCompileMs": null,
+            "coldInitMs": null,
+            "warmCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 2017.64,
+              "p50": 2026.85,
+              "mean": 2142.82,
+              "p95": 2578.03,
+              "max": 2578.03,
+              "samples": [
+                2578.03,
+                2017.64,
+                2025.59,
+                2066,
+                2026.85
+              ]
+            },
+            "allOkCompileMs": {
+              "n": 5,
+              "min": 0,
+              "p50": 0,
+              "mean": 0,
+              "p95": 0,
+              "max": 0,
+              "samples": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "allOkWallMs": {
+              "n": 5,
+              "min": 2017.64,
+              "p50": 2026.85,
+              "mean": 2142.82,
+              "p95": 2578.03,
+              "max": 2578.03,
+              "samples": [
+                2578.03,
+                2017.64,
+                2025.59,
+                2066,
+                2026.85
+              ]
+            },
+            "wasmMemBeforeMB": 12.75,
+            "wasmMemAfterMaxMB": 12.75,
+            "pages": 20,
+            "pagesMatch": true,
+            "validOutput": true,
+            "outBytes": 7374836,
+            "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+            "errorSample": null,
+            "runs": [
+              {
+                "status": 200,
+                "cfRay": "a6fa9fc22ce2dfdb-YVR",
+                "wallMs": 2578.03,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 7374836,
+                "validOutput": true,
+                "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9fd25c6ddfdb-YVR",
+                "wallMs": 2017.64,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 7374836,
+                "validOutput": true,
+                "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9fdefc53dfdb-YVR",
+                "wallMs": 2025.59,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 7374836,
+                "validOutput": true,
+                "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9febad4bdfdb-YVR",
+                "wallMs": 2066,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 7374836,
+                "validOutput": true,
+                "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+                "errorText": null
+              },
+              {
+                "status": 200,
+                "cfRay": "a6fa9ff89c74dfdb-YVR",
+                "wallMs": 2026.85,
+                "compileMs": 0,
+                "initMs": 0,
+                "memBeforeBytes": 13369344,
+                "memAfterBytes": 13369344,
+                "pages": 20,
+                "cold": false,
+                "outBytes": 7374836,
+                "validOutput": true,
+                "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+                "errorText": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "endTimeIso": "2026-12-25T20:34:11.405Z"
+}

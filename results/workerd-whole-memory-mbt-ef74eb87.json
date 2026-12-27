@@ -1,0 +1,1001 @@
+{
+  "timestamp": "2026-12-25T20:21:54.865Z",
+  "branch": "perf/kill-start-turbofan",
+  "baseRev": "90f5af7b",
+  "binarySize": {
+    "before": {
+      "rawBytes": 8281573,
+      "rawMiB": 7.9,
+      "gzip9Bytes": 4432304,
+      "gzip9MiB": 4.23
+    },
+    "after": {
+      "rawBytes": 8208927,
+      "rawMiB": 7.83,
+      "gzip9Bytes": 4414780,
+      "gzip9MiB": 4.21
+    },
+    "deltaBytes": {
+      "raw": -72646,
+      "gzip9": -17524
+    }
+  },
+  "startFunction": {
+    "before": {
+      "bodyBytes": 234289,
+      "bodyKiB": 228.8,
+      "watLines": 97232,
+      "loops": 44,
+      "arraySet": 7776,
+      "turbofanTriggered": true,
+      "turbofanMs": 1961,
+      "turbofanPeakMiB": 527.7,
+      "tieringBudgetBurned": "20M-30M"
+    },
+    "after": {
+      "bodyBytes": 141567,
+      "bodyKiB": 138.2,
+      "watLines": 65745,
+      "loops": 10,
+      "typstLoops": 0,
+      "arraySet": 2132,
+      "typstArraySet": 0,
+      "turbofanTriggered": false,
+      "tieringBudgetBurned": "1.0M-1.5M"
+    }
+  },
+  "nodeInit": {
+    "before": {
+      "compileMs": 11.94,
+      "instantiateMs": 16.62,
+      "real_s": 3,
+      "user_s": 2.86,
+      "sys_s": 0.06,
+      "max_rss_bytes": 712032256,
+      "max_rss_mib": 679.05,
+      "peak_footprint_bytes": 680677216,
+      "total_peak_footprint_mib": 649.14,
+      "turbofanCount": 2,
+      "turbofanLines": [
+        "Compiled function 0x102b35d18#17871 using TurboFan, took 210 μs and 75296 / 265280 max/total bytes; bodysize 207 codesize 420 name wasm-function#17871",
+        "Compiled function 0x102b35d18#18260 using TurboFan, took 2913677 μs and 553308728 / 763252248 max/total bytes; bodysize 234289 codesize 2682444 name wasm-function#18260"
+      ],
+      "liftoffStart": "Compiled function 0x102b35d18#18260 using Liftoff, took 6546 μs and 9165448 bytes; bodysize 234289 codesize 1676336"
+    },
+    "after": {
+      "compileMs": 9.58,
+      "instantiateMs": 9.17,
+      "real_s": 2.59,
+      "user_s": 0.09,
+      "sys_s": 0.01,
+      "max_rss_bytes": 88408064,
+      "max_rss_mib": 84.31,
+      "peak_footprint_bytes": 57953952,
+      "total_peak_footprint_mib": 55.27,
+      "turbofanCount": 0,
+      "turbofanLines": [],
+      "liftoffStart": "Compiled function 0x102719888#18259 using Liftoff, took 4422 μs and 7404600 bytes; bodysize 141567 codesize 1266692"
+    }
+  },
+  "idleEmptyWorker": {
+    "runs": [
+      {
+        "exitCode": 0,
+        "real_s": 0.03,
+        "user_s": 0,
+        "sys_s": 0,
+        "max_rss_bytes": 34537472,
+        "max_rss_mib": 32.94,
+        "peak_footprint_bytes": 6701776,
+        "total_peak_footprint_mib": 6.39
+      },
+      {
+        "exitCode": 0,
+        "real_s": 0.02,
+        "user_s": 0,
+        "sys_s": 0,
+        "max_rss_bytes": 34504704,
+        "max_rss_mib": 32.91,
+        "peak_footprint_bytes": 6685416,
+        "total_peak_footprint_mib": 6.38
+      }
+    ],
+    "mean_peak_footprint_mib": 6.38
+  },
+  "workerdUnconstrained": {
+    "before": {
+      "label": "MoonBit WasmGC (Opt 90f5af7b)",
+      "afterColdInitFonts": {
+        "exitCode": 0,
+        "status": 200,
+        "fontsLoaded": 17,
+        "initMs": 21,
+        "wasmInstantiateMs": 10,
+        "fontsFetchMs": 2,
+        "fontsLoadMs": 9,
+        "linear_mem_mib": 1.44,
+        "total_peak_footprint_mib": 673,
+        "delta_over_idle_mib": 666.53,
+        "max_rss_mib": 707.72,
+        "real_s": 1.7,
+        "user_s": 1.67,
+        "sys_s": 0.04
+      },
+      "afterColdInitFontsSettled1s": {
+        "exitCode": 0,
+        "total_peak_footprint_mib": 683.13,
+        "delta_over_idle_mib": 676.66,
+        "max_rss_mib": 717.89,
+        "linear_mem_mib": 1.44,
+        "real_s": 1.68,
+        "user_s": 1.66,
+        "sys_s": 0.04
+      },
+      "docs": {
+        "01-magazine-essay": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 5490268,
+            "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+            "svgParity": true,
+            "total_peak_footprint_mib": 841.24,
+            "peak_footprint_bytes": 882099640,
+            "delta_over_idle_mib": 834.77,
+            "max_rss_mib": 881.61,
+            "max_rss_bytes": 924434432,
+            "linear_mem_mib": 5.31,
+            "linear_mem_bytes": 5570560,
+            "cold_compile_ms": 345,
+            "warm_compile_ms": 166,
+            "warm_compile_samples_ms": [
+              167,
+              165
+            ],
+            "warm_wall_ms": 183.43,
+            "real_s": 1.83,
+            "user_s": 3.34,
+            "sys_s": 0.08,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 539065,
+            "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+            "svgParity": null,
+            "total_peak_footprint_mib": 851.89,
+            "peak_footprint_bytes": 893273528,
+            "delta_over_idle_mib": 845.42,
+            "max_rss_mib": 892.27,
+            "max_rss_bytes": 935608320,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 344,
+            "warm_compile_ms": 165,
+            "warm_compile_samples_ms": [
+              165,
+              165
+            ],
+            "warm_wall_ms": 198.44,
+            "real_s": 1.77,
+            "user_s": 3.54,
+            "sys_s": 0.07,
+            "error": null
+          }
+        },
+        "02-academic-paper": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 6438828,
+            "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+            "svgParity": true,
+            "total_peak_footprint_mib": 846.03,
+            "peak_footprint_bytes": 887129552,
+            "delta_over_idle_mib": 839.56,
+            "max_rss_mib": 886.36,
+            "max_rss_bytes": 929415168,
+            "linear_mem_mib": 6.25,
+            "linear_mem_bytes": 6553600,
+            "cold_compile_ms": 343,
+            "warm_compile_ms": 166.5,
+            "warm_compile_samples_ms": [
+              171,
+              162
+            ],
+            "warm_wall_ms": 185.18,
+            "real_s": 1.75,
+            "user_s": 3.45,
+            "sys_s": 0.08,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 655338,
+            "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+            "svgParity": null,
+            "total_peak_footprint_mib": 839.45,
+            "peak_footprint_bytes": 880231840,
+            "delta_over_idle_mib": 832.99,
+            "max_rss_mib": 879.84,
+            "max_rss_bytes": 922583040,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 343,
+            "warm_compile_ms": 169,
+            "warm_compile_samples_ms": [
+              175,
+              163
+            ],
+            "warm_wall_ms": 212.43,
+            "real_s": 1.78,
+            "user_s": 3.8,
+            "sys_s": 0.07,
+            "error": null
+          }
+        },
+        "03-magpie-anthology": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 13296664,
+            "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+            "svgParity": true,
+            "total_peak_footprint_mib": 974.13,
+            "peak_footprint_bytes": 1021445728,
+            "delta_over_idle_mib": 967.66,
+            "max_rss_mib": 1014.16,
+            "max_rss_bytes": 1063419904,
+            "linear_mem_mib": 12.75,
+            "linear_mem_bytes": 13369344,
+            "cold_compile_ms": 467,
+            "warm_compile_ms": 268.5,
+            "warm_compile_samples_ms": [
+              272,
+              265
+            ],
+            "warm_wall_ms": 295.75,
+            "real_s": 1.9,
+            "user_s": 3.91,
+            "sys_s": 0.09,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 910100,
+            "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+            "svgParity": null,
+            "total_peak_footprint_mib": 863.53,
+            "peak_footprint_bytes": 905479656,
+            "delta_over_idle_mib": 857.06,
+            "max_rss_mib": 903.88,
+            "max_rss_bytes": 947781632,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 471,
+            "warm_compile_ms": 274.5,
+            "warm_compile_samples_ms": [
+              283,
+              266
+            ],
+            "warm_wall_ms": 322.29,
+            "real_s": 1.83,
+            "user_s": 4.15,
+            "sys_s": 0.08,
+            "error": null
+          }
+        },
+        "04-stress-tables-math": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 7374836,
+            "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+            "svgParity": true,
+            "total_peak_footprint_mib": 945.19,
+            "peak_footprint_bytes": 991102512,
+            "delta_over_idle_mib": 938.72,
+            "max_rss_mib": 985.2,
+            "max_rss_bytes": 1033060352,
+            "linear_mem_mib": 7.13,
+            "linear_mem_bytes": 7471104,
+            "cold_compile_ms": 542,
+            "warm_compile_ms": 401,
+            "warm_compile_samples_ms": [
+              398,
+              404
+            ],
+            "warm_wall_ms": 421.8,
+            "real_s": 1.8,
+            "user_s": 4.12,
+            "sys_s": 0.08,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 1170029,
+            "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+            "svgParity": null,
+            "total_peak_footprint_mib": 968.5,
+            "peak_footprint_bytes": 1015547488,
+            "delta_over_idle_mib": 962.03,
+            "max_rss_mib": 1008.52,
+            "max_rss_bytes": 1057505280,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 544,
+            "warm_compile_ms": 399,
+            "warm_compile_samples_ms": [
+              397,
+              401
+            ],
+            "warm_wall_ms": 457.64,
+            "real_s": 1.91,
+            "user_s": 4.59,
+            "sys_s": 0.09,
+            "error": null
+          }
+        }
+      }
+    },
+    "after": {
+      "label": "MoonBit WasmGC (perf/kill-start-turbofan)",
+      "afterColdInitFonts": {
+        "exitCode": 0,
+        "status": 200,
+        "fontsLoaded": 17,
+        "initMs": 17,
+        "wasmInstantiateMs": 6,
+        "fontsFetchMs": 2,
+        "fontsLoadMs": 9,
+        "linear_mem_mib": 1.44,
+        "real_s": 0.06,
+        "user_s": 0.05,
+        "sys_s": 0,
+        "max_rss_bytes": 162054144,
+        "max_rss_mib": 154.55,
+        "peak_footprint_bytes": 125944744,
+        "total_peak_footprint_mib": 120.11,
+        "delta_over_idle_mib": 113.73
+      },
+      "afterColdInitFontsSettled1s": {
+        "exitCode": 0,
+        "linear_mem_mib": 1.44,
+        "real_s": 1.1,
+        "user_s": 0.05,
+        "sys_s": 0.01,
+        "max_rss_bytes": 161873920,
+        "max_rss_mib": 154.38,
+        "peak_footprint_bytes": 125748112,
+        "total_peak_footprint_mib": 119.92,
+        "delta_over_idle_mib": 113.54
+      },
+      "docs": {
+        "01-magazine-essay": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 5490268,
+            "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+            "svgParity": true,
+            "real_s": 0.82,
+            "user_s": 1.57,
+            "sys_s": 0.04,
+            "max_rss_bytes": 400228352,
+            "max_rss_mib": 381.69,
+            "peak_footprint_bytes": 357958712,
+            "total_peak_footprint_mib": 341.38,
+            "delta_over_idle_mib": 335,
+            "linear_mem_mib": 5.31,
+            "linear_mem_bytes": 5570560,
+            "cold_compile_ms": 340,
+            "warm_compile_ms": 167.5,
+            "warm_compile_samples_ms": [
+              172,
+              163
+            ],
+            "warm_render_ms": 12.5,
+            "warm_wall_ms": 184.53,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 539065,
+            "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+            "svgParity": null,
+            "real_s": 0.86,
+            "user_s": 1.73,
+            "sys_s": 0.03,
+            "max_rss_bytes": 373604352,
+            "max_rss_mib": 356.3,
+            "peak_footprint_bytes": 331318304,
+            "total_peak_footprint_mib": 315.97,
+            "delta_over_idle_mib": 309.59,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 316,
+            "warm_compile_ms": 165,
+            "warm_compile_samples_ms": [
+              166,
+              164
+            ],
+            "warm_render_ms": 27.5,
+            "warm_wall_ms": 196.28,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "02-academic-paper": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 6438828,
+            "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+            "svgParity": true,
+            "real_s": 0.78,
+            "user_s": 1.66,
+            "sys_s": 0.03,
+            "max_rss_bytes": 417136640,
+            "max_rss_mib": 397.81,
+            "peak_footprint_bytes": 374965352,
+            "total_peak_footprint_mib": 357.59,
+            "delta_over_idle_mib": 351.21,
+            "linear_mem_mib": 6.25,
+            "linear_mem_bytes": 6553600,
+            "cold_compile_ms": 315,
+            "warm_compile_ms": 162,
+            "warm_compile_samples_ms": [
+              166,
+              158
+            ],
+            "warm_render_ms": 12,
+            "warm_wall_ms": 179.96,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 655338,
+            "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+            "svgParity": null,
+            "real_s": 0.86,
+            "user_s": 1.95,
+            "sys_s": 0.03,
+            "max_rss_bytes": 412368896,
+            "max_rss_mib": 393.27,
+            "peak_footprint_bytes": 370115664,
+            "total_peak_footprint_mib": 352.97,
+            "delta_over_idle_mib": 346.59,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 318,
+            "warm_compile_ms": 165.5,
+            "warm_compile_samples_ms": [
+              170,
+              161
+            ],
+            "warm_render_ms": 37,
+            "warm_wall_ms": 206.06,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "03-magpie-anthology": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 13296664,
+            "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+            "svgParity": true,
+            "real_s": 1.13,
+            "user_s": 1.96,
+            "sys_s": 0.04,
+            "max_rss_bytes": 540688384,
+            "max_rss_mib": 515.64,
+            "peak_footprint_bytes": 498746520,
+            "total_peak_footprint_mib": 475.64,
+            "delta_over_idle_mib": 469.26,
+            "linear_mem_mib": 12.75,
+            "linear_mem_bytes": 13369344,
+            "cold_compile_ms": 433,
+            "warm_compile_ms": 262,
+            "warm_compile_samples_ms": [
+              265,
+              259
+            ],
+            "warm_render_ms": 17,
+            "warm_wall_ms": 288.43,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 910100,
+            "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+            "svgParity": null,
+            "real_s": 1.19,
+            "user_s": 2.26,
+            "sys_s": 0.03,
+            "max_rss_bytes": 402997248,
+            "max_rss_mib": 384.33,
+            "peak_footprint_bytes": 360744016,
+            "total_peak_footprint_mib": 344.03,
+            "delta_over_idle_mib": 337.65,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 432,
+            "warm_compile_ms": 265.5,
+            "warm_compile_samples_ms": [
+              267,
+              264
+            ],
+            "warm_render_ms": 41.5,
+            "warm_wall_ms": 310.97,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "04-stress-tables-math": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 7374836,
+            "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+            "svgParity": true,
+            "real_s": 1.44,
+            "user_s": 2.26,
+            "sys_s": 0.04,
+            "max_rss_bytes": 518782976,
+            "max_rss_mib": 494.75,
+            "peak_footprint_bytes": 476873880,
+            "total_peak_footprint_mib": 454.78,
+            "delta_over_idle_mib": 448.4,
+            "linear_mem_mib": 7.13,
+            "linear_mem_bytes": 7471104,
+            "cold_compile_ms": 515,
+            "warm_compile_ms": 390.5,
+            "warm_compile_samples_ms": [
+              396,
+              385
+            ],
+            "warm_render_ms": 13,
+            "warm_wall_ms": 411.21,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 1170029,
+            "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+            "svgParity": null,
+            "real_s": 1.58,
+            "user_s": 2.62,
+            "sys_s": 0.05,
+            "max_rss_bytes": 531234816,
+            "max_rss_mib": 506.63,
+            "peak_footprint_bytes": 489342128,
+            "total_peak_footprint_mib": 466.67,
+            "delta_over_idle_mib": 460.29,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 524,
+            "warm_compile_ms": 387,
+            "warm_compile_samples_ms": [
+              387,
+              387
+            ],
+            "warm_render_ms": 57.5,
+            "warm_wall_ms": 447.4,
+            "stderrOom": false,
+            "error": null
+          }
+        }
+      }
+    }
+  },
+  "workerdConstrained128MiB": {
+    "before": {
+      "label": "MoonBit WasmGC (Opt 90f5af7b)",
+      "docs": {
+        "01-magazine-essay": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 754.52,
+            "delta_over_idle_mib": 748.05,
+            "max_rss_mib": 794.67,
+            "linear_mem_mib": 5.31,
+            "warm_compile_ms": 176.5,
+            "cold_compile_ms": 365,
+            "user_s": 3.37,
+            "error": null,
+            "stderrOom": false
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 787.83,
+            "delta_over_idle_mib": 781.36,
+            "max_rss_mib": 827.94,
+            "linear_mem_mib": 1.44,
+            "warm_compile_ms": 176.5,
+            "cold_compile_ms": 366,
+            "user_s": 3.57,
+            "error": null,
+            "stderrOom": false
+          }
+        },
+        "02-academic-paper": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 798.45,
+            "delta_over_idle_mib": 791.99,
+            "max_rss_mib": 838.61,
+            "linear_mem_mib": 6.25,
+            "warm_compile_ms": 174.5,
+            "cold_compile_ms": 354,
+            "user_s": 3.51,
+            "error": null,
+            "stderrOom": false
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 798.19,
+            "delta_over_idle_mib": 791.72,
+            "max_rss_mib": 838.31,
+            "linear_mem_mib": 1.44,
+            "warm_compile_ms": 181,
+            "cold_compile_ms": 357,
+            "user_s": 3.85,
+            "error": null,
+            "stderrOom": false
+          }
+        },
+        "03-magpie-anthology": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 838.24,
+            "delta_over_idle_mib": 831.77,
+            "max_rss_mib": 878.34,
+            "linear_mem_mib": 12.75,
+            "warm_compile_ms": 280,
+            "cold_compile_ms": 495,
+            "user_s": 3.82,
+            "error": null,
+            "stderrOom": false
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 778.45,
+            "delta_over_idle_mib": 771.99,
+            "max_rss_mib": 818.61,
+            "linear_mem_mib": 1.44,
+            "warm_compile_ms": 289,
+            "cold_compile_ms": 487,
+            "user_s": 4.19,
+            "error": null,
+            "stderrOom": false
+          }
+        },
+        "04-stress-tables-math": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 802.69,
+            "delta_over_idle_mib": 796.22,
+            "max_rss_mib": 842.81,
+            "linear_mem_mib": 7.13,
+            "warm_compile_ms": 383,
+            "cold_compile_ms": 556,
+            "user_s": 4.08,
+            "error": null,
+            "stderrOom": false
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "total_peak_footprint_mib": 824.55,
+            "delta_over_idle_mib": 818.08,
+            "max_rss_mib": 864.55,
+            "linear_mem_mib": 1.44,
+            "warm_compile_ms": 382,
+            "cold_compile_ms": 561,
+            "user_s": 4.47,
+            "error": null,
+            "stderrOom": false
+          }
+        }
+      }
+    },
+    "after": {
+      "label": "MoonBit WasmGC (perf/kill-start-turbofan)",
+      "docs": {
+        "01-magazine-essay": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 5490268,
+            "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+            "svgParity": true,
+            "real_s": 0.81,
+            "user_s": 1.51,
+            "sys_s": 0.03,
+            "max_rss_bytes": 298221568,
+            "max_rss_mib": 284.41,
+            "peak_footprint_bytes": 256181256,
+            "total_peak_footprint_mib": 244.31,
+            "delta_over_idle_mib": 237.93,
+            "linear_mem_mib": 5.31,
+            "linear_mem_bytes": 5570560,
+            "cold_compile_ms": 330,
+            "warm_compile_ms": 171,
+            "warm_compile_samples_ms": [
+              174,
+              168
+            ],
+            "warm_render_ms": 12,
+            "warm_wall_ms": 189.87,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 539065,
+            "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+            "svgParity": null,
+            "real_s": 0.89,
+            "user_s": 1.74,
+            "sys_s": 0.03,
+            "max_rss_bytes": 325140480,
+            "max_rss_mib": 310.08,
+            "peak_footprint_bytes": 283083736,
+            "total_peak_footprint_mib": 269.97,
+            "delta_over_idle_mib": 263.59,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 341,
+            "warm_compile_ms": 172,
+            "warm_compile_samples_ms": [
+              175,
+              169
+            ],
+            "warm_render_ms": 26,
+            "warm_wall_ms": 201.94,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "02-academic-paper": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 6438828,
+            "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+            "svgParity": true,
+            "real_s": 0.8,
+            "user_s": 1.66,
+            "sys_s": 0.03,
+            "max_rss_bytes": 370786304,
+            "max_rss_mib": 353.61,
+            "peak_footprint_bytes": 328795192,
+            "total_peak_footprint_mib": 313.56,
+            "delta_over_idle_mib": 307.18,
+            "linear_mem_mib": 6.25,
+            "linear_mem_bytes": 6553600,
+            "cold_compile_ms": 321,
+            "warm_compile_ms": 165.5,
+            "warm_compile_samples_ms": [
+              170,
+              161
+            ],
+            "warm_render_ms": 13.5,
+            "warm_wall_ms": 189.83,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 11,
+            "pages": 11,
+            "outBytes": 655338,
+            "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+            "svgParity": null,
+            "real_s": 0.89,
+            "user_s": 1.99,
+            "sys_s": 0.03,
+            "max_rss_bytes": 359940096,
+            "max_rss_mib": 343.27,
+            "peak_footprint_bytes": 317965392,
+            "total_peak_footprint_mib": 303.24,
+            "delta_over_idle_mib": 296.86,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 327,
+            "warm_compile_ms": 168.5,
+            "warm_compile_samples_ms": [
+              175,
+              162
+            ],
+            "warm_render_ms": 38,
+            "warm_wall_ms": 211.32,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "03-magpie-anthology": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 13296664,
+            "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+            "svgParity": true,
+            "real_s": 1.16,
+            "user_s": 2,
+            "sys_s": 0.04,
+            "max_rss_bytes": 404127744,
+            "max_rss_mib": 385.41,
+            "peak_footprint_bytes": 362234960,
+            "total_peak_footprint_mib": 345.45,
+            "delta_over_idle_mib": 339.07,
+            "linear_mem_mib": 12.75,
+            "linear_mem_bytes": 13369344,
+            "cold_compile_ms": 445,
+            "warm_compile_ms": 272,
+            "warm_compile_samples_ms": [
+              276,
+              268
+            ],
+            "warm_render_ms": 14.5,
+            "warm_wall_ms": 301.21,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 41,
+            "pages": 41,
+            "outBytes": 910100,
+            "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+            "svgParity": null,
+            "real_s": 1.24,
+            "user_s": 2.29,
+            "sys_s": 0.03,
+            "max_rss_bytes": 359923712,
+            "max_rss_mib": 343.25,
+            "peak_footprint_bytes": 317899784,
+            "total_peak_footprint_mib": 303.17,
+            "delta_over_idle_mib": 296.79,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 445,
+            "warm_compile_ms": 275.5,
+            "warm_compile_samples_ms": [
+              281,
+              270
+            ],
+            "warm_render_ms": 46,
+            "warm_wall_ms": 325.22,
+            "stderrOom": false,
+            "error": null
+          }
+        },
+        "04-stress-tables-math": {
+          "svg": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 7374836,
+            "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+            "svgParity": true,
+            "real_s": 1.44,
+            "user_s": 2.25,
+            "sys_s": 0.04,
+            "max_rss_bytes": 370704384,
+            "max_rss_mib": 353.53,
+            "peak_footprint_bytes": 328860752,
+            "total_peak_footprint_mib": 313.63,
+            "delta_over_idle_mib": 307.25,
+            "linear_mem_mib": 7.13,
+            "linear_mem_bytes": 7471104,
+            "cold_compile_ms": 519,
+            "warm_compile_ms": 380.5,
+            "warm_compile_samples_ms": [
+              377,
+              384
+            ],
+            "warm_render_ms": 14.5,
+            "warm_wall_ms": 407.76,
+            "stderrOom": false,
+            "error": null
+          },
+          "pdf": {
+            "exitCode": 0,
+            "ok": true,
+            "expectedPages": 20,
+            "pages": 20,
+            "outBytes": 1170029,
+            "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+            "svgParity": null,
+            "real_s": 1.98,
+            "user_s": 3.09,
+            "sys_s": 0.05,
+            "max_rss_bytes": 385843200,
+            "max_rss_mib": 367.97,
+            "peak_footprint_bytes": 343868472,
+            "total_peak_footprint_mib": 327.94,
+            "delta_over_idle_mib": 321.56,
+            "linear_mem_mib": 1.44,
+            "linear_mem_bytes": 1507328,
+            "cold_compile_ms": 549,
+            "warm_compile_ms": 519,
+            "warm_compile_samples_ms": [
+              542,
+              496
+            ],
+            "warm_render_ms": 91.5,
+            "warm_wall_ms": 616.87,
+            "stderrOom": false,
+            "error": null
+          }
+        }
+      }
+    }
+  }
+}

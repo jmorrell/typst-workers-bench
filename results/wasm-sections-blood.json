@@ -1,0 +1,133 @@
+[
+  {
+    "label": "blood-raw",
+    "filePath": "../typst-blood/_build/typst_blood.wasm",
+    "kind": "wasm",
+    "rawBytes": 12899749,
+    "rawMB": 12.3,
+    "gzipBytes": 4685930,
+    "gzipMB": 4.47,
+    "memLimits": [
+      {
+        "minPages": 87,
+        "minMB": 5.44,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 5860,
+        "gzip": 1792,
+        "count": 1
+      },
+      "function": {
+        "raw": 7644,
+        "gzip": 4062,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 25,
+        "count": 1
+      },
+      "memory": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "global": {
+        "raw": 9,
+        "gzip": 29,
+        "count": 1
+      },
+      "export": {
+        "raw": 327,
+        "gzip": 187,
+        "count": 1
+      },
+      "element": {
+        "raw": 379,
+        "gzip": 396,
+        "count": 1
+      },
+      "code": {
+        "raw": 11424197,
+        "gzip": 3958513,
+        "count": 1
+      },
+      "data": {
+        "raw": 1461288,
+        "gzip": 717144,
+        "count": 1
+      }
+    }
+  },
+  {
+    "label": "blood-opt",
+    "filePath": "_opt/typst_blood.opt.wasm",
+    "kind": "wasm",
+    "rawBytes": 11983829,
+    "rawMB": 11.43,
+    "gzipBytes": 4431107,
+    "gzipMB": 4.23,
+    "memLimits": [
+      {
+        "minPages": 87,
+        "minMB": 5.44,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 4259,
+        "gzip": 1319,
+        "count": 1
+      },
+      "function": {
+        "raw": 4364,
+        "gzip": 2643,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 25,
+        "count": 1
+      },
+      "memory": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "global": {
+        "raw": 9,
+        "gzip": 29,
+        "count": 1
+      },
+      "export": {
+        "raw": 327,
+        "gzip": 186,
+        "count": 1
+      },
+      "element": {
+        "raw": 379,
+        "gzip": 350,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 2,
+        "gzip": 22,
+        "count": 1
+      },
+      "code": {
+        "raw": 10548629,
+        "gzip": 3703490,
+        "count": 1
+      },
+      "data": {
+        "raw": 1425813,
+        "gzip": 722250,
+        "count": 1
+      }
+    }
+  }
+]

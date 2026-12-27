@@ -1,0 +1,2185 @@
+{
+  "timestamp": "2026-12-26T01:42:40.669041+00:00",
+  "system": {
+    "chip": "Apple M6",
+    "logical_cores": 12,
+    "ram_bytes": 25769803776,
+    "ram_gib": 24.0,
+    "macos_version": "27.2.1",
+    "arch": "arm64",
+    "kernel": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "methodology": {
+    "runs_per_cell": 3,
+    "warmup_runs_per_cell": 1,
+    "timing_tool": "/usr/bin/time -l + Python time.perf_counter()",
+    "fonts_dir": "./fonts",
+    "fonts_count": 17,
+    "date_override": "2026-12-17",
+    "creation_timestamp_utc": 1797465600,
+    "rust_flags": "--ignore-system-fonts --ignore-embedded-fonts --font-path ... --root ... --creation-timestamp 1797465600 [--jobs 1]",
+    "mbt_flags": "--ignore-system-fonts --ignore-embedded-fonts --font-path ... --root ... --creation-timestamp 1797465600",
+    "blood_flags": "--root ... --font-path ... --today 2026-12-17 [--jobs 1]"
+  },
+  "revisions": {
+    "rust": "e58a63a (v0.15.1)",
+    "blood": "b4379d2",
+    "mbt": "ef74eb87"
+  },
+  "versions": {
+    "rust": "typst 0.15.1 (e58a63af)",
+    "blood": "typst-blood 0.15.1 (e58a63af)",
+    "mbt": "typst 0.15.1 (e58a63af)"
+  },
+  "binaries": {
+    "rust": {
+      "source_path": "./vendor/typst/target/release/typst",
+      "path": "/var/folders/rq/cd5p9xh94bs67n2q8hf2477h0000gn/T/typst-native-3way-gko4vhkq/bins/typst-rust",
+      "raw_bytes": 45891648,
+      "raw_mib": 43.77,
+      "stripped_bytes": 45625024,
+      "stripped_mib": 43.51,
+      "strip_method": "codesign --remove-signature && strip -x && codesign --force --sign -"
+    },
+    "blood": {
+      "source_path": "../typst-blood/_build/typst-blood",
+      "path": "/var/folders/rq/cd5p9xh94bs67n2q8hf2477h0000gn/T/typst-native-3way-gko4vhkq/bins/typst-blood",
+      "raw_bytes": 12664552,
+      "raw_mib": 12.08,
+      "stripped_bytes": 12591104,
+      "stripped_mib": 12.01,
+      "strip_method": "codesign --remove-signature && strip -x && codesign --force --sign -"
+    },
+    "mbt": {
+      "source_path": "../typst-mbt/_build/native/release/build/cmd/cmd.exe",
+      "path": "/var/folders/rq/cd5p9xh94bs67n2q8hf2477h0000gn/T/typst-native-3way-gko4vhkq/bins/typst-mbt",
+      "raw_bytes": 32988936,
+      "raw_mib": 31.46,
+      "stripped_bytes": 29467520,
+      "stripped_mib": 28.1,
+      "strip_method": "codesign --remove-signature && strip -x && codesign --force --sign -"
+    }
+  },
+  "nativeBinarySizeBreakdown": {
+    "note": "Embedded assets exact byte counts (1024^2 = MiB); Blood loads fonts from disk at runtime.",
+    "rust": {
+      "raw_bytes": 45891648,
+      "raw_mib": 43.77,
+      "stripped_bytes": 45625024,
+      "stripped_mib": 43.51,
+      "embedded_main_fonts_17_bytes": 9683068,
+      "embedded_main_fonts_17_mib": 9.23,
+      "embedded_foxit_pdf_fonts_14_bytes": 264741,
+      "embedded_foxit_pdf_fonts_14_mib": 0.25,
+      "embedded_fonts_total_31_bytes": 9947809,
+      "embedded_fonts_total_31_mib": 9.49,
+      "embedded_other_assets_bytes": 116493,
+      "embedded_other_assets_mib": 0.11,
+      "code_and_tables_stripped_bytes": 35677215,
+      "code_and_tables_stripped_mib": 34.02
+    },
+    "blood": {
+      "raw_bytes": 12664552,
+      "raw_mib": 12.08,
+      "stripped_bytes": 12591104,
+      "stripped_mib": 12.01,
+      "embedded_fonts_total_bytes": 0,
+      "embedded_fonts_total_mib": 0.0,
+      "code_and_tables_stripped_bytes": 12591104,
+      "code_and_tables_stripped_mib": 12.01
+    },
+    "moonbit": {
+      "raw_bytes": 32988936,
+      "raw_mib": 31.46,
+      "stripped_bytes": 29467520,
+      "stripped_mib": 28.1,
+      "embedded_main_fonts_17_bytes": 9683068,
+      "embedded_main_fonts_17_mib": 9.23,
+      "embedded_foxit_pdf_fonts_14_bytes": 264741,
+      "embedded_foxit_pdf_fonts_14_mib": 0.25,
+      "embedded_fonts_total_31_bytes": 9947809,
+      "embedded_fonts_total_31_mib": 9.49,
+      "code_and_tables_stripped_bytes": 19519711,
+      "code_and_tables_stripped_mib": 18.62
+    }
+  },
+  "docs": {
+    "01-magazine-essay": {
+      "expected_pages": 11,
+      "formats": {
+        "pdf": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 168.69,
+            "median_real_ms": 160,
+            "median_user_ms": 150,
+            "median_sys_ms": 0,
+            "min_real_ms": 160,
+            "max_real_ms": 170,
+            "median_peak_footprint_mib": 147.31,
+            "max_peak_footprint_mib": 148.23,
+            "median_max_rss_mib": 164.45,
+            "max_rss_mib": 165.38,
+            "output_bytes": 523623,
+            "runs": [
+              {
+                "real_ms": 170,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 173408256,
+                "max_rss_mib": 165.38,
+                "peak_footprint_bytes": 155435656,
+                "peak_footprint_mib": 148.23,
+                "wall_perf_ms": 180.07
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 172408832,
+                "max_rss_mib": 164.42,
+                "peak_footprint_bytes": 154436232,
+                "peak_footprint_mib": 147.28,
+                "wall_perf_ms": 168.28
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 172441600,
+                "max_rss_mib": 164.45,
+                "peak_footprint_bytes": 154469000,
+                "peak_footprint_mib": 147.31,
+                "wall_perf_ms": 168.69
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 163.28,
+            "median_real_ms": 160,
+            "median_user_ms": 150,
+            "median_sys_ms": 10,
+            "min_real_ms": 160,
+            "max_real_ms": 160,
+            "median_peak_footprint_mib": 148.92,
+            "max_peak_footprint_mib": 149.05,
+            "median_max_rss_mib": 166.05,
+            "max_rss_mib": 166.17,
+            "output_bytes": 523623,
+            "runs": [
+              {
+                "real_ms": 160,
+                "user_ms": 150,
+                "sys_ms": 10,
+                "max_rss_bytes": 174014464,
+                "max_rss_mib": 165.95,
+                "peak_footprint_bytes": 156041888,
+                "peak_footprint_mib": 148.81,
+                "wall_perf_ms": 163.74
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 150,
+                "sys_ms": 10,
+                "max_rss_bytes": 174243840,
+                "max_rss_mib": 166.17,
+                "peak_footprint_bytes": 156287672,
+                "peak_footprint_mib": 149.05,
+                "wall_perf_ms": 163.28
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 174112768,
+                "max_rss_mib": 166.05,
+                "peak_footprint_bytes": 156156600,
+                "peak_footprint_mib": 148.92,
+                "wall_perf_ms": 162.68
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 146.52,
+            "median_real_ms": 140,
+            "median_user_ms": 120,
+            "median_sys_ms": 0,
+            "min_real_ms": 140,
+            "max_real_ms": 140,
+            "median_peak_footprint_mib": 62.36,
+            "max_peak_footprint_mib": 62.36,
+            "median_max_rss_mib": 72.42,
+            "max_rss_mib": 72.42,
+            "output_bytes": 542412,
+            "runs": [
+              {
+                "real_ms": 140,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 75939840,
+                "max_rss_mib": 72.42,
+                "peak_footprint_bytes": 65389024,
+                "peak_footprint_mib": 62.36,
+                "wall_perf_ms": 147.15
+              },
+              {
+                "real_ms": 140,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 75939840,
+                "max_rss_mib": 72.42,
+                "peak_footprint_bytes": 65389024,
+                "peak_footprint_mib": 62.36,
+                "wall_perf_ms": 144.87
+              },
+              {
+                "real_ms": 140,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 75890688,
+                "max_rss_mib": 72.38,
+                "peak_footprint_bytes": 65323464,
+                "peak_footprint_mib": 62.3,
+                "wall_perf_ms": 146.52
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 122.58,
+            "median_real_ms": 120,
+            "median_user_ms": 210,
+            "median_sys_ms": 10,
+            "min_real_ms": 110,
+            "max_real_ms": 120,
+            "median_peak_footprint_mib": 82.33,
+            "max_peak_footprint_mib": 82.36,
+            "median_max_rss_mib": 101.14,
+            "max_rss_mib": 101.17,
+            "output_bytes": 542412,
+            "runs": [
+              {
+                "real_ms": 120,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 106086400,
+                "max_rss_mib": 101.17,
+                "peak_footprint_bytes": 86327920,
+                "peak_footprint_mib": 82.33,
+                "wall_perf_ms": 124.19
+              },
+              {
+                "real_ms": 110,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 103514112,
+                "max_rss_mib": 98.72,
+                "peak_footprint_bytes": 84623960,
+                "peak_footprint_mib": 80.7,
+                "wall_perf_ms": 120.83
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 106053632,
+                "max_rss_mib": 101.14,
+                "peak_footprint_bytes": 86360664,
+                "peak_footprint_mib": 82.36,
+                "wall_perf_ms": 122.58
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 197.07,
+            "median_real_ms": 190,
+            "median_user_ms": 180,
+            "median_sys_ms": 0,
+            "min_real_ms": 190,
+            "max_real_ms": 190,
+            "median_peak_footprint_mib": 66.69,
+            "max_peak_footprint_mib": 66.7,
+            "median_max_rss_mib": 76.73,
+            "max_rss_mib": 76.75,
+            "output_bytes": 539234,
+            "runs": [
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 80478208,
+                "max_rss_mib": 76.75,
+                "peak_footprint_bytes": 69943824,
+                "peak_footprint_mib": 66.7,
+                "wall_perf_ms": 195.07
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 79921152,
+                "max_rss_mib": 76.22,
+                "peak_footprint_bytes": 69386768,
+                "peak_footprint_mib": 66.17,
+                "wall_perf_ms": 197.07
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 80461824,
+                "max_rss_mib": 76.73,
+                "peak_footprint_bytes": 69927440,
+                "peak_footprint_mib": 66.69,
+                "wall_perf_ms": 197.4
+              }
+            ]
+          }
+        },
+        "svg": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 195.24,
+            "median_real_ms": 190,
+            "median_user_ms": 180,
+            "median_sys_ms": 0,
+            "min_real_ms": 190,
+            "max_real_ms": 190,
+            "median_peak_footprint_mib": 144.19,
+            "max_peak_footprint_mib": 144.34,
+            "median_max_rss_mib": 159.86,
+            "max_rss_mib": 160.03,
+            "output_bytes": 7305360,
+            "runs": [
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 167624704,
+                "max_rss_mib": 159.86,
+                "peak_footprint_bytes": 151192200,
+                "peak_footprint_mib": 144.19,
+                "wall_perf_ms": 195.24
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 167804928,
+                "max_rss_mib": 160.03,
+                "peak_footprint_bytes": 151356016,
+                "peak_footprint_mib": 144.34,
+                "wall_perf_ms": 195.13
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 180,
+                "sys_ms": 10,
+                "max_rss_bytes": 167608320,
+                "max_rss_mib": 159.84,
+                "peak_footprint_bytes": 151175816,
+                "peak_footprint_mib": 144.17,
+                "wall_perf_ms": 197.66
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 165.03,
+            "median_real_ms": 160,
+            "median_user_ms": 190,
+            "median_sys_ms": 10,
+            "min_real_ms": 160,
+            "max_real_ms": 160,
+            "median_peak_footprint_mib": 155.17,
+            "max_peak_footprint_mib": 156.83,
+            "median_max_rss_mib": 170.84,
+            "max_rss_mib": 172.5,
+            "output_bytes": 7305360,
+            "runs": [
+              {
+                "real_ms": 160,
+                "user_ms": 190,
+                "sys_ms": 10,
+                "max_rss_bytes": 180879360,
+                "max_rss_mib": 172.5,
+                "peak_footprint_bytes": 164446880,
+                "peak_footprint_mib": 156.83,
+                "wall_perf_ms": 165.03
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 190,
+                "sys_ms": 10,
+                "max_rss_bytes": 178847744,
+                "max_rss_mib": 170.56,
+                "peak_footprint_bytes": 162431696,
+                "peak_footprint_mib": 154.91,
+                "wall_perf_ms": 163.95
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 190,
+                "sys_ms": 10,
+                "max_rss_bytes": 179142656,
+                "max_rss_mib": 170.84,
+                "peak_footprint_bytes": 162710176,
+                "peak_footprint_mib": 155.17,
+                "wall_perf_ms": 165.58
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 134.39,
+            "median_real_ms": 130,
+            "median_user_ms": 110,
+            "median_sys_ms": 0,
+            "min_real_ms": 130,
+            "max_real_ms": 130,
+            "median_peak_footprint_mib": 61.97,
+            "max_peak_footprint_mib": 62.02,
+            "median_max_rss_mib": 76.67,
+            "max_rss_mib": 76.7,
+            "output_bytes": 5490268,
+            "runs": [
+              {
+                "real_ms": 130,
+                "user_ms": 110,
+                "sys_ms": 0,
+                "max_rss_bytes": 80379904,
+                "max_rss_mib": 76.66,
+                "peak_footprint_bytes": 64979424,
+                "peak_footprint_mib": 61.97,
+                "wall_perf_ms": 134.39
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 110,
+                "sys_ms": 0,
+                "max_rss_bytes": 80396288,
+                "max_rss_mib": 76.67,
+                "peak_footprint_bytes": 64979400,
+                "peak_footprint_mib": 61.97,
+                "wall_perf_ms": 135.16
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 110,
+                "sys_ms": 0,
+                "max_rss_bytes": 80429056,
+                "max_rss_mib": 76.7,
+                "peak_footprint_bytes": 65028576,
+                "peak_footprint_mib": 62.02,
+                "wall_perf_ms": 134.35
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 111.46,
+            "median_real_ms": 100,
+            "median_user_ms": 200,
+            "median_sys_ms": 10,
+            "min_real_ms": 100,
+            "max_real_ms": 110,
+            "median_peak_footprint_mib": 80.05,
+            "max_peak_footprint_mib": 83.06,
+            "median_max_rss_mib": 101.38,
+            "max_rss_mib": 104.62,
+            "output_bytes": 5490268,
+            "runs": [
+              {
+                "real_ms": 110,
+                "user_ms": 190,
+                "sys_ms": 10,
+                "max_rss_bytes": 105709568,
+                "max_rss_mib": 100.81,
+                "peak_footprint_bytes": 83149400,
+                "peak_footprint_mib": 79.3,
+                "wall_perf_ms": 113.47
+              },
+              {
+                "real_ms": 100,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 106299392,
+                "max_rss_mib": 101.38,
+                "peak_footprint_bytes": 83935832,
+                "peak_footprint_mib": 80.05,
+                "wall_perf_ms": 111.46
+              },
+              {
+                "real_ms": 100,
+                "user_ms": 200,
+                "sys_ms": 10,
+                "max_rss_bytes": 109707264,
+                "max_rss_mib": 104.62,
+                "peak_footprint_bytes": 87097944,
+                "peak_footprint_mib": 83.06,
+                "wall_perf_ms": 108.03
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 189.98,
+            "median_real_ms": 180,
+            "median_user_ms": 170,
+            "median_sys_ms": 0,
+            "min_real_ms": 180,
+            "max_real_ms": 180,
+            "median_peak_footprint_mib": 64.98,
+            "max_peak_footprint_mib": 65.02,
+            "median_max_rss_mib": 74.08,
+            "max_rss_mib": 74.11,
+            "output_bytes": 7305360,
+            "runs": [
+              {
+                "real_ms": 180,
+                "user_ms": 180,
+                "sys_ms": 0,
+                "max_rss_bytes": 77660160,
+                "max_rss_mib": 74.06,
+                "peak_footprint_bytes": 68125200,
+                "peak_footprint_mib": 64.97,
+                "wall_perf_ms": 190.42
+              },
+              {
+                "real_ms": 180,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 77676544,
+                "max_rss_mib": 74.08,
+                "peak_footprint_bytes": 68141584,
+                "peak_footprint_mib": 64.98,
+                "wall_perf_ms": 189.45
+              },
+              {
+                "real_ms": 180,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 77709312,
+                "max_rss_mib": 74.11,
+                "peak_footprint_bytes": 68174352,
+                "peak_footprint_mib": 65.02,
+                "wall_perf_ms": 189.98
+              }
+            ]
+          }
+        }
+      }
+    },
+    "02-academic-paper": {
+      "expected_pages": 11,
+      "formats": {
+        "pdf": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 132.92,
+            "median_real_ms": 130,
+            "median_user_ms": 120,
+            "median_sys_ms": 0,
+            "min_real_ms": 130,
+            "max_real_ms": 130,
+            "median_peak_footprint_mib": 67.75,
+            "max_peak_footprint_mib": 68.02,
+            "median_max_rss_mib": 87.03,
+            "max_rss_mib": 87.33,
+            "output_bytes": 625612,
+            "runs": [
+              {
+                "real_ms": 130,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91258880,
+                "max_rss_mib": 87.03,
+                "peak_footprint_bytes": 71041624,
+                "peak_footprint_mib": 67.75,
+                "wall_perf_ms": 132.92
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91226112,
+                "max_rss_mib": 87.0,
+                "peak_footprint_bytes": 71008856,
+                "peak_footprint_mib": 67.72,
+                "wall_perf_ms": 132.09
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91570176,
+                "max_rss_mib": 87.33,
+                "peak_footprint_bytes": 71320104,
+                "peak_footprint_mib": 68.02,
+                "wall_perf_ms": 133.94
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 126.1,
+            "median_real_ms": 120,
+            "median_user_ms": 120,
+            "median_sys_ms": 0,
+            "min_real_ms": 120,
+            "max_real_ms": 120,
+            "median_peak_footprint_mib": 67.73,
+            "max_peak_footprint_mib": 67.83,
+            "median_max_rss_mib": 87.03,
+            "max_rss_mib": 87.09,
+            "output_bytes": 625612,
+            "runs": [
+              {
+                "real_ms": 120,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91078656,
+                "max_rss_mib": 86.86,
+                "peak_footprint_bytes": 70861424,
+                "peak_footprint_mib": 67.58,
+                "wall_perf_ms": 126.1
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91258880,
+                "max_rss_mib": 87.03,
+                "peak_footprint_bytes": 71025240,
+                "peak_footprint_mib": 67.73,
+                "wall_perf_ms": 128.33
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 120,
+                "sys_ms": 0,
+                "max_rss_bytes": 91324416,
+                "max_rss_mib": 87.09,
+                "peak_footprint_bytes": 71123592,
+                "peak_footprint_mib": 67.83,
+                "wall_perf_ms": 125.66
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 194.0,
+            "median_real_ms": 190,
+            "median_user_ms": 170,
+            "median_sys_ms": 0,
+            "min_real_ms": 190,
+            "max_real_ms": 190,
+            "median_peak_footprint_mib": 80.22,
+            "max_peak_footprint_mib": 80.22,
+            "median_max_rss_mib": 108.69,
+            "max_rss_mib": 108.72,
+            "output_bytes": 624945,
+            "runs": [
+              {
+                "real_ms": 190,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 113999872,
+                "max_rss_mib": 108.72,
+                "peak_footprint_bytes": 84099576,
+                "peak_footprint_mib": 80.2,
+                "wall_perf_ms": 196.18
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 113950720,
+                "max_rss_mib": 108.67,
+                "peak_footprint_bytes": 84115960,
+                "peak_footprint_mib": 80.22,
+                "wall_perf_ms": 194.0
+              },
+              {
+                "real_ms": 190,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 113967104,
+                "max_rss_mib": 108.69,
+                "peak_footprint_bytes": 84115960,
+                "peak_footprint_mib": 80.22,
+                "wall_perf_ms": 193.14
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 157.48,
+            "median_real_ms": 150,
+            "median_user_ms": 370,
+            "median_sys_ms": 20,
+            "min_real_ms": 150,
+            "max_real_ms": 150,
+            "median_peak_footprint_mib": 127.27,
+            "max_peak_footprint_mib": 130.05,
+            "median_max_rss_mib": 170.41,
+            "max_rss_mib": 170.5,
+            "output_bytes": 624945,
+            "runs": [
+              {
+                "real_ms": 150,
+                "user_ms": 370,
+                "sys_ms": 20,
+                "max_rss_bytes": 178290688,
+                "max_rss_mib": 170.03,
+                "peak_footprint_bytes": 133235288,
+                "peak_footprint_mib": 127.06,
+                "wall_perf_ms": 157.48
+              },
+              {
+                "real_ms": 150,
+                "user_ms": 340,
+                "sys_ms": 20,
+                "max_rss_bytes": 178782208,
+                "max_rss_mib": 170.5,
+                "peak_footprint_bytes": 133448304,
+                "peak_footprint_mib": 127.27,
+                "wall_perf_ms": 154.65
+              },
+              {
+                "real_ms": 150,
+                "user_ms": 370,
+                "sys_ms": 20,
+                "max_rss_bytes": 178683904,
+                "max_rss_mib": 170.41,
+                "peak_footprint_bytes": 136364680,
+                "peak_footprint_mib": 130.05,
+                "wall_perf_ms": 158.16
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 181.61,
+            "median_real_ms": 170,
+            "median_user_ms": 170,
+            "median_sys_ms": 0,
+            "min_real_ms": 170,
+            "max_real_ms": 180,
+            "median_peak_footprint_mib": 69.97,
+            "max_peak_footprint_mib": 69.98,
+            "median_max_rss_mib": 80.89,
+            "max_rss_mib": 80.91,
+            "output_bytes": 655507,
+            "runs": [
+              {
+                "real_ms": 170,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 84672512,
+                "max_rss_mib": 80.75,
+                "peak_footprint_bytes": 73220624,
+                "peak_footprint_mib": 69.83,
+                "wall_perf_ms": 181.36
+              },
+              {
+                "real_ms": 170,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 84836352,
+                "max_rss_mib": 80.91,
+                "peak_footprint_bytes": 73384464,
+                "peak_footprint_mib": 69.98,
+                "wall_perf_ms": 181.61
+              },
+              {
+                "real_ms": 180,
+                "user_ms": 170,
+                "sys_ms": 0,
+                "max_rss_bytes": 84819968,
+                "max_rss_mib": 80.89,
+                "peak_footprint_bytes": 73368080,
+                "peak_footprint_mib": 69.97,
+                "wall_perf_ms": 183.71
+              }
+            ]
+          }
+        },
+        "svg": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 154.66,
+            "median_real_ms": 150,
+            "median_user_ms": 140,
+            "median_sys_ms": 0,
+            "min_real_ms": 150,
+            "max_real_ms": 150,
+            "median_peak_footprint_mib": 61.22,
+            "max_peak_footprint_mib": 61.58,
+            "median_max_rss_mib": 79.0,
+            "max_rss_mib": 79.34,
+            "output_bytes": 8565804,
+            "runs": [
+              {
+                "real_ms": 150,
+                "user_ms": 140,
+                "sys_ms": 0,
+                "max_rss_bytes": 82837504,
+                "max_rss_mib": 79.0,
+                "peak_footprint_bytes": 64176680,
+                "peak_footprint_mib": 61.2,
+                "wall_perf_ms": 154.66
+              },
+              {
+                "real_ms": 150,
+                "user_ms": 140,
+                "sys_ms": 0,
+                "max_rss_bytes": 83197952,
+                "max_rss_mib": 79.34,
+                "peak_footprint_bytes": 64569944,
+                "peak_footprint_mib": 61.58,
+                "wall_perf_ms": 155.36
+              },
+              {
+                "real_ms": 150,
+                "user_ms": 140,
+                "sys_ms": 0,
+                "max_rss_bytes": 82821120,
+                "max_rss_mib": 78.98,
+                "peak_footprint_bytes": 64193112,
+                "peak_footprint_mib": 61.22,
+                "wall_perf_ms": 154.31
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 123.21,
+            "median_real_ms": 120,
+            "median_user_ms": 160,
+            "median_sys_ms": 0,
+            "min_real_ms": 120,
+            "max_real_ms": 120,
+            "median_peak_footprint_mib": 72.78,
+            "max_peak_footprint_mib": 75.98,
+            "median_max_rss_mib": 90.55,
+            "max_rss_mib": 93.73,
+            "output_bytes": 8565804,
+            "runs": [
+              {
+                "real_ms": 120,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 94601216,
+                "max_rss_mib": 90.22,
+                "peak_footprint_bytes": 75973232,
+                "peak_footprint_mib": 72.45,
+                "wall_perf_ms": 122.83
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 94945280,
+                "max_rss_mib": 90.55,
+                "peak_footprint_bytes": 76317296,
+                "peak_footprint_mib": 72.78,
+                "wall_perf_ms": 123.21
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 160,
+                "sys_ms": 10,
+                "max_rss_bytes": 98287616,
+                "max_rss_mib": 93.73,
+                "peak_footprint_bytes": 79676040,
+                "peak_footprint_mib": 75.98,
+                "wall_perf_ms": 123.81
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 174.97,
+            "median_real_ms": 170,
+            "median_user_ms": 150,
+            "median_sys_ms": 0,
+            "min_real_ms": 170,
+            "max_real_ms": 170,
+            "median_peak_footprint_mib": 78.61,
+            "max_peak_footprint_mib": 78.61,
+            "median_max_rss_mib": 112.47,
+            "max_rss_mib": 112.48,
+            "output_bytes": 6438828,
+            "runs": [
+              {
+                "real_ms": 170,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 117833728,
+                "max_rss_mib": 112.38,
+                "peak_footprint_bytes": 82313696,
+                "peak_footprint_mib": 78.5,
+                "wall_perf_ms": 177.33
+              },
+              {
+                "real_ms": 170,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 117948416,
+                "max_rss_mib": 112.48,
+                "peak_footprint_bytes": 82428384,
+                "peak_footprint_mib": 78.61,
+                "wall_perf_ms": 174.88
+              },
+              {
+                "real_ms": 170,
+                "user_ms": 150,
+                "sys_ms": 0,
+                "max_rss_bytes": 117932032,
+                "max_rss_mib": 112.47,
+                "peak_footprint_bytes": 82428408,
+                "peak_footprint_mib": 78.61,
+                "wall_perf_ms": 174.97
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 141.8,
+            "median_real_ms": 130,
+            "median_user_ms": 360,
+            "median_sys_ms": 20,
+            "min_real_ms": 130,
+            "max_real_ms": 140,
+            "median_peak_footprint_mib": 126.56,
+            "max_peak_footprint_mib": 127.64,
+            "median_max_rss_mib": 169.14,
+            "max_rss_mib": 169.64,
+            "output_bytes": 6438828,
+            "runs": [
+              {
+                "real_ms": 130,
+                "user_ms": 350,
+                "sys_ms": 20,
+                "max_rss_bytes": 177356800,
+                "max_rss_mib": 169.14,
+                "peak_footprint_bytes": 132711048,
+                "peak_footprint_mib": 126.56,
+                "wall_perf_ms": 140.87
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 360,
+                "sys_ms": 20,
+                "max_rss_bytes": 177881088,
+                "max_rss_mib": 169.64,
+                "peak_footprint_bytes": 133841520,
+                "peak_footprint_mib": 127.64,
+                "wall_perf_ms": 141.8
+              },
+              {
+                "real_ms": 140,
+                "user_ms": 360,
+                "sys_ms": 20,
+                "max_rss_bytes": 176865280,
+                "max_rss_mib": 168.67,
+                "peak_footprint_bytes": 132661896,
+                "peak_footprint_mib": 126.52,
+                "wall_perf_ms": 142.49
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 171.06,
+            "median_real_ms": 160,
+            "median_user_ms": 160,
+            "median_sys_ms": 0,
+            "min_real_ms": 160,
+            "max_real_ms": 160,
+            "median_peak_footprint_mib": 65.39,
+            "max_peak_footprint_mib": 65.48,
+            "median_max_rss_mib": 75.34,
+            "max_rss_mib": 75.44,
+            "output_bytes": 8565804,
+            "runs": [
+              {
+                "real_ms": 160,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 79003648,
+                "max_rss_mib": 75.34,
+                "peak_footprint_bytes": 68567568,
+                "peak_footprint_mib": 65.39,
+                "wall_perf_ms": 171.37
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 78970880,
+                "max_rss_mib": 75.31,
+                "peak_footprint_bytes": 68534800,
+                "peak_footprint_mib": 65.36,
+                "wall_perf_ms": 170.18
+              },
+              {
+                "real_ms": 160,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 79101952,
+                "max_rss_mib": 75.44,
+                "peak_footprint_bytes": 68665872,
+                "peak_footprint_mib": 65.48,
+                "wall_perf_ms": 171.06
+              }
+            ]
+          }
+        }
+      }
+    },
+    "03-magpie-anthology": {
+      "expected_pages": 41,
+      "formats": {
+        "pdf": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 241.22,
+            "median_real_ms": 230,
+            "median_user_ms": 220,
+            "median_sys_ms": 0,
+            "min_real_ms": 230,
+            "max_real_ms": 250,
+            "median_peak_footprint_mib": 131.56,
+            "max_peak_footprint_mib": 131.59,
+            "median_max_rss_mib": 149.06,
+            "max_rss_mib": 149.09,
+            "output_bytes": 865076,
+            "runs": [
+              {
+                "real_ms": 250,
+                "user_ms": 240,
+                "sys_ms": 0,
+                "max_rss_bytes": 156336128,
+                "max_rss_mib": 149.09,
+                "peak_footprint_bytes": 137986696,
+                "peak_footprint_mib": 131.59,
+                "wall_perf_ms": 253.62
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 220,
+                "sys_ms": 0,
+                "max_rss_bytes": 156286976,
+                "max_rss_mib": 149.05,
+                "peak_footprint_bytes": 137937544,
+                "peak_footprint_mib": 131.55,
+                "wall_perf_ms": 241.22
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 220,
+                "sys_ms": 0,
+                "max_rss_bytes": 156303360,
+                "max_rss_mib": 149.06,
+                "peak_footprint_bytes": 137953928,
+                "peak_footprint_mib": 131.56,
+                "wall_perf_ms": 237.43
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 134.02,
+            "median_real_ms": 130,
+            "median_user_ms": 360,
+            "median_sys_ms": 10,
+            "min_real_ms": 120,
+            "max_real_ms": 130,
+            "median_peak_footprint_mib": 139.19,
+            "max_peak_footprint_mib": 139.83,
+            "median_max_rss_mib": 156.7,
+            "max_rss_mib": 157.33,
+            "output_bytes": 865076,
+            "runs": [
+              {
+                "real_ms": 130,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 164315136,
+                "max_rss_mib": 156.7,
+                "peak_footprint_bytes": 145949320,
+                "peak_footprint_mib": 139.19,
+                "wall_perf_ms": 135.47
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 164970496,
+                "max_rss_mib": 157.33,
+                "peak_footprint_bytes": 146621088,
+                "peak_footprint_mib": 139.83,
+                "wall_perf_ms": 130.49
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 162463744,
+                "max_rss_mib": 154.94,
+                "peak_footprint_bytes": 144114336,
+                "peak_footprint_mib": 137.44,
+                "wall_perf_ms": 134.02
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 328.99,
+            "median_real_ms": 320,
+            "median_user_ms": 300,
+            "median_sys_ms": 0,
+            "min_real_ms": 320,
+            "max_real_ms": 330,
+            "median_peak_footprint_mib": 109.25,
+            "max_peak_footprint_mib": 109.27,
+            "median_max_rss_mib": 125.73,
+            "max_rss_mib": 125.77,
+            "output_bytes": 1070450,
+            "runs": [
+              {
+                "real_ms": 330,
+                "user_ms": 310,
+                "sys_ms": 10,
+                "max_rss_bytes": 131760128,
+                "max_rss_mib": 125.66,
+                "peak_footprint_bytes": 114491896,
+                "peak_footprint_mib": 109.19,
+                "wall_perf_ms": 334.35
+              },
+              {
+                "real_ms": 320,
+                "user_ms": 300,
+                "sys_ms": 0,
+                "max_rss_bytes": 131842048,
+                "max_rss_mib": 125.73,
+                "peak_footprint_bytes": 114557408,
+                "peak_footprint_mib": 109.25,
+                "wall_perf_ms": 328.99
+              },
+              {
+                "real_ms": 320,
+                "user_ms": 300,
+                "sys_ms": 0,
+                "max_rss_bytes": 131874816,
+                "max_rss_mib": 125.77,
+                "peak_footprint_bytes": 114573816,
+                "peak_footprint_mib": 109.27,
+                "wall_perf_ms": 328.96
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 227.03,
+            "median_real_ms": 220,
+            "median_user_ms": 570,
+            "median_sys_ms": 30,
+            "min_real_ms": 220,
+            "max_real_ms": 220,
+            "median_peak_footprint_mib": 152.63,
+            "max_peak_footprint_mib": 169.99,
+            "median_max_rss_mib": 197.91,
+            "max_rss_mib": 198.38,
+            "output_bytes": 1070450,
+            "runs": [
+              {
+                "real_ms": 220,
+                "user_ms": 570,
+                "sys_ms": 30,
+                "max_rss_bytes": 208011264,
+                "max_rss_mib": 198.38,
+                "peak_footprint_bytes": 160039584,
+                "peak_footprint_mib": 152.63,
+                "wall_perf_ms": 229.05
+              },
+              {
+                "real_ms": 220,
+                "user_ms": 570,
+                "sys_ms": 30,
+                "max_rss_bytes": 207519744,
+                "max_rss_mib": 197.91,
+                "peak_footprint_bytes": 158827144,
+                "peak_footprint_mib": 151.47,
+                "wall_perf_ms": 227.03
+              },
+              {
+                "real_ms": 220,
+                "user_ms": 580,
+                "sys_ms": 30,
+                "max_rss_bytes": 205078528,
+                "max_rss_mib": 195.58,
+                "peak_footprint_bytes": 178242208,
+                "peak_footprint_mib": 169.99,
+                "wall_perf_ms": 227.01
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 281.63,
+            "median_real_ms": 270,
+            "median_user_ms": 270,
+            "median_sys_ms": 0,
+            "min_real_ms": 270,
+            "max_real_ms": 270,
+            "median_peak_footprint_mib": 91.5,
+            "max_peak_footprint_mib": 91.67,
+            "median_max_rss_mib": 101.92,
+            "max_rss_mib": 102.09,
+            "output_bytes": 910269,
+            "runs": [
+              {
+                "real_ms": 270,
+                "user_ms": 270,
+                "sys_ms": 0,
+                "max_rss_bytes": 107053056,
+                "max_rss_mib": 102.09,
+                "peak_footprint_bytes": 96125456,
+                "peak_footprint_mib": 91.67,
+                "wall_perf_ms": 281.78
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 270,
+                "sys_ms": 0,
+                "max_rss_bytes": 106840064,
+                "max_rss_mib": 101.89,
+                "peak_footprint_bytes": 95912464,
+                "peak_footprint_mib": 91.47,
+                "wall_perf_ms": 281.63
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 270,
+                "sys_ms": 0,
+                "max_rss_bytes": 106872832,
+                "max_rss_mib": 101.92,
+                "peak_footprint_bytes": 95945232,
+                "peak_footprint_mib": 91.5,
+                "wall_perf_ms": 281.55
+              }
+            ]
+          }
+        },
+        "svg": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 327.4,
+            "median_real_ms": 320,
+            "median_user_ms": 310,
+            "median_sys_ms": 10,
+            "min_real_ms": 320,
+            "max_real_ms": 320,
+            "median_peak_footprint_mib": 125.7,
+            "max_peak_footprint_mib": 125.84,
+            "median_max_rss_mib": 141.75,
+            "max_rss_mib": 141.88,
+            "output_bytes": 20177262,
+            "runs": [
+              {
+                "real_ms": 320,
+                "user_ms": 310,
+                "sys_ms": 10,
+                "max_rss_bytes": 148635648,
+                "max_rss_mib": 141.75,
+                "peak_footprint_bytes": 131809904,
+                "peak_footprint_mib": 125.7,
+                "wall_perf_ms": 326.46
+              },
+              {
+                "real_ms": 320,
+                "user_ms": 310,
+                "sys_ms": 10,
+                "max_rss_bytes": 148570112,
+                "max_rss_mib": 141.69,
+                "peak_footprint_bytes": 131744368,
+                "peak_footprint_mib": 125.64,
+                "wall_perf_ms": 327.4
+              },
+              {
+                "real_ms": 320,
+                "user_ms": 310,
+                "sys_ms": 10,
+                "max_rss_bytes": 148766720,
+                "max_rss_mib": 141.88,
+                "peak_footprint_bytes": 131957384,
+                "peak_footprint_mib": 125.84,
+                "wall_perf_ms": 328.05
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 138.16,
+            "median_real_ms": 130,
+            "median_user_ms": 500,
+            "median_sys_ms": 20,
+            "min_real_ms": 130,
+            "max_real_ms": 140,
+            "median_peak_footprint_mib": 147.53,
+            "max_peak_footprint_mib": 148.66,
+            "median_max_rss_mib": 163.58,
+            "max_rss_mib": 164.7,
+            "output_bytes": 20177262,
+            "runs": [
+              {
+                "real_ms": 130,
+                "user_ms": 510,
+                "sys_ms": 20,
+                "max_rss_bytes": 171278336,
+                "max_rss_mib": 163.34,
+                "peak_footprint_bytes": 154452640,
+                "peak_footprint_mib": 147.3,
+                "wall_perf_ms": 138.06
+              },
+              {
+                "real_ms": 140,
+                "user_ms": 500,
+                "sys_ms": 20,
+                "max_rss_bytes": 172703744,
+                "max_rss_mib": 164.7,
+                "peak_footprint_bytes": 155878048,
+                "peak_footprint_mib": 148.66,
+                "wall_perf_ms": 142.47
+              },
+              {
+                "real_ms": 130,
+                "user_ms": 500,
+                "sys_ms": 20,
+                "max_rss_bytes": 171524096,
+                "max_rss_mib": 163.58,
+                "peak_footprint_bytes": 154698400,
+                "peak_footprint_mib": 147.53,
+                "wall_perf_ms": 138.16
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 307.92,
+            "median_real_ms": 300,
+            "median_user_ms": 270,
+            "median_sys_ms": 10,
+            "min_real_ms": 300,
+            "max_real_ms": 310,
+            "median_peak_footprint_mib": 107.53,
+            "max_peak_footprint_mib": 107.56,
+            "median_max_rss_mib": 142.73,
+            "max_rss_mib": 142.77,
+            "output_bytes": 13296664,
+            "runs": [
+              {
+                "real_ms": 300,
+                "user_ms": 270,
+                "sys_ms": 10,
+                "max_rss_bytes": 149700608,
+                "max_rss_mib": 142.77,
+                "peak_footprint_bytes": 112787960,
+                "peak_footprint_mib": 107.56,
+                "wall_perf_ms": 305.98
+              },
+              {
+                "real_ms": 300,
+                "user_ms": 270,
+                "sys_ms": 10,
+                "max_rss_bytes": 149667840,
+                "max_rss_mib": 142.73,
+                "peak_footprint_bytes": 112755192,
+                "peak_footprint_mib": 107.53,
+                "wall_perf_ms": 307.92
+              },
+              {
+                "real_ms": 310,
+                "user_ms": 280,
+                "sys_ms": 10,
+                "max_rss_bytes": 149618688,
+                "max_rss_mib": 142.69,
+                "peak_footprint_bytes": 112722448,
+                "peak_footprint_mib": 107.5,
+                "wall_perf_ms": 315.16
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 211.41,
+            "median_real_ms": 200,
+            "median_user_ms": 560,
+            "median_sys_ms": 30,
+            "min_real_ms": 200,
+            "max_real_ms": 220,
+            "median_peak_footprint_mib": 150.73,
+            "max_peak_footprint_mib": 165.08,
+            "median_max_rss_mib": 210.33,
+            "max_rss_mib": 213.19,
+            "output_bytes": 13296664,
+            "runs": [
+              {
+                "real_ms": 200,
+                "user_ms": 560,
+                "sys_ms": 30,
+                "max_rss_bytes": 220200960,
+                "max_rss_mib": 210.0,
+                "peak_footprint_bytes": 173097632,
+                "peak_footprint_mib": 165.08,
+                "wall_perf_ms": 211.41
+              },
+              {
+                "real_ms": 200,
+                "user_ms": 560,
+                "sys_ms": 30,
+                "max_rss_bytes": 220545024,
+                "max_rss_mib": 210.33,
+                "peak_footprint_bytes": 152847008,
+                "peak_footprint_mib": 145.77,
+                "wall_perf_ms": 210.31
+              },
+              {
+                "real_ms": 220,
+                "user_ms": 560,
+                "sys_ms": 30,
+                "max_rss_bytes": 223543296,
+                "max_rss_mib": 213.19,
+                "peak_footprint_bytes": 158057096,
+                "peak_footprint_mib": 150.73,
+                "wall_perf_ms": 222.51
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 278.23,
+            "median_real_ms": 270,
+            "median_user_ms": 260,
+            "median_sys_ms": 0,
+            "min_real_ms": 270,
+            "max_real_ms": 270,
+            "median_peak_footprint_mib": 87.13,
+            "max_peak_footprint_mib": 87.14,
+            "median_max_rss_mib": 96.58,
+            "max_rss_mib": 96.59,
+            "output_bytes": 20177262,
+            "runs": [
+              {
+                "real_ms": 270,
+                "user_ms": 260,
+                "sys_ms": 0,
+                "max_rss_bytes": 101269504,
+                "max_rss_mib": 96.58,
+                "peak_footprint_bytes": 91357712,
+                "peak_footprint_mib": 87.13,
+                "wall_perf_ms": 278.23
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 260,
+                "sys_ms": 0,
+                "max_rss_bytes": 101285888,
+                "max_rss_mib": 96.59,
+                "peak_footprint_bytes": 91374096,
+                "peak_footprint_mib": 87.14,
+                "wall_perf_ms": 278.42
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 260,
+                "sys_ms": 0,
+                "max_rss_bytes": 101203968,
+                "max_rss_mib": 96.52,
+                "peak_footprint_bytes": 91292176,
+                "peak_footprint_mib": 87.06,
+                "wall_perf_ms": 277.77
+              }
+            ]
+          }
+        }
+      }
+    },
+    "04-stress-tables-math": {
+      "expected_pages": 20,
+      "formats": {
+        "pdf": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 245.21,
+            "median_real_ms": 240,
+            "median_user_ms": 220,
+            "median_sys_ms": 10,
+            "min_real_ms": 240,
+            "max_real_ms": 240,
+            "median_peak_footprint_mib": 171.06,
+            "max_peak_footprint_mib": 171.27,
+            "median_max_rss_mib": 187.06,
+            "max_rss_mib": 187.28,
+            "output_bytes": 1127531,
+            "runs": [
+              {
+                "real_ms": 240,
+                "user_ms": 220,
+                "sys_ms": 10,
+                "max_rss_bytes": 196149248,
+                "max_rss_mib": 187.06,
+                "peak_footprint_bytes": 179372728,
+                "peak_footprint_mib": 171.06,
+                "wall_perf_ms": 245.47
+              },
+              {
+                "real_ms": 240,
+                "user_ms": 220,
+                "sys_ms": 10,
+                "max_rss_bytes": 196378624,
+                "max_rss_mib": 187.28,
+                "peak_footprint_bytes": 179585696,
+                "peak_footprint_mib": 171.27,
+                "wall_perf_ms": 245.21
+              },
+              {
+                "real_ms": 240,
+                "user_ms": 220,
+                "sys_ms": 10,
+                "max_rss_bytes": 196067328,
+                "max_rss_mib": 186.98,
+                "peak_footprint_bytes": 179290808,
+                "peak_footprint_mib": 170.99,
+                "wall_perf_ms": 244.91
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 238.25,
+            "median_real_ms": 230,
+            "median_user_ms": 230,
+            "median_sys_ms": 10,
+            "min_real_ms": 230,
+            "max_real_ms": 230,
+            "median_peak_footprint_mib": 168.66,
+            "max_peak_footprint_mib": 169.13,
+            "median_max_rss_mib": 184.67,
+            "max_rss_mib": 185.14,
+            "output_bytes": 1127531,
+            "runs": [
+              {
+                "real_ms": 230,
+                "user_ms": 230,
+                "sys_ms": 10,
+                "max_rss_bytes": 192987136,
+                "max_rss_mib": 184.05,
+                "peak_footprint_bytes": 176177824,
+                "peak_footprint_mib": 168.02,
+                "wall_perf_ms": 237.57
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 230,
+                "sys_ms": 10,
+                "max_rss_bytes": 193642496,
+                "max_rss_mib": 184.67,
+                "peak_footprint_bytes": 176849592,
+                "peak_footprint_mib": 168.66,
+                "wall_perf_ms": 238.6
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 230,
+                "sys_ms": 10,
+                "max_rss_bytes": 194134016,
+                "max_rss_mib": 185.14,
+                "peak_footprint_bytes": 177341112,
+                "peak_footprint_mib": 169.13,
+                "wall_perf_ms": 238.25
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 232.54,
+            "median_real_ms": 230,
+            "median_user_ms": 210,
+            "median_sys_ms": 10,
+            "min_real_ms": 230,
+            "max_real_ms": 230,
+            "median_peak_footprint_mib": 130.14,
+            "max_peak_footprint_mib": 130.16,
+            "median_max_rss_mib": 144.78,
+            "max_rss_mib": 144.8,
+            "output_bytes": 1142582,
+            "runs": [
+              {
+                "real_ms": 230,
+                "user_ms": 200,
+                "sys_ms": 10,
+                "max_rss_bytes": 151814144,
+                "max_rss_mib": 144.78,
+                "peak_footprint_bytes": 136479248,
+                "peak_footprint_mib": 130.16,
+                "wall_perf_ms": 232.54
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 151519232,
+                "max_rss_mib": 144.5,
+                "peak_footprint_bytes": 136249848,
+                "peak_footprint_mib": 129.94,
+                "wall_perf_ms": 235.41
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 210,
+                "sys_ms": 10,
+                "max_rss_bytes": 151830528,
+                "max_rss_mib": 144.8,
+                "peak_footprint_bytes": 136462864,
+                "peak_footprint_mib": 130.14,
+                "wall_perf_ms": 232.34
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 173.04,
+            "median_real_ms": 170,
+            "median_user_ms": 440,
+            "median_sys_ms": 30,
+            "min_real_ms": 160,
+            "max_real_ms": 170,
+            "median_peak_footprint_mib": 203.09,
+            "max_peak_footprint_mib": 203.61,
+            "median_max_rss_mib": 220.95,
+            "max_rss_mib": 221.34,
+            "output_bytes": 1142582,
+            "runs": [
+              {
+                "real_ms": 160,
+                "user_ms": 440,
+                "sys_ms": 20,
+                "max_rss_bytes": 231686144,
+                "max_rss_mib": 220.95,
+                "peak_footprint_bytes": 212959904,
+                "peak_footprint_mib": 203.09,
+                "wall_perf_ms": 171.12
+              },
+              {
+                "real_ms": 170,
+                "user_ms": 450,
+                "sys_ms": 30,
+                "max_rss_bytes": 232095744,
+                "max_rss_mib": 221.34,
+                "peak_footprint_bytes": 212943544,
+                "peak_footprint_mib": 203.08,
+                "wall_perf_ms": 173.75
+              },
+              {
+                "real_ms": 170,
+                "user_ms": 440,
+                "sys_ms": 30,
+                "max_rss_bytes": 231636992,
+                "max_rss_mib": 220.91,
+                "peak_footprint_bytes": 213500600,
+                "peak_footprint_mib": 203.61,
+                "wall_perf_ms": 173.04
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 382.55,
+            "median_real_ms": 380,
+            "median_user_ms": 360,
+            "median_sys_ms": 10,
+            "min_real_ms": 370,
+            "max_real_ms": 380,
+            "median_peak_footprint_mib": 135.17,
+            "max_peak_footprint_mib": 135.27,
+            "median_max_rss_mib": 144.17,
+            "max_rss_mib": 144.27,
+            "output_bytes": 1170198,
+            "runs": [
+              {
+                "real_ms": 380,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 151175168,
+                "max_rss_mib": 144.17,
+                "peak_footprint_bytes": 141738560,
+                "peak_footprint_mib": 135.17,
+                "wall_perf_ms": 382.65
+              },
+              {
+                "real_ms": 370,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 151126016,
+                "max_rss_mib": 144.12,
+                "peak_footprint_bytes": 141689408,
+                "peak_footprint_mib": 135.13,
+                "wall_perf_ms": 381.26
+              },
+              {
+                "real_ms": 380,
+                "user_ms": 360,
+                "sys_ms": 10,
+                "max_rss_bytes": 151273472,
+                "max_rss_mib": 144.27,
+                "peak_footprint_bytes": 141836864,
+                "peak_footprint_mib": 135.27,
+                "wall_perf_ms": 382.55
+              }
+            ]
+          }
+        },
+        "svg": {
+          "rust-1t": {
+            "label": "Rust 0.15.1 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 276.17,
+            "median_real_ms": 270,
+            "median_user_ms": 250,
+            "median_sys_ms": 10,
+            "min_real_ms": 270,
+            "max_real_ms": 270,
+            "median_peak_footprint_mib": 158.81,
+            "max_peak_footprint_mib": 159.03,
+            "median_max_rss_mib": 173.41,
+            "max_rss_mib": 173.64,
+            "output_bytes": 11642656,
+            "runs": [
+              {
+                "real_ms": 270,
+                "user_ms": 250,
+                "sys_ms": 10,
+                "max_rss_bytes": 181829632,
+                "max_rss_mib": 173.41,
+                "peak_footprint_bytes": 166527648,
+                "peak_footprint_mib": 158.81,
+                "wall_perf_ms": 276.17
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 250,
+                "sys_ms": 10,
+                "max_rss_bytes": 182075392,
+                "max_rss_mib": 173.64,
+                "peak_footprint_bytes": 166757000,
+                "peak_footprint_mib": 159.03,
+                "wall_perf_ms": 276.11
+              },
+              {
+                "real_ms": 270,
+                "user_ms": 250,
+                "sys_ms": 10,
+                "max_rss_bytes": 181731328,
+                "max_rss_mib": 173.31,
+                "peak_footprint_bytes": 166429344,
+                "peak_footprint_mib": 158.72,
+                "wall_perf_ms": 276.22
+              }
+            ]
+          },
+          "rust-mt": {
+            "label": "Rust 0.15.1 (12-core MT)",
+            "n": 3,
+            "median_wall_ms": 231.26,
+            "median_real_ms": 220,
+            "median_user_ms": 290,
+            "median_sys_ms": 10,
+            "min_real_ms": 220,
+            "max_real_ms": 230,
+            "median_peak_footprint_mib": 168.69,
+            "max_peak_footprint_mib": 169.28,
+            "median_max_rss_mib": 183.31,
+            "max_rss_mib": 183.88,
+            "output_bytes": 11642656,
+            "runs": [
+              {
+                "real_ms": 220,
+                "user_ms": 290,
+                "sys_ms": 10,
+                "max_rss_bytes": 192806912,
+                "max_rss_mib": 183.88,
+                "peak_footprint_bytes": 177504976,
+                "peak_footprint_mib": 169.28,
+                "wall_perf_ms": 230.48
+              },
+              {
+                "real_ms": 220,
+                "user_ms": 290,
+                "sys_ms": 10,
+                "max_rss_bytes": 191807488,
+                "max_rss_mib": 182.92,
+                "peak_footprint_bytes": 176472760,
+                "peak_footprint_mib": 168.3,
+                "wall_perf_ms": 231.26
+              },
+              {
+                "real_ms": 230,
+                "user_ms": 290,
+                "sys_ms": 10,
+                "max_rss_bytes": 192217088,
+                "max_rss_mib": 183.31,
+                "peak_footprint_bytes": 176882360,
+                "peak_footprint_mib": 168.69,
+                "wall_perf_ms": 232.84
+              }
+            ]
+          },
+          "blood-1t": {
+            "label": "Blood b4379d2 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 185.24,
+            "median_real_ms": 180,
+            "median_user_ms": 160,
+            "median_sys_ms": 0,
+            "min_real_ms": 180,
+            "max_real_ms": 180,
+            "median_peak_footprint_mib": 104.16,
+            "max_peak_footprint_mib": 104.17,
+            "median_max_rss_mib": 130.7,
+            "max_rss_mib": 130.7,
+            "output_bytes": 7374836,
+            "runs": [
+              {
+                "real_ms": 180,
+                "user_ms": 160,
+                "sys_ms": 10,
+                "max_rss_bytes": 137052160,
+                "max_rss_mib": 130.7,
+                "peak_footprint_bytes": 109232656,
+                "peak_footprint_mib": 104.17,
+                "wall_perf_ms": 187.28
+              },
+              {
+                "real_ms": 180,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 137052160,
+                "max_rss_mib": 130.7,
+                "peak_footprint_bytes": 109216248,
+                "peak_footprint_mib": 104.16,
+                "wall_perf_ms": 183.77
+              },
+              {
+                "real_ms": 180,
+                "user_ms": 160,
+                "sys_ms": 0,
+                "max_rss_bytes": 136937472,
+                "max_rss_mib": 130.59,
+                "peak_footprint_bytes": 109117968,
+                "peak_footprint_mib": 104.06,
+                "wall_perf_ms": 185.24
+              }
+            ]
+          },
+          "blood-mt": {
+            "label": "Blood b4379d2 (12-core PoolTasks MT)",
+            "n": 3,
+            "median_wall_ms": 130.21,
+            "median_real_ms": 120,
+            "median_user_ms": 390,
+            "median_sys_ms": 20,
+            "min_real_ms": 120,
+            "max_real_ms": 120,
+            "median_peak_footprint_mib": 174.75,
+            "max_peak_footprint_mib": 175.16,
+            "median_max_rss_mib": 204.67,
+            "max_rss_mib": 204.77,
+            "output_bytes": 7374836,
+            "runs": [
+              {
+                "real_ms": 120,
+                "user_ms": 390,
+                "sys_ms": 20,
+                "max_rss_bytes": 214614016,
+                "max_rss_mib": 204.67,
+                "peak_footprint_bytes": 183665288,
+                "peak_footprint_mib": 175.16,
+                "wall_perf_ms": 131.67
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 390,
+                "sys_ms": 20,
+                "max_rss_bytes": 212500480,
+                "max_rss_mib": 202.66,
+                "peak_footprint_bytes": 183141024,
+                "peak_footprint_mib": 174.66,
+                "wall_perf_ms": 130.21
+              },
+              {
+                "real_ms": 120,
+                "user_ms": 390,
+                "sys_ms": 20,
+                "max_rss_bytes": 214712320,
+                "max_rss_mib": 204.77,
+                "peak_footprint_bytes": 183239304,
+                "peak_footprint_mib": 174.75,
+                "wall_perf_ms": 128.74
+              }
+            ]
+          },
+          "mbt": {
+            "label": "MoonBit Native ef74eb87 (1-thread)",
+            "n": 3,
+            "median_wall_ms": 364.6,
+            "median_real_ms": 360,
+            "median_user_ms": 340,
+            "median_sys_ms": 10,
+            "min_real_ms": 360,
+            "max_real_ms": 360,
+            "median_peak_footprint_mib": 125.78,
+            "max_peak_footprint_mib": 126.0,
+            "median_max_rss_mib": 133.89,
+            "max_rss_mib": 134.11,
+            "output_bytes": 11642656,
+            "runs": [
+              {
+                "real_ms": 360,
+                "user_ms": 340,
+                "sys_ms": 10,
+                "max_rss_bytes": 140378112,
+                "max_rss_mib": 133.88,
+                "peak_footprint_bytes": 131875368,
+                "peak_footprint_mib": 125.77,
+                "wall_perf_ms": 364.15
+              },
+              {
+                "real_ms": 360,
+                "user_ms": 340,
+                "sys_ms": 10,
+                "max_rss_bytes": 140394496,
+                "max_rss_mib": 133.89,
+                "peak_footprint_bytes": 131891752,
+                "peak_footprint_mib": 125.78,
+                "wall_perf_ms": 364.6
+              },
+              {
+                "real_ms": 360,
+                "user_ms": 340,
+                "sys_ms": 10,
+                "max_rss_bytes": 140623872,
+                "max_rss_mib": 134.11,
+                "peak_footprint_bytes": 132121128,
+                "peak_footprint_mib": 126.0,
+                "wall_perf_ms": 365.59
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "parity": {
+    "all_ok": true,
+    "blood_merged_svg": {
+      "01-magazine-essay": {
+        "expected": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "blood_1t": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "blood_mt": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "match_1t": true,
+        "match_mt": true,
+        "blood_1t_equals_mt": true
+      },
+      "02-academic-paper": {
+        "expected": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+        "blood_1t": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+        "blood_mt": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+        "match_1t": true,
+        "match_mt": true,
+        "blood_1t_equals_mt": true
+      },
+      "03-magpie-anthology": {
+        "expected": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+        "blood_1t": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+        "blood_mt": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+        "match_1t": true,
+        "match_mt": true,
+        "blood_1t_equals_mt": true
+      },
+      "04-stress-tables-math": {
+        "expected": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+        "blood_1t": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+        "blood_mt": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+        "match_1t": true,
+        "match_mt": true,
+        "blood_1t_equals_mt": true
+      }
+    },
+    "mbt_vs_rust_per_page_svg": {
+      "01-magazine-essay": {
+        "pages": 11,
+        "mbt_matches_rust_1t": true,
+        "rust_mt_matches_rust_1t": true
+      },
+      "02-academic-paper": {
+        "pages": 11,
+        "mbt_matches_rust_1t": true,
+        "rust_mt_matches_rust_1t": true
+      },
+      "03-magpie-anthology": {
+        "pages": 41,
+        "mbt_matches_rust_1t": true,
+        "rust_mt_matches_rust_1t": true
+      },
+      "04-stress-tables-math": {
+        "pages": 20,
+        "mbt_matches_rust_1t": true,
+        "rust_mt_matches_rust_1t": true
+      }
+    }
+  },
+  "totals_83_pages": {
+    "rust-1t": {
+      "pdf": {
+        "sum_median_real_ms": 760,
+        "sum_median_wall_ms": 788.04,
+        "sum_median_user_ms": 710,
+        "sum_median_sys_ms": 10,
+        "max_median_peak_footprint_mib": 171.06,
+        "max_median_max_rss_mib": 187.06,
+        "sum_output_bytes": 3141842
+      },
+      "svg": {
+        "sum_median_real_ms": 930,
+        "sum_median_wall_ms": 953.47,
+        "sum_median_user_ms": 880,
+        "sum_median_sys_ms": 20,
+        "max_median_peak_footprint_mib": 158.81,
+        "max_median_max_rss_mib": 173.41,
+        "sum_output_bytes": 47691082
+      }
+    },
+    "rust-mt": {
+      "pdf": {
+        "sum_median_real_ms": 640,
+        "sum_median_wall_ms": 661.65,
+        "sum_median_user_ms": 860,
+        "sum_median_sys_ms": 30,
+        "max_median_peak_footprint_mib": 168.66,
+        "max_median_max_rss_mib": 184.67,
+        "sum_output_bytes": 3141842
+      },
+      "svg": {
+        "sum_median_real_ms": 630,
+        "sum_median_wall_ms": 657.66,
+        "sum_median_user_ms": 1140,
+        "sum_median_sys_ms": 40,
+        "max_median_peak_footprint_mib": 168.69,
+        "max_median_max_rss_mib": 183.31,
+        "sum_output_bytes": 47691082
+      }
+    },
+    "blood-1t": {
+      "pdf": {
+        "sum_median_real_ms": 880,
+        "sum_median_wall_ms": 902.05,
+        "sum_median_user_ms": 800,
+        "sum_median_sys_ms": 10,
+        "max_median_peak_footprint_mib": 130.14,
+        "max_median_max_rss_mib": 144.78,
+        "sum_output_bytes": 3380389
+      },
+      "svg": {
+        "sum_median_real_ms": 780,
+        "sum_median_wall_ms": 802.52,
+        "sum_median_user_ms": 690,
+        "sum_median_sys_ms": 10,
+        "max_median_peak_footprint_mib": 107.53,
+        "max_median_max_rss_mib": 142.73,
+        "sum_output_bytes": 32600596
+      }
+    },
+    "blood-mt": {
+      "pdf": {
+        "sum_median_real_ms": 660,
+        "sum_median_wall_ms": 680.13,
+        "sum_median_user_ms": 1590,
+        "sum_median_sys_ms": 90,
+        "max_median_peak_footprint_mib": 203.09,
+        "max_median_max_rss_mib": 220.95,
+        "sum_output_bytes": 3380389
+      },
+      "svg": {
+        "sum_median_real_ms": 550,
+        "sum_median_wall_ms": 594.88,
+        "sum_median_user_ms": 1510,
+        "sum_median_sys_ms": 80,
+        "max_median_peak_footprint_mib": 174.75,
+        "max_median_max_rss_mib": 210.33,
+        "sum_output_bytes": 32600596
+      }
+    },
+    "mbt": {
+      "pdf": {
+        "sum_median_real_ms": 1010,
+        "sum_median_wall_ms": 1042.86,
+        "sum_median_user_ms": 980,
+        "sum_median_sys_ms": 10,
+        "max_median_peak_footprint_mib": 135.17,
+        "max_median_max_rss_mib": 144.17,
+        "sum_output_bytes": 3275208
+      },
+      "svg": {
+        "sum_median_real_ms": 970,
+        "sum_median_wall_ms": 1003.87,
+        "sum_median_user_ms": 930,
+        "sum_median_sys_ms": 10,
+        "max_median_peak_footprint_mib": 125.78,
+        "max_median_max_rss_mib": 133.89,
+        "sum_output_bytes": 47691082
+      }
+    }
+  }
+}

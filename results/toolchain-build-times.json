@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-17T23:16:17.746Z",
+  "toolchainVersions": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "moon": "moon 0.1.20261207 (454d7df 2026-12-07)",
+    "wasmOpt": "wasm-opt version 134",
+    "wrangler": "4.176.0"
+  },
+  "targets": {
+    "mbt-wasm": {
+      "cleanFullMs": 4813.5,
+      "cleanFullSec": 4.81,
+      "incremental1LineMs": 2606.6,
+      "incremental1LineSec": 2.61,
+      "wasmOptMs": 5956.4,
+      "wasmOptSec": 5.96,
+      "totalCleanPlusOptSec": 10.77,
+      "totalIncPlusOptSec": 8.56,
+      "note": "Clean removes _build/wasm (rebuilds all typst.mbt packages + mbt-engine from source; .mooncakes cached)."
+    },
+    "mbt-wasm-gc": {
+      "cleanFullMs": 4365.3,
+      "cleanFullSec": 4.37,
+      "incremental1LineMs": 2273.8,
+      "incremental1LineSec": 2.27,
+      "wasmOptMs": 9616,
+      "wasmOptSec": 9.62,
+      "totalCleanPlusOptSec": 13.98,
+      "totalIncPlusOptSec": 11.89,
+      "note": "Clean removes _build/wasm-gc (rebuilds all typst.mbt packages + mbt-engine from source; .mooncakes cached)."
+    },
+    "mbt-js": {
+      "cleanFullMs": 4028.6,
+      "cleanFullSec": 4.03,
+      "incremental1LineMs": 1734.7,
+      "incremental1LineSec": 1.73,
+      "bundleMs": 2342.3,
+      "bundleSec": 2.34,
+      "totalCleanPlusBundleSec": 6.37,
+      "totalIncPlusBundleSec": 4.08,
+      "note": "Clean removes _build/js (rebuilds all typst.mbt packages + mbt-engine from source); bundle is wrangler/esbuild dry-run."
+    },
+    "rust-wasm": {
+      "cleanFullMs": 74171.1,
+      "cleanFullSec": 74.17,
+      "cleanCrateDepsCachedMs": 40672.4,
+      "cleanCrateDepsCachedSec": 40.67,
+      "incremental1LineMs": 38616.2,
+      "incremental1LineSec": 38.62,
+      "wasmOptMs": 4878.5,
+      "wasmOptSec": 4.88,
+      "totalCleanFullPlusOptSec": 79.05,
+      "totalIncPlusOptSec": 43.49,
+      "note": "Profile: opt-level=\"z\", lto=true, codegen-units=1, panic=\"abort\", strip=true. Clean full runs `cargo clean` (crates.io registry cached locally); cleanCrate runs `cargo clean -p typst-bench-rust --target wasm32-unknown-unknown --release`."
+    }
+  }
+}

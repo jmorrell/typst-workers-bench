@@ -1,0 +1,1020 @@
+#!/usr/bin/env python3
+"""
+Dynamic 3-Way Publication Chart Generator (Rust vs. Blood vs. MoonBit)
+
+Reads 100% dynamically from `results/*.json` (ZERO hardcoded benchmark numbers!)
+and generates all 3 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
+  1. typst_3way_latency.{svg,png}   — 3-panel PDF (Cold Local · Warm Local · Live Edge)
+  2. typst_3way_footprint.{svg,png} — 2x2 (Bundle Size · Cold Init · Wasm Build · workerd Footprint)
+  3. typst_3way_native.{svg,png}    — 2x2 PDF (Grouped Native Wall · Native 1T Memory · Native Build w/ moonc+clang · Binary Size Code vs Fonts)
+
+Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS_DIR = ROOT / "results"
+CHARTS_DIR = RESULTS_DIR / "charts"
+SVG2PNG_SWIFT = ROOT / "scripts" / "svg2png.swift"
+SVG2PNG_BIN = ROOT / "_build" / "svg2png"
+
+# Strict consistent order everywhere: Rust -> Blood -> MoonBit (zero internal round labels!)
+COLORS = {
+    "Rust": "#EA580C",
+    "Blood": "#DC2626",
+    "MoonBit": "#7C3AED",
+    "Rust (1T)": "#EA580C",
+    "Rust (MT)": "#F59E0B",
+    "Blood (1T)": "#DC2626",
+    "Blood (MT)": "#FB7185",
+    "MoonBit (1T)": "#7C3AED",
+}
+
+FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif"
+MONO = "'SF Mono', ui-monospace, Menlo, monospace"
+
+DOC_META = [
+    ("01-magazine-essay", "01 Magazine", 11),
+    ("02-academic-paper", "02 Academic", 11),
+    ("03-magpie-anthology", "03 Anthology", 41),
+    ("04-stress-tables-math", "04 Stress", 20),
+]
+
+NICE_STEPS = [
+    0.5, 1, 2, 2.5, 5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 100,
+    125, 150, 175, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 5000,
+]
+
+
+def esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def load_json(path: Path) -> dict:
+    if not path.is_file():
+        raise FileNotFoundError(f"Required benchmark JSON missing: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_optional_json(path: Path) -> dict | None:
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def ensure_svg2png() -> Path:
+    SVG2PNG_BIN.parent.mkdir(parents=True, exist_ok=True)
+    need_compile = not SVG2PNG_BIN.is_file() or (
+        SVG2PNG_SWIFT.stat().st_mtime > SVG2PNG_BIN.stat().st_mtime
+    )
+    if need_compile:
+        print(f"Compiling {SVG2PNG_SWIFT.name} -> {SVG2PNG_BIN.relative_to(ROOT)} ...")
+        subprocess.run(
+            [
+                "swiftc",
+                "-O",
+                str(SVG2PNG_SWIFT),
+                "-o",
+                str(SVG2PNG_BIN),
+                "-framework",
+                "Cocoa",
+                "-framework",
+                "WebKit",
+            ],
+            check=True,
+        )
+    return SVG2PNG_BIN
+
+
+def nice_axis(values: list[float | None], headroom: float = 1.06, min_ceiling: float = 10.0) -> tuple[float, list[float]]:
+    valid = [float(v) for v in values if v is not None and math.isfinite(v)]
+    raw_max = max(valid) if valid else min_ceiling
+    need = max(min_ceiling, raw_max * headroom)
+    best: tuple[float, float, int] | None = None
+    for n_int in (4, 5):
+        for step in NICE_STEPS:
+            ceil = step * n_int
+            if ceil >= need:
+                cand = (ceil, step, n_int)
+                if best is None or cand[0] < best[0] or (cand[0] == best[0] and n_int < best[2]):
+                    best = cand
+                break
+    if best is None:
+        step = math.ceil(need / 4.0)
+        ceil = step * 4.0
+        n_int = 4
+    else:
+        ceil, step, n_int = best
+    ticks = [round(step * i, 6) for i in range(n_int + 1)]
+    return float(ceil), ticks
+
+
+def argmin_non_none(vals: list[float | None]) -> int | None:
+    best_i = None
+    best_v = None
+    for i, v in enumerate(vals):
+        if v is None:
+            continue
+        if best_v is None or v < best_v:
+            best_v = v
+            best_i = i
+    return best_i
+
+
+def short_ver(ver_str: str, fallback: str) -> str:
+    m = re.search(r"(\d+\.\d+(?:\.\d+)?)", ver_str or "")
+    return m.group(1) if m else fallback
+
+
+def svg_header(w: int, h: int, bg: str = "#FFFFFF", extra_defs: str = "") -> list[str]:
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+    ]
+    if extra_defs:
+        lines.append(f"<defs>{extra_defs}</defs>")
+    lines.append(f'<rect width="{w}" height="{h}" fill="{bg}" rx="16"/>')
+    return lines
+
+
+def draw_legend(lines: list[str], x: float, y: float, items: list[tuple[str, str]], fonts_mib: float | None = None) -> None:
+    cx = x
+    for label, col_key in items:
+        col = COLORS[col_key]
+        lines.append(f'<rect x="{cx:.1f}" y="{y-11}" width="13" height="13" rx="3.5" fill="{col}"/>')
+        lines.append(
+            f'<text x="{cx+19:.1f}" y="{y}" font-family="{FONT}" font-size="13.5" font-weight="600" fill="#1E293B">{esc(label)}</text>'
+        )
+        cx += 26 + len(label) * 7.8 + 20
+    if fonts_mib is not None:
+        lines.append(
+            f'<rect x="{cx:.1f}" y="{y-11}" width="18" height="13" rx="3.5" fill="url(#fontHatch)" stroke="#94A3B8" stroke-width="1"/>'
+        )
+        lines.append(
+            f'<text x="{cx+24:.1f}" y="{y}" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">Embedded fonts ({fonts_mib:.2f} MiB)</text>'
+        )
+
+
+def grouped_bar_panel(
+    lines: list[str],
+    x0: int,
+    y0: int,
+    pw: int,
+    ph: int,
+    title: str,
+    subtitle: str,
+    groups: list[dict],
+    series: list[tuple[str, str]],
+    max_val: float,
+    unit: str,
+    ticks: list[float],
+    note: str | None = None,
+    note2: str | None = None,
+    left_label_w: int = 135,
+    right_margin: int = 78,
+    bar_gaps: list[float] | None = None,
+) -> None:
+    lines.append(
+        f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    lines.append(
+        f'<text x="{x0+20}" y="{y0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">{esc(title)}</text>'
+    )
+    lines.append(
+        f'<text x="{x0+20}" y="{y0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">{esc(subtitle)}</text>'
+    )
+
+    # Auto-widen right_margin if any formatted value label needs more horizontal space
+    max_lbl_len = 0
+    for g in groups:
+        fmt_fn = g.get("fmt", lambda v: f"{int(round(v))}{unit}")
+        for si, val in enumerate(g["vals"]):
+            if val is not None:
+                lbl = g.get("custom_labels", {}).get(si, fmt_fn(val))
+                max_lbl_len = max(max_lbl_len, len(lbl))
+    needed_rm = int(math.ceil(max_lbl_len * 6.9 + 18))
+    eff_rm = max(right_margin, needed_rm)
+
+    top_off = 68
+    bot_off = 60 if note2 else (46 if note else 28)
+    chart_x = x0 + left_label_w
+    chart_y = y0 + top_off
+    chart_w = pw - left_label_w - eff_rm
+    chart_h = ph - top_off - bot_off
+
+    for tv in ticks:
+        tx = chart_x + (tv / max_val) * chart_w
+        lines.append(
+            f'<line x1="{tx:.1f}" y1="{chart_y}" x2="{tx:.1f}" y2="{chart_y+chart_h}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        lbl = f"{int(tv)}{unit}" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}{unit}"
+        lines.append(
+            f'<text x="{tx:.1f}" y="{chart_y+chart_h+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
+        )
+
+    n_groups = len(groups)
+    n_series = len(series)
+    group_h = chart_h / n_groups
+    gaps = bar_gaps if bar_gaps is not None else [5.0] * (n_series - 1)
+    pad_y = 11.0 if n_series >= 5 else 12.0
+    total_gap = sum(gaps)
+    bar_h = (group_h - 2 * pad_y - total_gap) / n_series
+
+    for gi, g in enumerate(groups):
+        gy = chart_y + gi * group_h
+        if gi > 0:
+            lines.append(
+                f'<line x1="{x0+16}" y1="{gy:.1f}" x2="{x0+pw-16}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>'
+            )
+        if isinstance(g["label"], tuple):
+            l1, l2 = g["label"]
+            lines.append(
+                f'<text x="{chart_x-12}" y="{gy+group_h/2-3:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(l1)}</text>'
+            )
+            lines.append(
+                f'<text x="{chart_x-12}" y="{gy+group_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="500" fill="#64748B">{esc(l2)}</text>'
+            )
+        else:
+            lines.append(
+                f'<text x="{chart_x-12}" y="{gy+group_h/2+4:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(g["label"])}</text>'
+            )
+
+        cur_y = gy + pad_y
+        winner_idx = g.get("winner", argmin_non_none(g["vals"]))
+        for si, (_, col_key) in enumerate(series):
+            by = cur_y
+            val = g["vals"][si]
+            col = COLORS[col_key]
+            if val is None:
+                tag = g.get("oom_labels", {}).get(si, g.get("oom_label", "FAIL (OOM)"))
+                box_w = min(chart_w - 6, max(104, len(tag) * 7.1 + 16))
+                lines.append(
+                    f'<rect x="{chart_x+2}" y="{by:.1f}" width="{box_w:.1f}" height="{bar_h:.1f}" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>'
+                )
+                lines.append(
+                    f'<text x="{chart_x+9}" y="{by+bar_h*0.72:.1f}" font-family="{MONO}" font-size="10.2" font-weight="700" fill="#B91C1C">{esc(tag)}</text>'
+                )
+            else:
+                bw = max(3.5, min(val / max_val, 1.0) * chart_w)
+                lines.append(
+                    f'<rect x="{chart_x}" y="{by:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="4" fill="{col}"/>'
+                )
+                fmt_fn = g.get("fmt", lambda v: f"{int(round(v))}{unit}")
+                vfmt = g.get("custom_labels", {}).get(si, fmt_fn(val))
+                is_win = winner_idx == si
+                fw = "700" if is_win else "500"
+                fc = "#0F172A" if is_win else "#475569"
+                lines.append(
+                    f'<text x="{chart_x+bw+7:.1f}" y="{by+bar_h*0.72:.1f}" font-family="{MONO}" font-size="10.8" font-weight="{fw}" fill="{fc}">{esc(vfmt)}</text>'
+                )
+            cur_y += bar_h + (gaps[si] if si < n_series - 1 else 0.0)
+
+    if note2:
+        lines.append(
+            f'<text x="{x0+20}" y="{y0+ph-25}" font-family="{FONT}" font-size="10.5" fill="#475569" font-weight="600">{esc(note)}</text>'
+        )
+        lines.append(
+            f'<text x="{x0+20}" y="{y0+ph-10}" font-family="{FONT}" font-size="10.5" fill="#64748B">{esc(note2)}</text>'
+        )
+    elif note:
+        lines.append(
+            f'<text x="{x0+20}" y="{y0+ph-11}" font-family="{FONT}" font-size="10.5" fill="#64748B">{esc(note)}</text>'
+        )
+
+
+def validate_and_render(svg_lines: list[str], svg_path: Path, png_path: Path, w: int, h: int, svg2png_bin: Path) -> None:
+    svg_text = "\n".join(svg_lines) + "\n"
+    # Validate strict XML well-formedness before rendering
+    ET.fromstring(svg_text)
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text(svg_text, encoding="utf-8")
+    subprocess.run([str(svg2png_bin), str(svg_path), str(png_path), str(w), str(h)], check=True)
+    if not png_path.is_file() or png_path.stat().st_size == 0:
+        raise RuntimeError(f"Rendered PNG missing or empty: {png_path}")
+
+
+def resolve_build_data() -> tuple[dict, dict, dict]:
+    """Read unified toolchain-build-times-3way.json, or gracefully compose from legacy JSONs."""
+    unified = load_optional_json(RESULTS_DIR / "toolchain-build-times-3way.json")
+    if unified and "wasm" in unified and "native" in unified:
+        return unified["wasm"], unified["native"], unified.get("toolchainVersions", {})
+
+    # Fallback if only legacy build JSONs exist
+    w_rm = load_json(RESULTS_DIR / "toolchain-build-times.json")
+    w_bl = load_json(RESULTS_DIR / "toolchain-build-times-blood.json")
+    nat = load_json(RESULTS_DIR / "toolchain-build-times-native.json")
+    wasm = {
+        "rust-wasm": w_rm["targets"]["rust-wasm"],
+        "blood-wasm": w_bl["targets"]["blood-wasm"],
+        "mbt-wasm-gc": w_rm["targets"]["mbt-wasm-gc"],
+    }
+    tc = {**w_rm.get("toolchainVersions", {}), **w_bl.get("toolchainVersions", {}), **nat.get("toolchainVersions", {})}
+    return wasm, nat["targets"], tc
+
+
+def resolve_bundle_sizes(wd: dict) -> dict:
+    """Read bundle sizes dynamically from workerd JSON (or fallback to wasm-sections JSONs)."""
+    if "bundleSizes" in wd:
+        bs = wd["bundleSizes"]
+        return {
+            "rust": {
+                "raw_mib": bs["rust"]["raw_wasm_mib"],
+                "upload_gzip_mib": bs["rust"]["upload_gzip_mib"],
+                "import_mib": bs["rust"].get("import_section_mib", 0.0),
+                "import_count": bs["rust"].get("import_count", 0),
+            },
+            "blood": {
+                "raw_mib": bs["blood"]["raw_wasm_mib"],
+                "upload_gzip_mib": bs["blood"]["upload_gzip_mib"],
+                "import_mib": bs["blood"].get("import_section_mib", 0.0),
+                "import_count": bs["blood"].get("import_count", 0),
+            },
+            "mbt-wasm-gc": {
+                "raw_mib": bs["mbt-wasm-gc"]["raw_wasm_mib"],
+                "upload_gzip_mib": bs["mbt-wasm-gc"]["upload_gzip_mib"],
+                "import_mib": bs["mbt-wasm-gc"].get("import_section_mib", 0.0),
+                "import_count": bs["mbt-wasm-gc"].get("import_count", 0),
+            },
+        }
+    # Fallback to wasm-sections JSONs if workerd JSON predates bundleSizes
+    sec_mbt = load_json(RESULTS_DIR / "wasm-sections-mbt-opt.json")
+    sec_bl = load_json(RESULTS_DIR / "wasm-sections-blood.json")
+    by_lbl = {x["label"]: x for x in sec_mbt}
+    for x in sec_bl:
+        by_lbl[x["label"]] = x
+    return {
+        "rust": {
+            "raw_mib": by_lbl["rust-opt"]["rawMB"],
+            "upload_gzip_mib": by_lbl["rust-opt"]["gzipMB"],
+            "import_mib": 0.0,
+            "import_count": 0,
+        },
+        "blood": {
+            "raw_mib": by_lbl["blood-opt"]["rawMB"],
+            "upload_gzip_mib": by_lbl["blood-opt"]["gzipMB"],
+            "import_mib": 0.0,
+            "import_count": 0,
+        },
+        "mbt-wasm-gc": {
+            "raw_mib": by_lbl["mbt-wasm-gc-opt"]["rawMB"],
+            "upload_gzip_mib": by_lbl["mbt-wasm-gc-opt"]["gzipMB"],
+            "import_mib": round(by_lbl["mbt-wasm-gc-opt"]["sections"]["import"]["raw"] / 1048576, 2),
+            "import_count": 1,
+        },
+    }
+
+
+def win_summary_note(groups: list[dict], names: list[str], phase: str) -> str:
+    wins = [0] * len(names)
+    ratios_vs_rust = []
+    for g in groups:
+        w = argmin_non_none(g["vals"])
+        if w is not None:
+            wins[w] += 1
+        r_v, m_v = g["vals"][0], g["vals"][2]
+        if r_v and m_v:
+            ratios_vs_rust.append(r_v / m_v)
+    top_i = max(range(len(names)), key=lambda i: wins[i])
+    top_name = names[top_i]
+    if top_i == 2 and ratios_vs_rust:
+        lo, hi = min(ratios_vs_rust), max(ratios_vs_rust)
+        return f"{top_name} wins {wins[top_i]}/{len(groups)} {phase} ({lo:.2f}x–{hi:.2f}x faster than Rust)."
+    parts = [f"{names[i]} {wins[i]}/{len(groups)}" for i in range(len(names)) if wins[i] > 0]
+    return f"{phase.capitalize()} wins: " + " · ".join(parts) + "."
+
+
+def generate_chart_1_latency(wd: dict, edge: dict | None, tc_versions: dict, svg2png_bin: Path) -> None:
+    series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
+    eng_keys = ["rust", "blood", "mbt-wasm-gc"]
+    eng_names = ["Rust", "Blood", "MoonBit"]
+    total_pages = sum(p for _, _, p in DOC_META)
+
+    rust_v = short_ver(tc_versions.get("rustc", ""), "1.100")
+    blood_v = short_ver(tc_versions.get("blood", ""), "0.0.19")
+
+    uncon = wd["unconstrained"]
+    cold_groups = []
+    warm_groups = []
+    for doc_id, short_lbl, pages in DOC_META:
+        c_vals = [uncon[k]["docs"][doc_id]["pdf"]["cold_compile_ms"] for k in eng_keys]
+        w_vals = [uncon[k]["docs"][doc_id]["pdf"]["warm_compile_ms"] for k in eng_keys]
+        cold_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": c_vals})
+        warm_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": w_vals})
+
+    W1, H1 = 1520, 610
+    s1 = svg_header(W1, H1)
+    s1.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst PDF on Cloudflare Workers: Rust vs. Blood vs. MoonBit</text>'
+    )
+    s1.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">PDF compilation across {len(DOC_META)} multi-page docs ({total_pages} pages, Typst 0.15.1 · Rust {rust_v} · Blood {blood_v} · MoonBit WasmGC) · Lower is faster</text>'
+    )
+    draw_legend(s1, 32, 95, series_3)
+
+    cold_max, cold_ticks = nice_axis([v for g in cold_groups for v in g["vals"]])
+    grouped_bar_panel(
+        s1, 32, 114, 472, 468,
+        "Local workerd: Cold Compile",
+        "1st request after init (V8 Liftoff JIT)",
+        cold_groups, series_3, cold_max, "ms", cold_ticks,
+        note=win_summary_note(cold_groups, eng_names, "cold"),
+        left_label_w=118, right_margin=64,
+    )
+
+    warm_max, warm_ticks = nice_axis([v for g in warm_groups for v in g["vals"]])
+    grouped_bar_panel(
+        s1, 524, 114, 472, 468,
+        "Local workerd: Warm Compile",
+        "Steady-state p50 (V8 TurboFan JIT)",
+        warm_groups, series_3, warm_max, "ms", warm_ticks,
+        note=win_summary_note(warm_groups, eng_names, "warm"),
+        left_label_w=118, right_margin=64,
+    )
+
+    # Panel 3: Live Cloudflare Edge
+    if edge and "summary" in edge:
+        es = edge["summary"]
+        colos = sorted({c for k in eng_keys for c in es.get(k, {}).get("colos", [])})
+        colo_tag = "/".join(colos) if colos else "Edge"
+        tot_ok = sum(es[k]["measuredOk"] for k in eng_keys)
+        tot_all = sum(es[k]["measuredTotal"] for k in eng_keys)
+        ok_pct = int(round((tot_ok / tot_all) * 100)) if tot_all else 0
+
+        edge_groups = []
+        gap_ranges = {}
+        for k in eng_keys:
+            gaps = []
+            for doc_id, _, _ in DOC_META:
+                g_obj = es[k]["docs"][doc_id]["pdf"].get("gcGapMs")
+                if g_obj and g_obj.get("p50") is not None:
+                    gaps.append(g_obj["p50"])
+            gap_ranges[k] = (int(round(min(gaps))), int(round(max(gaps)))) if gaps else (0, 0)
+
+        for doc_id, short_lbl, pages in DOC_META:
+            vals = []
+            for k in eng_keys:
+                cpu_obj = es[k]["docs"][doc_id]["pdf"].get("serverCpuMs")
+                vals.append(cpu_obj["p50"] if cpu_obj and cpu_obj.get("p50") is not None else None)
+            edge_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals})
+
+        edge_max, edge_ticks = nice_axis([v for g in edge_groups for v in g["vals"]])
+        edge_note = (
+            f"Wall gap: Rust {gap_ranges['rust'][0]}–{gap_ranges['rust'][1]}ms · "
+            f"Blood {gap_ranges['blood'][0]}–{gap_ranges['blood'][1]}ms · "
+            f"MoonBit {gap_ranges['mbt-wasm-gc'][0]}–{gap_ranges['mbt-wasm-gc'][1]}ms."
+        )
+        grouped_bar_panel(
+            s1, 1016, 114, 472, 468,
+            f"Live Cloudflare Edge ({colo_tag})",
+            f"Same-minute interleaved CPU p50 ({ok_pct}% ok)",
+            edge_groups, series_3, edge_max, "ms", edge_ticks,
+            note=edge_note,
+            left_label_w=118, right_margin=68,
+        )
+    else:
+        # Clean fallback panel when --skip-edge was used and no edge JSON exists
+        s1.append('<rect x="1016" y="114" width="472" height="468" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>')
+        s1.append(f'<text x="1036" y="144" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Live Cloudflare Edge</text>')
+        s1.append(f'<text x="1036" y="163" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Skipped (--skip-edge; no edge-3way-same-minute.json)</text>')
+        s1.append(f'<text x="1252" y="348" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="600" fill="#64748B">Run without --skip-edge to populate live Edge telemetry</text>')
+
+    s1.append("</svg>")
+    validate_and_render(
+        s1,
+        CHARTS_DIR / "typst_3way_latency.svg",
+        CHARTS_DIR / "typst_3way_latency.png",
+        W1, H1, svg2png_bin,
+    )
+
+
+def generate_chart_2_footprint(wd: dict, wasm_builds: dict, tc_versions: dict, sys_chip: str, sys_cores: int, svg2png_bin: Path) -> None:
+    series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
+    eng_keys = ["rust", "blood", "mbt-wasm-gc"]
+
+    rust_v = short_ver(tc_versions.get("rustc", ""), "1.100")
+    blood_v = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    bs = resolve_bundle_sizes(wd)
+
+    W2, H2 = 1420, 845
+    s2 = svg_header(W2, H2)
+    s2.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst Wasm Footprint, Cold Init, Build Speed &amp; Memory</text>'
+    )
+    s2.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Rust ({rust_v}) vs. Blood ({blood_v}) vs. MoonBit (WasmGC) · PDF workload · Lower is better</text>'
+    )
+    draw_legend(s2, 32, 95, series_3)
+
+    # Panel 1 (Top-Left): Bundle Size (NO "10 MiB limit")
+    upload_vals = [bs[k]["upload_gzip_mib"] for k in eng_keys]
+    raw_vals = [bs[k]["raw_mib"] for k in eng_keys]
+    bundle_max, bundle_ticks = nice_axis(upload_vals + raw_vals, headroom=1.08, min_ceiling=10.0)
+    mbt_imp = bs["mbt-wasm-gc"]["import_mib"]
+    b_sub = (
+        f"MoonBit is smallest raw ({raw_vals[2]:.2f}M) & gzip upload "
+        f"({upload_vals[2]:.2f}M vs Blood {upload_vals[1]:.2f}M)"
+        if upload_vals[2] <= upload_vals[1]
+        else f"MoonBit is smallest raw ({raw_vals[2]:.2f}M); Blood smallest gzip ({upload_vals[1]:.2f}M)"
+    )
+    grouped_bar_panel(
+        s2, 32, 114, 666, 295,
+        "Cloudflare Worker Bundle Size (MiB)",
+        b_sub,
+        [
+            {"label": ("Worker Upload", "gzipped"), "vals": upload_vals, "fmt": lambda v: f"{v:.2f}M"},
+            {"label": ("Raw WASM", "after wasm-opt -Oz"), "vals": raw_vals, "fmt": lambda v: f"{v:.2f}M"},
+        ],
+        series_3, bundle_max, "M", bundle_ticks,
+        note=f"Rust & Blood ship 0 host imports (freestanding); MoonBit imports wasm:js-string ({mbt_imp:.2f}M strings).",
+        left_label_w=145, right_margin=82,
+    )
+
+    # Panel 2 (Top-Right): Worker Cold Init (Local workerd)
+    uncon = wd["unconstrained"]
+    inst_raw = [uncon[k]["afterColdInitFonts"]["wasmInstantiateMs"] for k in eng_keys]
+    inst_plot = [max(0.5, float(v)) for v in inst_raw]
+    inst_labels = {
+        i: ("<1ms" if v < 1 else f"{int(round(v))}ms")
+        for i, v in enumerate(inst_raw)
+    }
+    init_vals = [float(uncon[k]["afterColdInitFonts"]["initMs"]) for k in eng_keys]
+    init_max, init_ticks = nice_axis(inst_plot + init_vals, headroom=1.15, min_ceiling=20.0)
+    lin_inst_max = max(inst_raw[0], inst_raw[1])
+    lin_inst_str = "<=1ms" if lin_inst_max <= 1 else f"<= {int(round(lin_inst_max))}ms"
+    grouped_bar_panel(
+        s2, 722, 114, 666, 295,
+        "Worker Cold Initialization (Local workerd, ms)",
+        "WASM module instantiation & total cold /health (WASM + 17 corpus fonts loaded)",
+        [
+            {
+                "label": ("WASM Instantiate", "module + start()"),
+                "vals": inst_plot,
+                "winner": argmin_non_none(inst_raw),
+                "custom_labels": inst_labels,
+            },
+            {
+                "label": ("Total Cold Init", "WASM + 17 fonts"),
+                "vals": init_vals,
+            },
+        ],
+        series_3, init_max, "ms", init_ticks,
+        note=f"Linear WASM (Rust/Blood) instantiates in {lin_inst_str}; MoonBit runs WasmGC start() ({int(round(inst_raw[2]))}ms).",
+        left_label_w=145, right_margin=82,
+    )
+
+    # Panel 3 (Bottom-Left): Toolchain Wasm Release Build Time
+    w_keys = ["rust-wasm", "blood-wasm", "mbt-wasm-gc"]
+    clean_vals = [wasm_builds[k]["cleanFullSec"] for k in w_keys]
+    inc_vals = [wasm_builds[k]["incremental1LineSec"] for k in w_keys]
+    opt_secs = [wasm_builds[k]["wasmOptSec"] for k in w_keys if "wasmOptSec" in wasm_builds[k]]
+    bld_max, bld_ticks = nice_axis(clean_vals + inc_vals, headroom=1.08, min_ceiling=20.0)
+    mbt_vs_rust_clean = clean_vals[0] / clean_vals[2] if clean_vals[2] > 0 else 0
+    bl_vs_rust_inc = inc_vals[0] / inc_vals[1] if inc_vals[1] > 0 else 0
+    opt_range = f"{min(opt_secs):.1f}–{max(opt_secs):.1f}s" if opt_secs else "n/a"
+    grouped_bar_panel(
+        s2, 32, 429, 666, 390,
+        "Toolchain Wasm Release Build Time (seconds)",
+        "Full clean build & 1-line incremental rebuild (before wasm-opt)",
+        [
+            {"label": ("Clean Build", "Release Wasm"), "vals": clean_vals, "fmt": lambda v: f"{v:.1f}s"},
+            {"label": ("1-Line Inc", "Rebuild"), "vals": inc_vals, "fmt": lambda v: f"{v:.1f}s"},
+        ],
+        series_3, bld_max, "s", bld_ticks,
+        note=f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust clean; Blood inc ({inc_vals[1]:.1f}s) is {bl_vs_rust_inc:.1f}x faster than Rust.",
+        note2=f"Measured on {sys_chip} ({sys_cores} cores) in detached /tmp worktrees; wasm-opt -Oz adds {opt_range}.",
+        left_label_w=145, right_margin=82,
+    )
+
+    # Panel 4 (Bottom-Right): Whole-Process Peak Footprint (workerd, PDF)
+    c128 = wd["workerdConstrained128MiB"]
+    pass_counts = {}
+    for k in eng_keys:
+        p_pdf = sum(1 for d, _, _ in DOC_META if c128[k]["docs"][d]["pdf"]["ok"])
+        pass_counts[k] = p_pdf
+
+    # Row 4: 04 Stress under 128 MiB cap (None if failed -> red FAIL box with exact unconstrained linear peak)
+    row4_vals = []
+    row4_oom_labels = {}
+    for i, k in enumerate(eng_keys):
+        c_cell = c128[k]["docs"]["04-stress-tables-math"]["pdf"]
+        u_lin = uncon[k]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
+        if c_cell["ok"]:
+            row4_vals.append(c_cell["total_peak_footprint_mib"])
+        else:
+            row4_vals.append(None)
+            row4_oom_labels[i] = f"FAIL ({int(round(u_lin))}M lin)"
+
+    foot_groups = [
+        {
+            "label": ("Cold Init", "WASM + 17 fonts"),
+            "vals": [uncon[k]["afterColdInitFonts"]["total_peak_footprint_mib"] for k in eng_keys],
+            "fmt": lambda v: f"{int(round(v))}M",
+        },
+        {
+            "label": ("01 Magazine", "11 pages · Uncon"),
+            "vals": [uncon[k]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys],
+            "fmt": lambda v: f"{int(round(v))}M",
+        },
+        {
+            "label": ("03 Anthology", "41 pages · Uncon"),
+            "vals": [uncon[k]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys],
+            "fmt": lambda v: f"{int(round(v))}M",
+        },
+        {
+            "label": ("04 Stress", "20p · 128 MiB Cap"),
+            "vals": row4_vals,
+            "fmt": lambda v: f"{int(round(v))}M",
+            "oom_labels": row4_oom_labels,
+        },
+    ]
+    foot_max, foot_ticks = nice_axis([v for g in foot_groups for v in g["vals"]], headroom=1.08, min_ceiling=200.0)
+
+    r04_lin = uncon["rust"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
+    b04_lin = uncon["blood"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
+    b_max_lin = max(uncon["blood"]["docs"][d]["pdf"]["linear_mem_mib"] for d, _, _ in DOC_META)
+    m04_lin = uncon["mbt-wasm-gc"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
+    idle_m = wd["idleEmptyWorker"]["mean_peak_footprint_mib"]
+    bl_peaks = [
+        uncon["blood"]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"],
+        uncon["blood"]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"],
+    ]
+    if row4_vals[1] is not None:
+        bl_peaks.append(row4_vals[1])
+
+    pass_sub = (
+        f"WORKERD_ISOLATE_MEMORY_MB=128: Rust {pass_counts['rust']}/4 PDF · "
+        f"Blood {pass_counts['blood']}/4 {'PASS' if pass_counts['blood']==4 else 'PDF'} · "
+        f"MoonBit {pass_counts['mbt-wasm-gc']}/4 {'PASS' if pass_counts['mbt-wasm-gc']==4 else 'PDF'}"
+    )
+    r04_oom_tag = " (OOM >128M)" if row4_vals[0] is None else ""
+    grouped_bar_panel(
+        s2, 722, 429, 666, 390,
+        "Whole-Process Peak Footprint (workerd, PDF, MiB)",
+        pass_sub,
+        foot_groups, series_3, foot_max, "M", foot_ticks,
+        note=f"04 linear peak: Rust {r04_lin:.1f}M{r04_oom_tag} · Blood {b04_lin:.1f}M (all 4/4 <={math.ceil(b_max_lin)}M) · MoonBit {m04_lin:.1f}M lin.",
+        note2=f"Direct /usr/bin/time -l ri_phys_footprint (idle {idle_m:.1f}M). Blood {int(round(min(bl_peaks)))}–{int(round(max(bl_peaks)))}M OS peak is V8 JIT.",
+        left_label_w=148, right_margin=86,
+    )
+
+    s2.append("</svg>")
+    validate_and_render(
+        s2,
+        CHARTS_DIR / "typst_3way_footprint.svg",
+        CHARTS_DIR / "typst_3way_footprint.png",
+        W2, H2, svg2png_bin,
+    )
+
+
+def generate_chart_3_native(nat: dict, native_builds: dict, svg2png_bin: Path) -> None:
+    chip = nat["system"]["chip"]
+    cores = nat["system"]["logical_cores"]
+    runs_per_cell = nat["methodology"]["runs_per_cell"]
+    total_pages = sum(p for _, _, p in DOC_META)
+    fonts_count = nat["methodology"]["fonts_count"]
+
+    bd = nat["nativeBinarySizeBreakdown"]
+    emb_fonts_mib = bd["rust"]["embedded_fonts_total_31_mib"]
+
+    W3, H3 = 1420, 1020
+    hatch_def = """
+  <pattern id="fontHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="#E2E8F0"/>
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#94A3B8" stroke-width="2.2"/>
+  </pattern>
+  <pattern id="fontHatchOrange" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="#FFEDD5"/>
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#FB923C" stroke-width="2.2"/>
+  </pattern>
+  <pattern id="fontHatchViolet" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="#EDE9FE"/>
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#A78BFA" stroke-width="2.2"/>
+  </pattern>
+"""
+    s3 = svg_header(W3, H3, extra_defs=hatch_def)
+    s3.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst Native arm64 (PDF): Rust vs. Blood vs. MoonBit ({esc(chip)})</text>'
+    )
+    s3.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Quiet same-session median of {runs_per_cell} CLI runs (/usr/bin/time -l) across {len(DOC_META)} docs ({total_pages} pages, {fonts_count} corpus fonts) · Lower is better</text>'
+    )
+    native_series_5 = [
+        ("Rust (1T)", "Rust (1T)"),
+        (f"Rust (MT · {cores}c)", "Rust (MT)"),
+        ("Blood (1T)", "Blood (1T)"),
+        (f"Blood (MT · {cores}c)", "Blood (MT)"),
+        ("MoonBit (1T)", "MoonBit (1T)"),
+    ]
+    draw_legend(s3, 32, 95, native_series_5, fonts_mib=emb_fonts_mib)
+
+    # Top-Left: Native CLI Wall Time (grouped 1T/MT pairs)
+    cfg_order = ["rust-1t", "rust-mt", "blood-1t", "blood-mt", "mbt"]
+    native_time_groups = []
+    blood_mt_wins = []
+    for doc_id, short_lbl, pages in DOC_META:
+        vals = [nat["docs"][doc_id]["formats"]["pdf"][c]["median_wall_ms"] for c in cfg_order]
+        native_time_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals})
+        if argmin_non_none(vals) == 3:
+            blood_mt_wins.append(doc_id[:2])
+
+    t83 = nat["totals_83_pages"]
+    r_mt_pdf = t83["rust-mt"]["pdf"]["sum_median_wall_ms"]
+    b_mt_pdf = t83["blood-mt"]["pdf"]["sum_median_wall_ms"]
+    gap_pct = abs(b_mt_pdf - r_mt_pdf) / min(r_mt_pdf, b_mt_pdf) * 100
+    b_mt_svg = t83["blood-mt"]["svg"]["sum_median_wall_ms"]
+    r_mt_svg = t83["rust-mt"]["svg"]["sum_median_wall_ms"]
+    b_1t_svg = t83["blood-1t"]["svg"]["sum_median_wall_ms"]
+    r_1t_svg = t83["rust-1t"]["svg"]["sum_median_wall_ms"]
+    m_1t_svg = t83["mbt"]["svg"]["sum_median_wall_ms"]
+    svg_ratio = r_mt_svg / b_mt_svg if b_mt_svg > 0 else 1.0
+    wins_str = f"; Blood wins {' & '.join(blood_mt_wins)}" if blood_mt_wins else ""
+
+    nt_max, nt_ticks = nice_axis([v for g in native_time_groups for v in g["vals"]], headroom=1.08)
+    grouped_bar_panel(
+        s3, 32, 114, 666, 560,
+        f"Native CLI Wall Time (ms, Median of {runs_per_cell} Quiet Runs)",
+        f"4-doc sum: Rust MT {int(round(r_mt_pdf))}ms vs Blood MT {int(round(b_mt_pdf))}ms ({gap_pct:.1f}% gap){wins_str}",
+        native_time_groups, native_series_5, nt_max, "ms", nt_ticks,
+        note=f"Rust & Blood use {cores}-core parallelism (rayon / std.tasks.PoolTasks); MoonBit is single-threaded.",
+        note2=f"SVG 4-doc sum: Blood MT {int(round(b_mt_svg))}ms vs Rust MT {int(round(r_mt_svg))}ms ({svg_ratio:.2f}x); 1T SVG: Blood {int(round(b_1t_svg))} · Rust {int(round(r_1t_svg))} · MoonBit {int(round(m_1t_svg))}ms.",
+        left_label_w=132, right_margin=72,
+        bar_gaps=[2.8, 10.0, 2.8, 10.0],
+    )
+
+    # Top-Right: Native 1T Peak Memory Footprint
+    native_mem_series = [
+        ("Rust (1T)", "Rust (1T)"),
+        ("Blood (1T)", "Blood (1T)"),
+        ("MoonBit (1T)", "MoonBit (1T)"),
+    ]
+    mem_cfgs = ["rust-1t", "blood-1t", "mbt"]
+    native_mem_groups = []
+    mem_wins: dict[str, list[str]] = {"Rust": [], "Blood": [], "MoonBit": []}
+    mem_names = ["Rust", "Blood", "MoonBit"]
+    for doc_id, short_lbl, pages in DOC_META:
+        vals = [nat["docs"][doc_id]["formats"]["pdf"][c]["median_peak_footprint_mib"] for c in mem_cfgs]
+        native_mem_groups.append({
+            "label": (short_lbl, f"{pages} pages"),
+            "vals": vals,
+            "fmt": lambda v: f"{v:.1f}M",
+        })
+        w = argmin_non_none(vals)
+        if w is not None:
+            mem_wins[mem_names[w]].append(doc_id[:2])
+
+    b_1t_max_m = t83["blood-1t"]["pdf"]["max_median_peak_footprint_mib"]
+    r_mt_max_m = t83["rust-mt"]["pdf"]["max_median_peak_footprint_mib"]
+    b_mt_max_m = t83["blood-mt"]["pdf"]["max_median_peak_footprint_mib"]
+    mem_sub_parts = [f"{k} wins {' & '.join(v)}" for k, v in mem_wins.items() if v]
+    mem_sub = "; ".join(mem_sub_parts) + f" (Blood 1T max {b_1t_max_m:.1f}M)"
+
+    nm_max, nm_ticks = nice_axis([v for g in native_mem_groups for v in g["vals"]], headroom=1.08)
+    grouped_bar_panel(
+        s3, 722, 114, 666, 560,
+        "Native 1T Peak Memory Footprint (MiB)",
+        mem_sub,
+        native_mem_groups, native_mem_series, nm_max, "M", nm_ticks,
+        note=f"macOS /usr/bin/time -l ri_phys_footprint (MT max PDF peak: Rust {r_mt_max_m:.1f}M, Blood {b_mt_max_m:.1f}M).",
+        note2=f"Single-threaded peak RSS follows the same pattern; all 3 load the identical {fonts_count} corpus fonts.",
+        left_label_w=132, right_margin=82,
+    )
+
+    # Bottom-Left: Native Release Build Time with MoonBit moonc + clang split
+    tx0, ty0, tpw, tph = 32, 694, 666, 300
+    s3.append(
+        f'<rect x="{tx0}" y="{ty0}" width="{tpw}" height="{tph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    s3.append(
+        f'<text x="{tx0+20}" y="{ty0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Toolchain Native Release Build Time (seconds)</text>'
+    )
+    s3.append(
+        f'<text x="{tx0+20}" y="{ty0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Full clean build &amp; 1-line incremental rebuild (thin LTO) · MoonBit split into moonc + clang</text>'
+    )
+
+    rn = native_builds["rust-native"]
+    bn_thin = native_builds["blood-native-thin"]
+    bn_full = native_builds["blood-native-full"]
+    mn = native_builds["mbt-native"]
+    msplit = mn["split"]
+    cmd_c_mb = mn.get("generatedCMB", mn.get("generatedCBytes", 0) / 1_000_000)
+
+    # Mini-legend for MoonBit moonc vs clang inside panel header
+    s3.append(f'<rect x="{tx0+434}" y="{ty0+17}" width="11" height="11" rx="2.5" fill="#7C3AED"/>')
+    s3.append(f'<text x="{tx0+450}" y="{ty0+26}" font-family="{FONT}" font-size="11" font-weight="600" fill="#334155">moonc</text>')
+    s3.append(f'<rect x="{tx0+500}" y="{ty0+17}" width="11" height="11" rx="2.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+    s3.append(f'<text x="{tx0+516}" y="{ty0+26}" font-family="{FONT}" font-size="11" font-weight="600" fill="#334155">clang ({cmd_c_mb:.0f} MB cmd.c)</text>')
+
+    build_rows = [
+        (
+            "Clean Build", "Native Release",
+            rn["cleanFullSec"], bn_thin["cleanFullSec"],
+            (msplit["cleanMooncSec"], msplit["cleanClangSec"]),
+        ),
+        (
+            "1-Line Inc", "Rebuild",
+            rn["incremental1LineSec"], bn_thin["incremental1LineSec"],
+            (msplit["incMooncSec"], msplit["incClangSec"]),
+        ),
+    ]
+    all_b_vals = [
+        v
+        for _, _, rv, bv, (mm, mc) in build_rows
+        for v in (rv, bv, mm + mc)
+    ]
+    tmax, tticks = nice_axis(all_b_vals, headroom=1.08, min_ceiling=40.0)
+
+    # Auto-size right margin for stacked MoonBit label ("7.5 + 80.3 = 87.8s")
+    max_m_lbl = max(len(f"{mm:.1f} + {mc:.1f} = {mm+mc:.1f}s") for _, _, _, _, (mm, mc) in build_rows)
+    t_rm = max(144, int(math.ceil(max_m_lbl * 6.8 + 18)))
+    tcx = tx0 + 124
+    tcy = ty0 + 68
+    tcw = tpw - 124 - t_rm
+    tch = 156
+
+    for tv in tticks:
+        tx = tcx + (tv / tmax) * tcw
+        s3.append(
+            f'<line x1="{tx:.1f}" y1="{tcy}" x2="{tx:.1f}" y2="{tcy+tch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        lbl = f"{int(tv)}s" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}s"
+        s3.append(
+            f'<text x="{tx:.1f}" y="{tcy+tch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
+        )
+
+    bg_h = tch / len(build_rows)
+    b_gap = 5.0
+    b_pad = 10.0
+    b_h = (bg_h - 2 * b_pad - 2 * b_gap) / 3.0
+
+    for gi, (l1, l2, r_val, bl_val, (m_moonc, m_clang)) in enumerate(build_rows):
+        gy = tcy + gi * bg_h
+        if gi > 0:
+            s3.append(f'<line x1="{tx0+16}" y1="{gy:.1f}" x2="{tx0+tpw-16}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>')
+        s3.append(f'<text x="{tcx-12}" y="{gy+bg_h/2-2:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(l1)}</text>')
+        s3.append(f'<text x="{tcx-12}" y="{gy+bg_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="500" fill="#64748B">{esc(l2)}</text>')
+
+        tot_m = m_moonc + m_clang
+        win_idx = argmin_non_none([r_val, bl_val, tot_m])
+
+        # Rust
+        by0_r = gy + b_pad
+        rw = max(4.0, (r_val / tmax) * tcw)
+        s3.append(f'<rect x="{tcx:.1f}" y="{by0_r:.1f}" width="{rw:.1f}" height="{b_h:.1f}" rx="4" fill="#EA580C"/>')
+        s3.append(f'<text x="{tcx+rw+7:.1f}" y="{by0_r+b_h*0.73:.1f}" font-family="{MONO}" font-size="10.5" font-weight="{"700" if win_idx==0 else "500"}" fill="{"#0F172A" if win_idx==0 else "#475569"}">{r_val:.1f}s</text>')
+
+        # Blood
+        by0_b = by0_r + b_h + b_gap
+        blw = max(4.0, (bl_val / tmax) * tcw)
+        s3.append(f'<rect x="{tcx:.1f}" y="{by0_b:.1f}" width="{blw:.1f}" height="{b_h:.1f}" rx="4" fill="#DC2626"/>')
+        s3.append(f'<text x="{tcx+blw+7:.1f}" y="{by0_b+b_h*0.73:.1f}" font-family="{MONO}" font-size="10.5" font-weight="{"700" if win_idx==1 else "500"}" fill="{"#0F172A" if win_idx==1 else "#475569"}">{bl_val:.1f}s</text>')
+
+        # MoonBit stacked (moonc + clang)
+        by0_m = by0_b + b_h + b_gap
+        mw = max(3.0, (m_moonc / tmax) * tcw)
+        cw_m = max(3.0, (m_clang / tmax) * tcw)
+        s3.append(f'<rect x="{tcx:.1f}" y="{by0_m:.1f}" width="{mw:.1f}" height="{b_h:.1f}" rx="3.5" fill="#7C3AED"/>')
+        s3.append(f'<rect x="{tcx+mw+1.5:.1f}" y="{by0_m:.1f}" width="{max(2.0, cw_m-1.5):.1f}" height="{b_h:.1f}" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+        s3.append(
+            f'<text x="{tcx+mw+cw_m+7:.1f}" y="{by0_m+b_h*0.73:.1f}" font-family="{MONO}" font-size="10.3" font-weight="{"700" if win_idx==2 else "500"}" fill="{"#0F172A" if win_idx==2 else "#475569"}">{m_moonc:.1f} + {m_clang:.1f} = {tot_m:.1f}s</text>'
+        )
+
+    c_pct_lo = int(round(min(msplit["cleanClangPct"], msplit["incClangPct"])))
+    c_pct_hi = int(round(max(msplit["cleanClangPct"], msplit["incClangPct"])))
+    s3.append(
+        f'<text x="{tx0+20}" y="{ty0+tph-25}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="#475569">{c_pct_lo}–{c_pct_hi}% of MoonBit native build is clang compiling one {cmd_c_mb:.1f} MB cmd.c (moonc: {msplit["cleanMooncSec"]:.1f}s / {msplit["incMooncSec"]:.1f}s).</text>'
+    )
+    s3.append(
+        f'<text x="{tx0+20}" y="{ty0+tph-10}" font-family="{FONT}" font-size="10.5" fill="#64748B">Blood --lto full (used for wall-time bench above): {bn_full["cleanFullSec"]:.1f}s clean / {bn_full["incremental1LineSec"]:.1f}s inc. Rust uses cargo thin LTO.</text>'
+    )
+
+    # Bottom-Right: Stacked Native arm64 Binary Size Breakdown
+    bx0, by0, bpw, bph = 722, 694, 666, 300
+    s3.append(
+        f'<rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    s3.append(
+        f'<text x="{bx0+20}" y="{by0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Native arm64 Binary Size: Code vs. Embedded Fonts (MiB)</text>'
+    )
+    s3.append(
+        f'<text x="{bx0+20}" y="{by0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Exact stripped Mach-O split (17 OTF/TTF + 14 Foxit PDF fonts = {emb_fonts_mib:.2f} MiB)</text>'
+    )
+
+    r_code = bd["rust"]["code_and_tables_stripped_mib"]
+    r_font = bd["rust"]["embedded_fonts_total_31_mib"]
+    r_tot = bd["rust"]["stripped_mib"]
+    b_code = bd["blood"]["code_and_tables_stripped_mib"]
+    b_font = bd["blood"]["embedded_fonts_total_mib"]
+    b_tot = bd["blood"]["stripped_mib"]
+    m_code = bd["moonbit"]["code_and_tables_stripped_mib"]
+    m_font = bd["moonbit"]["embedded_fonts_total_31_mib"]
+    m_tot = bd["moonbit"]["stripped_mib"]
+
+    bin_rows = [
+        ("Rust", "typst-cli", r_code, r_font, r_tot, "#EA580C", "url(#fontHatchOrange)", "#FB923C", f"{r_code:.1f} + {r_font:.1f} = {r_tot:.1f}M"),
+        ("Blood", "typst-blood", b_code, b_font, b_tot, "#DC2626", None, None, f"{b_code:.1f}M (0M fonts)"),
+        ("MoonBit", "typst-mbt", m_code, m_font, m_tot, "#7C3AED", "url(#fontHatchViolet)", "#A78BFA", f"{m_code:.1f} + {m_font:.1f} = {m_tot:.1f}M"),
+    ]
+    b_win = argmin_non_none([r_tot, b_tot, m_tot])
+    bmax, bticks = nice_axis([r_tot, b_tot, m_tot], headroom=1.08, min_ceiling=20.0)
+
+    max_bin_lbl = max(len(row[8]) for row in bin_rows)
+    b_rm = max(168, int(math.ceil(max_bin_lbl * 6.9 + 18)))
+    bcx = bx0 + 132
+    bcy = by0 + 70
+    bcw = bpw - 132 - b_rm
+    bch = 154
+
+    for tv in bticks:
+        tx = bcx + (tv / bmax) * bcw
+        s3.append(
+            f'<line x1="{tx:.1f}" y1="{bcy}" x2="{tx:.1f}" y2="{bcy+bch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        lbl = f"{int(tv)}M" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}M"
+        s3.append(
+            f'<text x="{tx:.1f}" y="{bcy+bch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
+        )
+
+    row_h = bch / len(bin_rows)
+    bar_h = 24.0
+    for idx, (l1, l2, code_m, font_m, _tot_m, col, hatch, hstroke, lbl) in enumerate(bin_rows):
+        ry = bcy + idx * row_h
+        if idx > 0:
+            s3.append(
+                f'<line x1="{bx0+16}" y1="{ry:.1f}" x2="{bx0+bpw-16}" y2="{ry:.1f}" stroke="#E2E8F0" stroke-width="1"/>'
+            )
+        s3.append(
+            f'<text x="{bcx-12}" y="{ry+row_h/2-2:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(l1)}</text>'
+        )
+        s3.append(
+            f'<text x="{bcx-12}" y="{ry+row_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="500" fill="#64748B">{esc(l2)}</text>'
+        )
+        by = ry + (row_h - bar_h) / 2
+        cw = (code_m / bmax) * bcw
+        fw = (font_m / bmax) * bcw
+        s3.append(f'<rect x="{bcx:.1f}" y="{by:.1f}" width="{cw:.1f}" height="{bar_h:.1f}" rx="4" fill="{col}"/>')
+        if font_m > 0 and hatch and hstroke:
+            s3.append(
+                f'<rect x="{bcx+cw+1.5:.1f}" y="{by:.1f}" width="{max(2.0, fw-1.5):.1f}" height="{bar_h:.1f}" rx="4" fill="{hatch}" stroke="{hstroke}" stroke-width="1"/>'
+            )
+        tot_w = cw + fw
+        is_win = idx == b_win
+        txt_fw = "700" if is_win else "500"
+        txt_fc = "#0F172A" if is_win else "#475569"
+        s3.append(
+            f'<text x="{bcx+tot_w+8:.1f}" y="{by+bar_h*0.69:.1f}" font-family="{MONO}" font-size="10.8" font-weight="{txt_fw}" fill="{txt_fc}">{esc(lbl)}</text>'
+        )
+
+    m_ratio = m_code / b_code if b_code > 0 else 1.0
+    r_ratio = r_code / b_code if b_code > 0 else 1.0
+    s3.append(
+        f'<text x="{bx0+20}" y="{by0+bph-25}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="#475569">Code+tables only: Blood {b_code:.1f}M (1.0x) · MoonBit {m_code:.1f}M ({m_ratio:.1f}x) · Rust {r_code:.1f}M ({r_ratio:.1f}x).</text>'
+    )
+    s3.append(
+        f'<text x="{bx0+20}" y="{by0+bph-10}" font-family="{FONT}" font-size="10.5" fill="#64748B">--ignore-embedded-fonts used at runtime on Rust &amp; MoonBit so all 3 load identical {fonts_count} corpus fonts.</text>'
+    )
+
+    s3.append("</svg>")
+    validate_and_render(
+        s3,
+        CHARTS_DIR / "typst_3way_native.svg",
+        CHARTS_DIR / "typst_3way_native.png",
+        W3, H3, svg2png_bin,
+    )
+
+
+def main() -> None:
+    svg2png_bin = ensure_svg2png()
+    wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
+    edge = load_optional_json(RESULTS_DIR / "edge-3way-same-minute.json")
+    nat = load_json(RESULTS_DIR / "native-bench-3way.json")
+    wasm_builds, native_builds, tc_versions = resolve_build_data()
+
+    # Merge any toolchain versions from workerd JSON if missing
+    for k, v in wd.get("toolchainVersions", {}).items():
+        tc_versions.setdefault(k, v)
+
+    CHARTS_DIR.mkdir(parents=True, exist_ok=True)
+    generate_chart_1_latency(wd, edge, tc_versions, svg2png_bin)
+    generate_chart_2_footprint(
+        wd,
+        wasm_builds,
+        tc_versions,
+        nat["system"]["chip"],
+        nat["system"]["logical_cores"],
+        svg2png_bin,
+    )
+    generate_chart_3_native(nat, native_builds, svg2png_bin)
+    print(f"All 3 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
+
+
+if __name__ == "__main__":
+    main()

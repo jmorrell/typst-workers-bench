@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "bench/typst_mbt_worker"
+
+// Values
+pub fn add_asset(Int32) -> Int32
+
+pub fn add_font() -> Int32
+
+pub fn clear_assets() -> Int32
+
+pub fn compile(Int32) -> Int32
+
+pub fn compile_doc(Int32) -> Int32
+
+pub fn drop_doc() -> Int32
+
+pub fn finalize_fonts() -> Int32
+
+pub fn output_clear() -> Int32
+
+pub fn output_len() -> Int32
+
+pub fn output_ptr() -> Int32
+
+pub fn render_pdf() -> Int32
+
+pub fn render_svg_merged() -> Int32
+
+pub fn render_svg_page(Int32) -> Int32
+
+pub fn reset_session() -> Int32
+
+pub fn stage_alloc(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

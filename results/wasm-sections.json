@@ -1,0 +1,463 @@
+[
+  {
+    "label": "rust-raw",
+    "filePath": "rust-engine/target/wasm32-unknown-unknown/release/typst_bench_rust.wasm",
+    "kind": "wasm",
+    "rawBytes": 22022988,
+    "rawMB": 21,
+    "gzipBytes": 8206483,
+    "gzipMB": 7.83,
+    "memLimits": [
+      {
+        "minPages": 160,
+        "minMB": 10,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 3271,
+        "gzip": 1058,
+        "count": 1
+      },
+      "function": {
+        "raw": 37257,
+        "gzip": 15621,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 27,
+        "count": 1
+      },
+      "memory": {
+        "raw": 4,
+        "gzip": 24,
+        "count": 1
+      },
+      "global": {
+        "raw": 9,
+        "gzip": 29,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 134,
+        "count": 1
+      },
+      "element": {
+        "raw": 33433,
+        "gzip": 25814,
+        "count": 1
+      },
+      "code": {
+        "raw": 12537476,
+        "gzip": 4184292,
+        "count": 1
+      },
+      "data": {
+        "raw": 9411354,
+        "gzip": 3977635,
+        "count": 1
+      }
+    }
+  },
+  {
+    "label": "rust-opt",
+    "filePath": "_opt/typst_rust.opt.wasm",
+    "kind": "wasm",
+    "rawBytes": 19948216,
+    "rawMB": 19.02,
+    "gzipBytes": 8038219,
+    "gzipMB": 7.67,
+    "memLimits": [
+      {
+        "minPages": 160,
+        "minMB": 10,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 3828,
+        "gzip": 1164,
+        "count": 1
+      },
+      "function": {
+        "raw": 33218,
+        "gzip": 14347,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 27,
+        "count": 1
+      },
+      "memory": {
+        "raw": 4,
+        "gzip": 24,
+        "count": 1
+      },
+      "global": {
+        "raw": 9,
+        "gzip": 29,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 133,
+        "count": 1
+      },
+      "element": {
+        "raw": 32954,
+        "gzip": 25050,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 2,
+        "gzip": 22,
+        "count": 1
+      },
+      "code": {
+        "raw": 10580250,
+        "gzip": 3986808,
+        "count": 1
+      },
+      "data": {
+        "raw": 9297765,
+        "gzip": 4005356,
+        "count": 1
+      }
+    }
+  },
+  {
+    "label": "mbt-wasm-raw",
+    "filePath": "_build/wasm/release/build/bench/typst_mbt_worker/typst_mbt_worker.wasm",
+    "kind": "wasm",
+    "rawBytes": 27513088,
+    "rawMB": 26.24,
+    "gzipBytes": 6969779,
+    "gzipMB": 6.65,
+    "memLimits": [
+      {
+        "minPages": 300,
+        "minMB": 18.75,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 10968,
+        "gzip": 2439,
+        "count": 1
+      },
+      "import": {
+        "raw": 24,
+        "gzip": 44,
+        "count": 1
+      },
+      "function": {
+        "raw": 81526,
+        "gzip": 19673,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 27,
+        "count": 1
+      },
+      "memory": {
+        "raw": 4,
+        "gzip": 24,
+        "count": 1
+      },
+      "global": {
+        "raw": 75007,
+        "gzip": 15810,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 130,
+        "count": 1
+      },
+      "start": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "element": {
+        "raw": 20166,
+        "gzip": 16010,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 1,
+        "gzip": 21,
+        "count": 1
+      },
+      "code": {
+        "raw": 7730271,
+        "gzip": 3077875,
+        "count": 1
+      },
+      "data": {
+        "raw": 19594815,
+        "gzip": 3834359,
+        "count": 1
+      },
+      "custom": {
+        "raw": 107,
+        "gzip": 147,
+        "count": 2
+      }
+    }
+  },
+  {
+    "label": "mbt-wasm-opt",
+    "filePath": "_opt/typst_mbt.opt.wasm",
+    "kind": "wasm",
+    "rawBytes": 24703564,
+    "rawMB": 23.56,
+    "gzipBytes": 5603741,
+    "gzipMB": 5.34,
+    "memLimits": [
+      {
+        "minPages": 300,
+        "minMB": 18.75,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 4525,
+        "gzip": 1472,
+        "count": 1
+      },
+      "function": {
+        "raw": 17864,
+        "gzip": 9805,
+        "count": 1
+      },
+      "table": {
+        "raw": 7,
+        "gzip": 27,
+        "count": 1
+      },
+      "memory": {
+        "raw": 4,
+        "gzip": 24,
+        "count": 1
+      },
+      "global": {
+        "raw": 11793,
+        "gzip": 220,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 126,
+        "count": 1
+      },
+      "start": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "element": {
+        "raw": 15155,
+        "gzip": 12914,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 2,
+        "gzip": 22,
+        "count": 1
+      },
+      "code": {
+        "raw": 5082455,
+        "gzip": 1712643,
+        "count": 1
+      },
+      "data": {
+        "raw": 19571575,
+        "gzip": 3865473,
+        "count": 1
+      }
+    }
+  },
+  {
+    "label": "mbt-wasm-gc-raw",
+    "filePath": "_build/wasm-gc/release/build/bench/typst_mbt_worker/typst_mbt_worker.wasm",
+    "kind": "wasm",
+    "rawBytes": 18323524,
+    "rawMB": 17.47,
+    "gzipBytes": 6085548,
+    "gzipMB": 5.8,
+    "memLimits": [
+      {
+        "minPages": 1,
+        "minMB": 0.06,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 397564,
+        "gzip": 162008,
+        "count": 1
+      },
+      "import": {
+        "raw": 9888094,
+        "gzip": 3034556,
+        "count": 1
+      },
+      "function": {
+        "raw": 129448,
+        "gzip": 60666,
+        "count": 1
+      },
+      "table": {
+        "raw": 1,
+        "gzip": 21,
+        "count": 1
+      },
+      "memory": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "global": {
+        "raw": 264589,
+        "gzip": 16999,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 129,
+        "count": 1
+      },
+      "start": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "element": {
+        "raw": 20346,
+        "gzip": 16886,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 1,
+        "gzip": 21,
+        "count": 1
+      },
+      "code": {
+        "raw": 6815306,
+        "gzip": 2518108,
+        "count": 1
+      },
+      "data": {
+        "raw": 807870,
+        "gzip": 275641,
+        "count": 1
+      },
+      "custom": {
+        "raw": 107,
+        "gzip": 147,
+        "count": 2
+      }
+    }
+  },
+  {
+    "label": "mbt-wasm-gc-opt",
+    "filePath": "_opt/typst_mbt_wasm_gc.opt.wasm",
+    "kind": "wasm",
+    "rawBytes": 15997088,
+    "rawMB": 15.26,
+    "gzipBytes": 5302141,
+    "gzipMB": 5.06,
+    "memLimits": [
+      {
+        "minPages": 1,
+        "minMB": 0.06,
+        "maxPages": null
+      }
+    ],
+    "sections": {
+      "type": {
+        "raw": 165953,
+        "gzip": 77994,
+        "count": 1
+      },
+      "import": {
+        "raw": 9866342,
+        "gzip": 3003816,
+        "count": 1
+      },
+      "function": {
+        "raw": 34622,
+        "gzip": 26687,
+        "count": 1
+      },
+      "memory": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "global": {
+        "raw": 191740,
+        "gzip": 11216,
+        "count": 1
+      },
+      "export": {
+        "raw": 139,
+        "gzip": 126,
+        "count": 1
+      },
+      "start": {
+        "raw": 3,
+        "gzip": 23,
+        "count": 1
+      },
+      "element": {
+        "raw": 12242,
+        "gzip": 11788,
+        "count": 1
+      },
+      "datacount": {
+        "raw": 1,
+        "gzip": 21,
+        "count": 1
+      },
+      "code": {
+        "raw": 4912556,
+        "gzip": 1886511,
+        "count": 1
+      },
+      "data": {
+        "raw": 813441,
+        "gzip": 280640,
+        "count": 1
+      }
+    }
+  },
+  {
+    "label": "mbt-js-raw",
+    "filePath": "_build/js/release/build/bench/typst_mbt_worker/typst_mbt_worker.js",
+    "kind": "js",
+    "rawBytes": 50865769,
+    "rawMB": 48.51,
+    "gzipBytes": 6772303,
+    "gzipMB": 6.46
+  },
+  {
+    "label": "mbt-js-bundle",
+    "filePath": "worker-mbt-js/.cloudflare/output/v1/workers/default/bundle/index.js",
+    "kind": "js",
+    "rawBytes": 57494972,
+    "rawMB": 54.83,
+    "gzipBytes": 7229403,
+    "gzipMB": 6.89
+  }
+]

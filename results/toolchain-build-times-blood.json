@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-25T09:08:14.228Z",
+  "toolchainVersions": {
+    "blood": "blood 0.0.19 (#54f5e63e, store vintage #c0ae8ad1)",
+    "wasmOpt": "wasm-opt version 134"
+  },
+  "targets": {
+    "blood-wasm": {
+      "cleanFullMs": 32218.4,
+      "cleanFullSec": 32.22,
+      "incremental1LineMs": 4968.3,
+      "incremental1LineSec": 4.97,
+      "wasmOptMs": 8992,
+      "wasmOptSec": 8.99,
+      "totalCleanPlusOptSec": 41.21,
+      "totalIncPlusOptSec": 13.96,
+      "rawBytes": 12730037,
+      "optBytes": 11819040,
+      "note": "Clean removes .blood/store in isolated git worktree of typst-blood @ 62100c7 (rebuilds all 18 packages from source, 309,983 LoC, --release --target wasm32-unknown-unknown --emit cdylib + 4 MiB shadow stack). Incremental adds a live guard statement inside exported typst_render_svg_full."
+    }
+  }
+}

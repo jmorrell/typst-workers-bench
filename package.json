@@ -1,0 +1,9 @@
+{
+  "name": "typst-workers-bench",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "cf": "^1.1.0",
+    "wrangler": "^4.176.0"
+  }
+}

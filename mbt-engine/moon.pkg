@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/core/encoding/utf8" @utf8,
+  "moonbitlang/typst/layout",
+  "moonbitlang/typst/library",
+  "moonbitlang/typst/pdf",
+  "moonbitlang/typst/svg",
+  "moonbitlang/typst/syntax",
+  "moonbitlang/typst/typst",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: {
+    "wasm": {
+      "export-memory-name": "memory",
+    },
+    "wasm-gc": {
+      "export-memory-name": "memory",
+      "use-js-builtin-string": true,
+      "imported-string-constants": "wasm:js/string-constants",
+    },
+    "js": {
+      "format": "esm",
+    },
+  },
+  targets: {
+    "ffi_wasm.mbt": [ "wasm" ],
+    "ffi_wasm_gc.mbt": [ "wasm-gc" ],
+    "ffi_js.mbt": [ "js" ],
+  },
+)

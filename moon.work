@@ -1,0 +1,4 @@
+members = [
+  "../typst-mbt",
+  "./mbt-engine",
+]

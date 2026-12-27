@@ -1,0 +1,511 @@
+{
+  "timestamp": "2026-12-25T20:33:13.687Z",
+  "machine": "arm64 macOS 27.2.1",
+  "workers": {
+    "mbt-wasm-gc": {
+      "worker": "mbt-wasm-gc",
+      "configPath": "worker-mbt-wasm-gc/wrangler.jsonc",
+      "coldHealth": {
+        "impl": "moonbit-wasm-gc",
+        "typstVersion": "0.15.1-e58a63a-mbt-wasm-gc",
+        "hasStagedApi": true,
+        "isSession": false,
+        "defaultSessionEvictMaxAge": 1,
+        "sessionEdits": 0,
+        "wasmLinearMemoryBytes": 1507328,
+        "wasmMemInitialBytes": 65536,
+        "wasmMemAfterInitBytes": 1507328,
+        "fontsLoaded": 17,
+        "initMs": 38,
+        "wasmInstantiateMs": 16,
+        "fontsFetchMs": 11,
+        "fontsLoadMs": 11,
+        "wallMs": 45.37,
+        "rssBeforeMB": 164.8,
+        "rssAfterMB": 212.1
+      },
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "expectedPages": 11,
+            "cold": {
+              "status": 200,
+              "wallMs": 769.95,
+              "compileMs": 616,
+              "initMs": 35,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 1507328,
+              "pages": 11,
+              "cold": true,
+              "outBytes": 539065,
+              "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 164.3,
+              "rssAfterMB": 352.3
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 162,
+              "p50": 270,
+              "mean": 244.4,
+              "p95": 313,
+              "max": 313,
+              "samples": [
+                313,
+                298,
+                270,
+                179,
+                162
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 193.93,
+              "p50": 316.67,
+              "mean": 292.64,
+              "p95": 381.38,
+              "max": 381.38,
+              "samples": [
+                381.38,
+                361.69,
+                316.67,
+                209.53,
+                193.93
+              ]
+            },
+            "warmMemBeforeMB": 1.44,
+            "warmMemAfterMaxMB": 1.44,
+            "peakWorkerdRssMB": 457,
+            "outBytes": 539065,
+            "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          },
+          "svg": {
+            "expectedPages": 11,
+            "cold": {
+              "status": 200,
+              "wallMs": 436.99,
+              "compileMs": 345,
+              "initMs": 21,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 5570560,
+              "pages": 11,
+              "cold": true,
+              "outBytes": 5490268,
+              "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 165.5,
+              "rssAfterMB": 384.5
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 159,
+              "p50": 168,
+              "mean": 170,
+              "p95": 181,
+              "max": 181,
+              "samples": [
+                181,
+                167,
+                175,
+                168,
+                159
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 210.29,
+              "p50": 228.38,
+              "mean": 224.43,
+              "p95": 235.97,
+              "max": 235.97,
+              "samples": [
+                235.97,
+                218.54,
+                228.38,
+                228.99,
+                210.29
+              ]
+            },
+            "warmMemBeforeMB": 5.31,
+            "warmMemAfterMaxMB": 5.31,
+            "peakWorkerdRssMB": 487.2,
+            "outBytes": 5490268,
+            "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "expectedPages": 11,
+            "cold": {
+              "status": 200,
+              "wallMs": 478.57,
+              "compileMs": 362,
+              "initMs": 22,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 1507328,
+              "pages": 11,
+              "cold": true,
+              "outBytes": 655338,
+              "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 165.2,
+              "rssAfterMB": 406.5
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 155,
+              "p50": 167,
+              "mean": 169.6,
+              "p95": 185,
+              "max": 185,
+              "samples": [
+                185,
+                167,
+                177,
+                164,
+                155
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 195.18,
+              "p50": 211.33,
+              "mean": 212.66,
+              "p95": 229.82,
+              "max": 229.82,
+              "samples": [
+                229.82,
+                211.33,
+                222.04,
+                204.92,
+                195.18
+              ]
+            },
+            "warmMemBeforeMB": 1.44,
+            "warmMemAfterMaxMB": 1.44,
+            "peakWorkerdRssMB": 502.2,
+            "outBytes": 655338,
+            "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          },
+          "svg": {
+            "expectedPages": 11,
+            "cold": {
+              "status": 200,
+              "wallMs": 411.8,
+              "compileMs": 321,
+              "initMs": 21,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 6553600,
+              "pages": 11,
+              "cold": true,
+              "outBytes": 6438828,
+              "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 164.6,
+              "rssAfterMB": 433.3
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 152,
+              "p50": 158,
+              "mean": 158.8,
+              "p95": 171,
+              "max": 171,
+              "samples": [
+                171,
+                159,
+                158,
+                154,
+                152
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 202.08,
+              "p50": 208.56,
+              "mean": 210.72,
+              "p95": 226.11,
+              "max": 226.11,
+              "samples": [
+                226.11,
+                211.09,
+                208.56,
+                205.76,
+                202.08
+              ]
+            },
+            "warmMemBeforeMB": 6.25,
+            "warmMemAfterMaxMB": 6.25,
+            "peakWorkerdRssMB": 536.7,
+            "outBytes": 6438828,
+            "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "expectedPages": 41,
+            "cold": {
+              "status": 200,
+              "wallMs": 530.11,
+              "compileMs": 430,
+              "initMs": 20,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 1507328,
+              "pages": 41,
+              "cold": true,
+              "outBytes": 910100,
+              "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 165,
+              "rssAfterMB": 369.6
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 257,
+              "p50": 259,
+              "mean": 261,
+              "p95": 269,
+              "max": 269,
+              "samples": [
+                269,
+                263,
+                259,
+                257,
+                257
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 298.41,
+              "p50": 305.32,
+              "mean": 305.76,
+              "p95": 316.63,
+              "max": 316.63,
+              "samples": [
+                316.63,
+                307.29,
+                305.32,
+                301.16,
+                298.41
+              ]
+            },
+            "warmMemBeforeMB": 1.44,
+            "warmMemAfterMaxMB": 1.44,
+            "peakWorkerdRssMB": 482.5,
+            "outBytes": 910100,
+            "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          },
+          "svg": {
+            "expectedPages": 41,
+            "cold": {
+              "status": 200,
+              "wallMs": 554.24,
+              "compileMs": 429,
+              "initMs": 20,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 13369344,
+              "pages": 41,
+              "cold": true,
+              "outBytes": 13296664,
+              "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 164.7,
+              "rssAfterMB": 415.4
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 253,
+              "p50": 257,
+              "mean": 258.2,
+              "p95": 266,
+              "max": 266,
+              "samples": [
+                266,
+                260,
+                257,
+                255,
+                253
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 332.68,
+              "p50": 337.98,
+              "mean": 339.91,
+              "p95": 350.14,
+              "max": 350.14,
+              "samples": [
+                350.14,
+                342.07,
+                337.98,
+                336.68,
+                332.68
+              ]
+            },
+            "warmMemBeforeMB": 12.75,
+            "warmMemAfterMaxMB": 12.75,
+            "peakWorkerdRssMB": 521,
+            "outBytes": 13296664,
+            "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "expectedPages": 20,
+            "cold": {
+              "status": 200,
+              "wallMs": 631.36,
+              "compileMs": 519,
+              "initMs": 20,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 1507328,
+              "pages": 20,
+              "cold": true,
+              "outBytes": 1170029,
+              "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 164.8,
+              "rssAfterMB": 459.4
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 379,
+              "p50": 383,
+              "mean": 384.2,
+              "p95": 392,
+              "max": 392,
+              "samples": [
+                392,
+                388,
+                383,
+                379,
+                379
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 433.77,
+              "p50": 440.65,
+              "mean": 442.18,
+              "p95": 452.83,
+              "max": 452.83,
+              "samples": [
+                452.83,
+                446.12,
+                440.65,
+                437.53,
+                433.77
+              ]
+            },
+            "warmMemBeforeMB": 1.44,
+            "warmMemAfterMaxMB": 1.44,
+            "peakWorkerdRssMB": 557.1,
+            "outBytes": 1170029,
+            "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          },
+          "svg": {
+            "expectedPages": 20,
+            "cold": {
+              "status": 200,
+              "wallMs": 612.83,
+              "compileMs": 520,
+              "initMs": 20,
+              "memBeforeBytes": 1507328,
+              "memAfterBytes": 7471104,
+              "pages": 20,
+              "cold": true,
+              "outBytes": 7374836,
+              "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+              "validOutput": true,
+              "validityReason": null,
+              "errorText": null,
+              "rssBeforeMB": 165.2,
+              "rssAfterMB": 457.2
+            },
+            "warmCompileMs": {
+              "n": 5,
+              "min": 376,
+              "p50": 382,
+              "mean": 382,
+              "p95": 389,
+              "max": 389,
+              "samples": [
+                389,
+                386,
+                382,
+                377,
+                376
+              ]
+            },
+            "warmWallMs": {
+              "n": 5,
+              "min": 432.93,
+              "p50": 437.72,
+              "mean": 439.03,
+              "p95": 448.27,
+              "max": 448.27,
+              "samples": [
+                448.27,
+                443.26,
+                437.72,
+                432.93,
+                432.99
+              ]
+            },
+            "warmMemBeforeMB": 7.13,
+            "warmMemAfterMaxMB": 7.13,
+            "peakWorkerdRssMB": 559.5,
+            "outBytes": 7374836,
+            "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+            "validOutput": true,
+            "pagesMatch": true,
+            "failures": 0,
+            "warmError": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "typst-bench-rust"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+comemo = "0.5.1"
+typst = { path = "../vendor/typst/crates/typst" }
+typst-layout = { path = "../vendor/typst/crates/typst-layout" }
+typst-library = { path = "../vendor/typst/crates/typst-library" }
+typst-pdf = { path = "../vendor/typst/crates/typst-pdf" }
+typst-svg = { path = "../vendor/typst/crates/typst-svg" }
+typst-syntax = { path = "../vendor/typst/crates/typst-syntax" }
+typst-utils = { path = "../vendor/typst/crates/typst-utils", features = ["full"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

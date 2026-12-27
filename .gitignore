@@ -1,0 +1,26 @@
+# Dependencies & build outputs
+node_modules
+_build/
+_opt/
+.mooncakes/
+rust-engine/target/
+vendor/
+
+# Cloudflare / Wrangler caches & generated output
+**/.wrangler/
+**/.cloudflare/
+
+# Built WASM artifacts & duplicated worker font copies (canonical fonts live in ./fonts/)
+worker-*/src/*.wasm
+worker-*/public/fonts/
+
+# Generated benchmark render outputs (PDF/SVG/PNG dumps)
+results/outputs/
+
+# OS / editor / Python / local env
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env
+.env.*

@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-12-26T01:53:30Z",
+  "system": {
+    "chip": "Apple M6",
+    "logical_cores": 12,
+    "ram_bytes": 25769803776,
+    "macos_version": "27.2.1",
+    "arch": "arm64"
+  },
+  "toolchainVersions": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "blood": "blood 0.0.19 (#54f5e63e, store vintage #c0ae8ad1)",
+    "moon": "moon 0.1.20261207 (454d7df 2026-12-07)",
+    "moonc": "v1.0.0-rc2+ca74ebe6d (2026-12-04)",
+    "wasmOpt": "wasm-opt version 134",
+    "clang": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+  },
+  "revisions": {
+    "rust": "e58a63a (v0.15.1)",
+    "blood": "b4379d2",
+    "mbt": "ef74eb87"
+  },
+  "notes": {
+    "methodology": "All Wasm & Native arm64 builds executed strictly sequentially inside isolated detached git worktrees under /tmp/ (cleaned up on exit). Dependencies pre-fetched prior to timing; BLOOD_OBJ_CACHE=0 for cold Blood clean builds; MOON_CC_WRAPPER for exact MoonBit moonc vs. clang split."
+  },
+  "targets": {
+    "rust-native": {
+      "command": "CARGO_TARGET_DIR=<empty> cargo build --release -p typst-cli",
+      "profile": "lto = \"thin\", codegen-units = 1; [profile.release.package.\"typst-cli\"] strip = true",
+      "cleanFullMs": 83032.4,
+      "cleanFullSec": 83.03,
+      "incremental1LineMs": 29994.4,
+      "incremental1LineSec": 29.99,
+      "binaryBytes": 53127368,
+      "binaryMiB": 50.67,
+      "incrementalBinaryBytes": 53127368,
+      "note": "Isolated /tmp detached worktree of vendor/typst with empty CARGO_TARGET_DIR (crates pre-fetched via cargo fetch)."
+    },
+    "blood-native-thin": {
+      "command": "BLOOD_OBJ_CACHE=0 blood build --release cli.main -o typst-blood-thin",
+      "incrementalCommand": "blood build --release cli.main -o typst-blood-thin",
+      "lto": "thin (default --release)",
+      "cleanFullMs": 41101.8,
+      "cleanFullSec": 41.1,
+      "incremental1LineMs": 2174.9,
+      "incremental1LineSec": 2.17,
+      "binaryBytes": 12555085,
+      "binaryMiB": 11.97,
+      "incrementalBinaryBytes": 12555085,
+      "note": "Isolated /tmp detached worktree of typst-blood with empty .blood/ store and BLOOD_OBJ_CACHE=0 for clean build; warm store for 1-line incremental."
+    },
+    "blood-native-full": {
+      "command": "BLOOD_OBJ_CACHE=0 blood build --release --lto full cli.main -o typst-blood-full",
+      "incrementalCommand": "blood build --release --lto full cli.main -o typst-blood-full",
+      "lto": "full (--lto full)",
+      "cleanFullMs": 80475.8,
+      "cleanFullSec": 80.48,
+      "incremental1LineMs": 44746.8,
+      "incremental1LineSec": 44.75,
+      "binaryBytes": 12664557,
+      "binaryMiB": 12.08,
+      "incrementalBinaryBytes": 12664557,
+      "note": "Isolated /tmp detached worktree of typst-blood with empty .blood/ store and BLOOD_OBJ_CACHE=0 for clean build; warm store for 1-line incremental."
+    },
+    "mbt-native": {
+      "command": "moon build --target native --release cmd",
+      "cleanFullMs": 90633.3,
+      "cleanFullSec": 90.63,
+      "incremental1LineMs": 87729.8,
+      "incremental1LineSec": 87.73,
+      "generatedCBytes": 236753204,
+      "generatedCMiB": 225.79,
+      "generatedCMB": 236.75,
+      "incrementalGeneratedCBytes": 236753368,
+      "binaryBytes": 32989736,
+      "binaryMiB": 31.46,
+      "incrementalBinaryBytes": 32989736,
+      "split": {
+        "method": "MOON_CC_WRAPPER Python perf_counter() wrapper around /usr/bin/cc in isolated /tmp detached worktree",
+        "cleanTotalSec": 90.63,
+        "cleanMooncSec": 8.0,
+        "cleanClangSec": 82.63,
+        "cleanClangCompileCmdCSec": 82.45,
+        "cleanClangLinkSec": 0.19,
+        "cleanMooncPct": 8.8,
+        "cleanClangPct": 91.2,
+        "incTotalSec": 87.73,
+        "incMooncSec": 5.08,
+        "incClangSec": 82.65,
+        "incClangCompileCmdCSec": 82.47,
+        "incClangLinkSec": 0.19,
+        "incMooncPct": 5.8,
+        "incClangPct": 94.2,
+        "cleanOtherCcCount": 34,
+        "cleanOtherCcSumSec": 3.05,
+        "incOtherCcCount": 0
+      },
+      "note": "Isolated /tmp detached worktree of typst-mbt with empty _build/native (.mooncakes pre-copied via cp -cR)."
+    }
+  }
+}

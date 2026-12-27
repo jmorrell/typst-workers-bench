@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "typst-bench-arena",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "RUST", "service": "typst-bench-rust" },
+    { "binding": "MBT_WASM", "service": "typst-bench-mbt" },
+    { "binding": "MBT_WASM_GC", "service": "typst-bench-mbt-wasm-gc" },
+    { "binding": "MBT_JS", "service": "typst-bench-mbt-js" }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
