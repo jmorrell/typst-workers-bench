@@ -117,8 +117,8 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    padding: 8px 16px;
+    gap: 14px;
+    padding: 9px 16px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
@@ -129,53 +129,48 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     display: flex;
     align-items: baseline;
     gap: 8px;
+    padding-right: 14px;
+    border-right: 1px solid var(--border);
   }
 
   .brand h1 {
     margin: 0;
-    font-size: 14.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 650;
     letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
   .brand .sub {
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--ink-muted);
-    font-family: var(--mono);
   }
 
   .controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex: 1;
-  }
-
-  .control-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .control-group label {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   select, button {
     font-family: inherit;
     font-size: 12.5px;
+    height: 30px;
+    line-height: 1;
     border-radius: 6px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink);
-    padding: 5px 10px;
+    padding: 0 10px;
     cursor: pointer;
     transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+  }
+
+  select {
+    padding-right: 26px;
   }
 
   select:hover, button:hover { border-color: #78716c; }
@@ -186,6 +181,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     border-color: var(--ink);
     color: #fff;
     font-weight: 600;
+    padding: 0 12px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -272,9 +268,9 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   }
 
   .bar-value {
-    font-family: var(--mono);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--ink);
     text-align: right;
     white-space: nowrap;
@@ -286,7 +282,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .bar-row.winner .bar-value {
     color: var(--ok);
-    font-weight: 700;
+    font-weight: 650;
   }
 
   .bar-row.failed .bar-value {
@@ -298,26 +294,24 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     flex-direction: column;
     align-items: flex-end;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     padding-left: 20px;
     border-left: 1px solid var(--border);
-    min-width: 225px;
+    min-width: 220px;
   }
 
   .verdict-speed {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
     white-space: nowrap;
   }
 
   .verdict-parity {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ink-muted);
     white-space: nowrap;
   }
@@ -326,8 +320,8 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   .verdict-parity.bad { color: var(--err); }
 
   .verdict-meta {
-    font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
     color: var(--ink-muted);
     white-space: nowrap;
   }
@@ -391,11 +385,16 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   }
 
   .col-sha {
-    font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--ink-muted);
     margin-right: auto;
     white-space: nowrap;
+  }
+
+  .col-sha code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink);
   }
 
   .pill {
@@ -403,10 +402,9 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     align-items: center;
     padding: 2px 7px;
     border-radius: 999px;
-    font-size: 10px;
-    font-weight: 700;
-    font-family: var(--mono);
-    letter-spacing: 0.02em;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     flex-shrink: 0;
   }
 
@@ -551,14 +549,11 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   <header class="topbar">
     <div class="brand">
       <h1>Typst Workers Arena</h1>
-      <span class="sub">Typst 0.15.1 · Cloudflare Edge</span>
+      <span class="sub">v0.15.1</span>
     </div>
 
     <div class="controls">
-      <div class="control-group">
-        <label for="preset">Document</label>
-        <select id="preset">${presetOptionsHtml}</select>
-      </div>
+      <select id="preset" aria-label="Document">${presetOptionsHtml}</select>
 
       <button id="rerun-btn" class="primary" type="button">Compile</button>
 
@@ -574,7 +569,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     <div class="verdict-box" aria-live="polite">
       <span class="verdict-speed" id="verdict-speed">Compiling… (0/3)</span>
       <span class="verdict-parity" id="verdict-parity">Waiting for all 3 engines</span>
-      <span class="verdict-meta" id="verdict-meta">Edge compile RTT (TTFB)</span>
+      <span class="verdict-meta" id="verdict-meta"></span>
     </div>
   </section>
 
@@ -1104,13 +1099,18 @@ function renderColumnHeader(engine, r) {
 
   if (r.cold || r.initMs > 0) {
     st.className = "pill cold";
-    st.textContent = r.initMs > 0 ? "COLD +" + r.initMs.toFixed(0) + "ms" : "COLD";
+    st.textContent = r.initMs > 0 ? "Cold +" + r.initMs.toFixed(0) + "ms" : "Cold";
   } else {
     st.className = "pill warm";
-    st.textContent = "WARM";
+    st.textContent = "Warm";
   }
-  shaEl.textContent = r.sha256 ? r.sha256.slice(0, 8) : "";
-  shaEl.title = r.sha256 ? "SVG SHA-256: " + r.sha256 : "";
+  if (r.sha256) {
+    shaEl.innerHTML = 'hash: <code>' + escapeHtml(r.sha256.slice(0, 8)) + '</code>';
+    shaEl.title = "SVG SHA-256: " + r.sha256;
+  } else {
+    shaEl.textContent = "";
+    shaEl.title = "";
+  }
 }
 
 function updateVerdict() {
@@ -1155,14 +1155,14 @@ function updateVerdict() {
   }
 
   els.verdictMeta.textContent =
-    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG · Edge TTFB";
+    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG";
 
   if (okResults.length === total) {
     const hashes = new Set(okResults.map((x) => x.r.sha256).filter(Boolean));
     const pages = new Set(okResults.map((x) => x.r.pages));
     if (hashes.size === 1 && pages.size === 1) {
       els.verdictParity.className = "verdict-parity ok";
-      els.verdictParity.textContent = "3/3 Byte-identical ✓";
+      els.verdictParity.textContent = "3/3 byte-identical ✓";
     } else if (pages.size === 1) {
       els.verdictParity.className = "verdict-parity bad";
       els.verdictParity.textContent = "SVG hash differs";
@@ -1305,7 +1305,7 @@ async function runAll() {
   els.verdictSpeed.textContent = "Compiling… (0/3)";
   els.verdictParity.className = "verdict-parity";
   els.verdictParity.textContent = "Waiting for all 3 engines";
-  els.verdictMeta.textContent = presetMeta.pages + " pages · Edge TTFB";
+  els.verdictMeta.textContent = presetMeta.pages + " pages";
 
   for (const engine of BOOTSTRAP.engines) {
     els.headers[engine.id].classList.remove("winner", "failed");
