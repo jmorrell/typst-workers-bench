@@ -33,14 +33,14 @@ const ENGINES: readonly EngineMeta[] = [
     id: "rust",
     label: "Rust WASM",
     shortLabel: "Rust",
-    accent: "#ea580c",
+    accent: "#e68a00",
     bindingKey: "RUST",
   },
   {
     id: "blood",
     label: "Blood WASM",
     shortLabel: "Blood",
-    accent: "#dc2626",
+    accent: "#b91c1c",
     bindingKey: "BLOOD",
   },
   {
