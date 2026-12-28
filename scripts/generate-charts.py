@@ -699,6 +699,8 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
     mbt_vs_rust_clean = clean_vals[0] / clean_vals[2] if clean_vals[2] > 0 else 0
     bl_vs_rust_inc = inc_vals[0] / inc_vals[1] if inc_vals[1] > 0 else 0
     opt_range = f"{min(opt_secs):.1f}–{max(opt_secs):.1f}s" if opt_secs else "n/a"
+    o3_bld = wasm_builds.get("rust-wasm-o3")
+    o3_suffix = f" · Rust -O3: {o3_bld['cleanFullSec']:.1f}s / {o3_bld['incremental1LineSec']:.1f}s." if o3_bld else "."
     grouped_bar_panel(
         s2, 32, 429, 666, 445,
         "Toolchain Wasm Release Build Time (seconds)",
@@ -708,8 +710,8 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
             {"label": ("1-Line Inc", "Rebuild"), "vals": inc_vals, "fmt": lambda v: f"{v:.1f}s"},
         ],
         series_3, bld_max, "s", bld_ticks,
-        note=f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust clean; Blood inc ({inc_vals[1]:.1f}s) is {bl_vs_rust_inc:.1f}x faster than Rust.",
-        note2=f"Measured on {sys_chip} ({sys_cores} cores) in detached /tmp worktrees; wasm-opt -Oz adds {opt_range}.",
+        note=f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust -Oz clean; Blood inc ({inc_vals[1]:.1f}s) is {bl_vs_rust_inc:.1f}x faster.",
+        note2=f"Detached /tmp worktrees ({sys_chip}); wasm-opt -Oz adds {opt_range}{o3_suffix}",
         left_label_w=145, right_margin=82,
     )
 
@@ -1238,7 +1240,9 @@ def generate_chart_4_builds(
     bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
     mv = short_ver(tc_versions.get("moon", ""), "0.1")
 
-    W4, H4 = 1420, 485
+    has_o3 = "rust-wasm-o3" in wasm_builds
+    W4, H4 = 1420, (515 if has_o3 else 485)
+    panel_h = 375 if has_o3 else 345
     s4 = svg_header(W4, H4)
     s4.append(
         f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst Release Build Times (Wasm vs. Native arm64): Rust vs. Blood vs. MoonBit</text>'
@@ -1247,20 +1251,42 @@ def generate_chart_4_builds(
         f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Full clean build &amp; 1-line incremental rebuild on {esc(sys_chip)} ({sys_cores} cores) in detached /tmp worktrees · Rust {rv} · Blood {bv} · MoonBit {mv} · Lower is faster</text>'
     )
 
-    series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
-    draw_legend(s4, 32, 95, series_3)
-
-    # Extra legend swatch for MoonBit clang portion on right panel
     mn = native_builds["mbt-native"]
     msplit = mn["split"]
     cmd_c_mb = mn.get("generatedCMB", mn.get("generatedCBytes", 0) / 1_000_000)
-    s4.append('<rect x="330" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
-    s4.append(
-        f'<text x="349" y="95" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang ({cmd_c_mb:.0f} MB cmd.c)</text>'
-    )
+
+    if has_o3:
+        legend_items = [
+            ("Rust -O3 (speed / native)", "Rust -O3"),
+            ("Rust -Oz (Wasm size)", "Rust -Oz"),
+            ("Blood", "Blood"),
+            ("MoonBit", "MoonBit"),
+        ]
+        draw_legend(s4, 32, 95, legend_items)
+        s4.append('<rect x="650" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+        s4.append(
+            f'<text x="669" y="95" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang ({cmd_c_mb:.0f} MB cmd.c)</text>'
+        )
+        w_keys = ["rust-wasm-o3", "rust-wasm", "blood-wasm", "mbt-wasm-gc"]
+        wasm_series = [
+            ("Rust -O3", "Rust -O3"),
+            ("Rust -Oz", "Rust -Oz"),
+            ("Blood", "Blood"),
+            ("MoonBit", "MoonBit"),
+        ]
+        rust_nat_col = COLORS["Rust -O3"]
+    else:
+        legend_items = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
+        draw_legend(s4, 32, 95, legend_items)
+        s4.append('<rect x="330" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>')
+        s4.append(
+            f'<text x="349" y="95" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang ({cmd_c_mb:.0f} MB cmd.c)</text>'
+        )
+        w_keys = ["rust-wasm", "blood-wasm", "mbt-wasm-gc"]
+        wasm_series = legend_items
+        rust_nat_col = COLORS["Rust"]
 
     # Gather both panels' values to share an identical x-axis scale (apples-to-apples left vs right!)
-    w_keys = ["rust-wasm", "blood-wasm", "mbt-wasm-gc"]
     w_clean = [wasm_builds[k]["cleanFullSec"] for k in w_keys]
     w_inc = [wasm_builds[k]["incremental1LineSec"] for k in w_keys]
     opt_secs = [wasm_builds[k]["wasmOptSec"] for k in w_keys if "wasmOptSec" in wasm_builds[k]]
@@ -1277,25 +1303,37 @@ def generate_chart_4_builds(
     shared_max, shared_ticks = nice_axis(all_vals, headroom=1.08, min_ceiling=40.0)
 
     # Left Panel: Wasm Release Build Time
-    mbt_vs_rust_clean = w_clean[0] / w_clean[2] if w_clean[2] > 0 else 0
-    bl_vs_rust_inc = w_inc[0] / w_inc[1] if w_inc[1] > 0 else 0
     opt_range = f"{min(opt_secs):.1f}–{max(opt_secs):.1f}s" if opt_secs else "n/a"
+    if has_o3:
+        mbt_vs_r3 = w_clean[0] / w_clean[3] if w_clean[3] > 0 else 0
+        mbt_vs_rz = w_clean[1] / w_clean[3] if w_clean[3] > 0 else 0
+        w_note = f"MoonBit clean ({w_clean[3]:.1f}s) is {mbt_vs_r3:.1f}x faster than Rust -O3 & {mbt_vs_rz:.1f}x faster than -Oz; Blood inc is {w_inc[2]:.1f}s."
+        w_note2 = f"Rust uses full LTO + codegen-units=1; wasm-opt adds {opt_range} ({wasm_builds['rust-wasm-o3']['wasmOptSec']:.1f}s for -O3)."
+        w_gaps = [2.5, 6.5, 5.5]
+    else:
+        mbt_vs_rust_clean = w_clean[0] / w_clean[2] if w_clean[2] > 0 else 0
+        bl_vs_rust_inc = w_inc[0] / w_inc[1] if w_inc[1] > 0 else 0
+        w_note = f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust clean ({w_clean[2]:.1f}s vs {w_clean[0]:.1f}s); Blood inc is {bl_vs_rust_inc:.1f}x faster."
+        w_note2 = f"Rust uses opt-level=\"z\" + full LTO; wasm-opt -Oz adds {opt_range}."
+        w_gaps = None
+
     grouped_bar_panel(
-        s4, 32, 114, 666, 345,
+        s4, 32, 114, 666, panel_h,
         "Wasm Release Build Time (seconds)",
         "Full clean build & 1-line incremental rebuild (pre-wasm-opt)",
         [
             {"label": ("Clean Build", "Release Wasm"), "vals": w_clean, "fmt": lambda v: f"{v:.1f}s"},
             {"label": ("1-Line Inc", "Rebuild"), "vals": w_inc, "fmt": lambda v: f"{v:.1f}s"},
         ],
-        series_3, shared_max, "s", shared_ticks,
-        note=f"MoonBit compiles {mbt_vs_rust_clean:.1f}x faster than Rust clean ({w_clean[2]:.1f}s vs {w_clean[0]:.1f}s); Blood inc is {bl_vs_rust_inc:.1f}x faster.",
-        note2=f"Rust uses opt-level=\"z\" + full LTO; wasm-opt -Oz adds {opt_range}.",
+        wasm_series, shared_max, "s", shared_ticks,
+        note=w_note,
+        note2=w_note2,
         left_label_w=132, right_margin=82,
+        bar_gaps=w_gaps,
     )
 
     # Right Panel: Native arm64 Release Build Time (stacked moonc + clang, shared axis)
-    tx0, ty0, tpw, tph = 722, 114, 666, 345
+    tx0, ty0, tpw, tph = 722, 114, 666, panel_h
     s4.append(
         f'<rect x="{tx0}" y="{ty0}" width="{tpw}" height="{tph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
     )
@@ -1324,8 +1362,8 @@ def generate_chart_4_builds(
         )
 
     bg_h = tch / len(nat_rows)
-    b_gap = 5.0
-    b_pad = 12.0
+    b_gap = 6.0
+    b_pad = 14.0
     b_h = (bg_h - 2 * b_pad - 2 * b_gap) / 3.0
 
     for gi, (l1, l2, r_val, bl_val, (m_moonc, m_clang)) in enumerate(nat_rows):
@@ -1341,7 +1379,7 @@ def generate_chart_4_builds(
         # Rust
         by0_r = gy + b_pad
         rw = max(4.0, (r_val / shared_max) * tcw)
-        s4.append(f'<rect x="{tcx:.1f}" y="{by0_r:.1f}" width="{rw:.1f}" height="{b_h:.1f}" rx="4" fill="#EA580C"/>')
+        s4.append(f'<rect x="{tcx:.1f}" y="{by0_r:.1f}" width="{rw:.1f}" height="{b_h:.1f}" rx="4" fill="{rust_nat_col}"/>')
         s4.append(f'<text x="{tcx+rw+7:.1f}" y="{by0_r+b_h*0.72:.1f}" font-family="{MONO}" font-size="10.8" font-weight="{"700" if win_idx==0 else "500"}" fill="{"#0F172A" if win_idx==0 else "#475569"}">{r_val:.1f}s</text>')
 
         # Blood
@@ -1890,55 +1928,24 @@ def generate_chart_8_rust_o3_vs_all_wasm(
         bar_gaps=[2.5, 6.0, 5.0],
     )
 
-    # Bottom-Right: Clean Wasm Release Build Time (seconds)
-    bx0, by0, bpw, bph = 722, 649, 666, 320
-    s8.append(
-        f'<rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
-    )
-    bld_vals = [float(engs[k]["clean_build_s"]) for k in keys]
-    bld_max, bld_ticks = nice_axis(bld_vals, headroom=1.08, min_ceiling=40.0)
-    bld_win = argmin_non_none(bld_vals)
-    r3_vs_mbt_bld = bld_vals[0] / bld_vals[3] if bld_vals[3] > 0 else 1.0
-    s8.append(
-        f'<text x="{bx0+20}" y="{by0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Clean Wasm Release Build Time (seconds)</text>'
-    )
-    s8.append(
-        f'<text x="{bx0+20}" y="{by0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Full clean build (pre-wasm-opt) · MoonBit is {r3_vs_mbt_bld:.1f}x faster than Rust -O3</text>'
-    )
-
-    bcx = bx0 + 148
-    bcy = by0 + 70
-    bcw = bpw - 148 - 78
-    bch = bph - 70 - 54
-
-    for tv in bld_ticks:
-        tx = bcx + (tv / bld_max) * bcw
-        s8.append(
-            f'<line x1="{tx:.1f}" y1="{bcy}" x2="{tx:.1f}" y2="{bcy+bch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
-        )
-        s8.append(
-            f'<text x="{tx:.1f}" y="{bcy+bch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{int(tv)}s</text>'
-        )
-
-    row_h = bch / len(series_4)
-    bar_h = 24.0
-    for idx, ((lbl, col_key), val) in enumerate(zip(series_4, bld_vals)):
-        ry = bcy + idx * row_h
-        by = ry + (row_h - bar_h) / 2
-        bw = max(4.0, (val / bld_max) * bcw)
-        is_win = idx == bld_win
-        s8.append(
-            f'<text x="{bcx-12}" y="{by+bar_h*0.70:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="{"700" if is_win else "600"}" fill="{"#0F172A" if is_win else "#334155"}">{esc(lbl)}</text>'
-        )
-        s8.append(
-            f'<rect x="{bcx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="4.5" fill="{COLORS[col_key]}"/>'
-        )
-        s8.append(
-            f'<text x="{bcx+bw+8:.1f}" y="{by+bar_h*0.70:.1f}" font-family="{MONO}" font-size="11" font-weight="{"700" if is_win else "500"}" fill="{"#0F172A" if is_win else "#475569"}">{val:.1f}s</text>'
-        )
-
-    s8.append(
-        f'<text x="{bx0+20}" y="{by0+bph-11}" font-family="{FONT}" font-size="10.5" fill="#64748B">Rust -O3 + full LTO adds +{bld_vals[0]-bld_vals[1]:.0f}s over -Oz ({bld_vals[0]:.0f}s vs {bld_vals[1]:.1f}s) on Apple M6 (12 cores).</text>'
+    # Bottom-Right: Wasm Release Build Time (Clean & 1-Line Incremental, seconds)
+    bld_clean = [float(engs[k]["clean_build_s"]) for k in keys]
+    bld_inc = [float(engs[k]["inc_build_s"]) for k in keys]
+    bld_max, bld_ticks = nice_axis(bld_clean + bld_inc, headroom=1.08, min_ceiling=40.0)
+    r3_vs_mbt_clean = bld_clean[0] / bld_clean[3] if bld_clean[3] > 0 else 1.0
+    r3_vs_mbt_inc = bld_inc[0] / bld_inc[3] if bld_inc[3] > 0 else 1.0
+    grouped_bar_panel(
+        s8, 722, 649, 666, 320,
+        "Wasm Release Build Time (seconds, pre-wasm-opt)",
+        f"MoonBit is {r3_vs_mbt_clean:.1f}x faster clean & {r3_vs_mbt_inc:.1f}x faster 1-line inc than Rust -O3",
+        [
+            {"label": ("Clean Build", "Release Wasm"), "vals": bld_clean, "fmt": lambda v: f"{v:.1f}s"},
+            {"label": ("1-Line Inc", "Rebuild"), "vals": bld_inc, "fmt": lambda v: f"{v:.1f}s"},
+        ],
+        series_4, bld_max, "s", bld_ticks,
+        note=f"Rust -O3 + full LTO adds +{bld_clean[0]-bld_clean[1]:.1f}s clean / +{bld_inc[0]-bld_inc[1]:.1f}s inc over -Oz; wasm-opt adds 4.9–13.4s.",
+        left_label_w=126, right_margin=76,
+        bar_gaps=[2.5, 6.0, 5.0],
     )
 
     s8.append("</svg>")

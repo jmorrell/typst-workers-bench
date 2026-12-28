@@ -9,8 +9,9 @@ vendor/typst working trees), with all dependencies pre-fetched prior to
 starting timers and guaranteed cleanup via try/finally + signal handlers.
 
 Measures:
-  Part A — Wasm Release (clean + 1-line incremental, pre-wasm-opt, + wasm-opt -Oz):
-    - rust-wasm     (`cargo build --target wasm32-unknown-unknown --release`)
+  Part A — Wasm Release (clean + 1-line incremental, pre-wasm-opt, + wasm-opt):
+    - rust-wasm-o3  (`cargo build --target wasm32-unknown-unknown --release`, opt-level=3 + wasm-opt -O3)
+    - rust-wasm     (`cargo build --target wasm32-unknown-unknown --release`, opt-level="z" + wasm-opt -Oz)
     - blood-wasm    (`BLOOD_OBJ_CACHE=0 blood build --release --target wasm32-unknown-unknown --emit cdylib wasm.root`)
     - mbt-wasm-gc   (`moon build --target wasm-gc --release mbt-engine`)
   Part B — Native arm64 Release (clean + 1-line incremental):
@@ -26,6 +27,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import platform
@@ -60,6 +62,11 @@ WASM_OPT_BASE = [
     "--enable-simd",
     "--enable-tail-call",
     "--enable-extended-const",
+]
+
+WASM_OPT_BASE_O3 = [
+    "-O3",
+    *WASM_OPT_BASE[1:],
 ]
 
 WASM_OPT_GC = [
@@ -170,15 +177,26 @@ def write_executable(path: Path, content: str) -> Path:
     return path
 
 
-def bench_rust_wasm(tmp: Path) -> dict:
-    print("\n=== [Wasm 1/3] Rust Wasm Release (wasm32-unknown-unknown) ===", flush=True)
-    work = tmp / "rust-wasm"
+def bench_rust_wasm(tmp: Path, opt_level: str = "z", step_label: str = "2/4") -> dict:
+    is_o3 = opt_level == "3"
+    tag = "rust-wasm-o3" if is_o3 else "rust-wasm"
+    opt_flag = "-O3" if is_o3 else "-Oz"
+    wasm_opt_flags = WASM_OPT_BASE_O3 if is_o3 else WASM_OPT_BASE
+    print(f"\n=== [Wasm {step_label}] Rust Wasm Release ({opt_flag}, wasm32-unknown-unknown) ===", flush=True)
+    work = tmp / tag
     wt_typst = add_worktree(RUST_REPO, work / "vendor" / "typst")
     eng_dir = work / "rust-engine"
     eng_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "rust-engine" / "Cargo.toml", eng_dir / "Cargo.toml")
     shutil.copy2(ROOT / "rust-engine" / "Cargo.lock", eng_dir / "Cargo.lock")
     shutil.copytree(ROOT / "rust-engine" / "src", eng_dir / "src")
+
+    if is_o3:
+        replace_once(
+            eng_dir / "Cargo.toml",
+            'opt-level = "z"',
+            "opt-level = 3",
+        )
 
     target_dir = work / "target"
     env = {**os.environ, "CARGO_TARGET_DIR": str(target_dir)}
@@ -188,7 +206,7 @@ def bench_rust_wasm(tmp: Path) -> dict:
         subprocess.run(["cargo", "fetch"], cwd=eng_dir, env=env, check=True, capture_output=True)
 
         clean_s = run_timed(
-            "rust-wasm clean",
+            f"{tag} clean",
             ["cargo", "build", "--target", "wasm32-unknown-unknown", "--release"],
             cwd=eng_dir,
             env=env,
@@ -201,25 +219,31 @@ def bench_rust_wasm(tmp: Path) -> dict:
             "    let _ = std::hint::black_box(1u32);\n    let result = match format {",
         )
         inc_s = run_timed(
-            "rust-wasm 1-line inc",
+            f"{tag} 1-line inc",
             ["cargo", "build", "--target", "wasm32-unknown-unknown", "--release"],
             cwd=eng_dir,
             env=env,
         )
 
         raw_wasm = target_dir / "wasm32-unknown-unknown" / "release" / "typst_bench_rust.wasm"
-        opt_wasm = work / "typst_rust.opt.wasm"
+        opt_wasm = work / f"typst_rust_{opt_level}.opt.wasm"
         opt_s = run_timed(
-            "rust-wasm wasm-opt -Oz",
-            ["wasm-opt", *WASM_OPT_BASE, str(raw_wasm), "-o", str(opt_wasm)],
+            f"{tag} wasm-opt {opt_flag}",
+            ["wasm-opt", *wasm_opt_flags, str(raw_wasm), "-o", str(opt_wasm)],
             cwd=work,
             env=env,
         )
         raw_bytes = raw_wasm.stat().st_size
         opt_bytes = opt_wasm.stat().st_size
+        prof_str = (
+            'opt-level=3, lto=true, codegen-units=1, panic="abort", strip=true'
+            if is_o3
+            else 'opt-level="z", lto=true, codegen-units=1, panic="abort", strip=true'
+        )
         return {
             "command": "CARGO_TARGET_DIR=<empty> cargo build --target wasm32-unknown-unknown --release",
-            "profile": "opt-level=\"z\", lto=true, codegen-units=1, panic=\"abort\", strip=true",
+            "profile": prof_str,
+            "wasmOptFlag": opt_flag,
             "cleanFullMs": round(clean_s * 1000, 1),
             "cleanFullSec": round(clean_s, 2),
             "incremental1LineMs": round(inc_s * 1000, 1),
@@ -230,7 +254,7 @@ def bench_rust_wasm(tmp: Path) -> dict:
             "totalIncPlusOptSec": round(inc_s + opt_s, 2),
             "rawBytes": raw_bytes,
             "optBytes": opt_bytes,
-            "note": "Isolated /tmp worktree of vendor/typst + copy of rust-engine with empty CARGO_TARGET_DIR (crates cached via cargo fetch).",
+            "note": f"Isolated /tmp worktree of vendor/typst + copy of rust-engine ({prof_str}) with empty CARGO_TARGET_DIR (crates cached via cargo fetch).",
         }
     finally:
         remove_worktree(RUST_REPO, wt_typst)
@@ -238,7 +262,7 @@ def bench_rust_wasm(tmp: Path) -> dict:
 
 
 def bench_blood_wasm(tmp: Path, wasm_ld_wrapper: Path) -> dict:
-    print("\n=== [Wasm 2/3] Blood Wasm Release (wasm32-unknown-unknown cdylib) ===", flush=True)
+    print("\n=== [Wasm 3/4] Blood Wasm Release (wasm32-unknown-unknown cdylib) ===", flush=True)
     wt = add_worktree(BLOOD_REPO, tmp / "blood-wasm")
     try:
         out_raw = wt / "typst_blood.wasm"
@@ -309,7 +333,7 @@ def bench_blood_wasm(tmp: Path, wasm_ld_wrapper: Path) -> dict:
 
 
 def bench_mbt_wasm_gc(tmp: Path) -> dict:
-    print("\n=== [Wasm 3/3] MoonBit WasmGC Release ===", flush=True)
+    print("\n=== [Wasm 4/4] MoonBit WasmGC Release ===", flush=True)
     work = tmp / "mbt-wasm"
     wt_mbt = add_worktree(MBT_REPO, work / "typst-mbt")
     bench_dir = work / "bench"
@@ -517,6 +541,7 @@ def bench_mbt_native(tmp: Path) -> dict:
     wrapper_path = write_executable(
         tmp / "moon_cc_wrapper.py",
         """#!/usr/bin/env python3
+import argparse
 import json, os, subprocess, sys, time
 t0 = time.perf_counter()
 res = subprocess.run(sys.argv[1:])
@@ -623,6 +648,14 @@ sys.exit(res.returncode)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="3-Way Toolchain Build-Time Benchmark (Wasm + Native arm64)")
+    parser.add_argument(
+        "--wasm-only",
+        action="store_true",
+        help="Run all 4 Wasm builds (rust-wasm-o3, rust-wasm, blood-wasm, mbt-wasm-gc) and preserve existing native results.",
+    )
+    args = parser.parse_args()
+
     global TMP_ROOT
     TMP_ROOT = Path(tempfile.mkdtemp(prefix="typst-build-3way-"))
     try:
@@ -656,17 +689,23 @@ def main() -> None:
         }
 
         wasm_targets = {
-            "rust-wasm": bench_rust_wasm(TMP_ROOT),
+            "rust-wasm-o3": bench_rust_wasm(TMP_ROOT, opt_level="3", step_label="1/4"),
+            "rust-wasm": bench_rust_wasm(TMP_ROOT, opt_level="z", step_label="2/4"),
             "blood-wasm": bench_blood_wasm(TMP_ROOT, wasm_ld_wrapper),
             "mbt-wasm-gc": bench_mbt_wasm_gc(TMP_ROOT),
         }
 
-        native_targets = {
-            "rust-native": bench_rust_native(TMP_ROOT),
-            "blood-native-thin": bench_blood_native(TMP_ROOT, "thin"),
-            "blood-native-full": bench_blood_native(TMP_ROOT, "full"),
-            "mbt-native": bench_mbt_native(TMP_ROOT),
-        }
+        if args.wasm_only and OUT_3WAY.is_file():
+            prev = json.loads(OUT_3WAY.read_text(encoding="utf-8"))
+            native_targets = prev["native"]
+            print("\n[--wasm-only] Preserved existing native build timings from results/toolchain-build-times-3way.json.", flush=True)
+        else:
+            native_targets = {
+                "rust-native": bench_rust_native(TMP_ROOT),
+                "blood-native-thin": bench_blood_native(TMP_ROOT, "thin"),
+                "blood-native-full": bench_blood_native(TMP_ROOT, "full"),
+                "mbt-native": bench_mbt_native(TMP_ROOT),
+            }
 
         now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         out_3way = {
@@ -679,25 +718,27 @@ def main() -> None:
             "native": native_targets,
         }
 
-        out_native = {
-            "timestamp": now_iso,
-            "system": system_info,
-            "toolchainVersions": toolchain_versions,
-            "revisions": revisions,
-            "notes": {
-                "methodology": out_3way["methodology"],
-            },
-            "targets": native_targets,
-        }
-
         OUT_3WAY.parent.mkdir(parents=True, exist_ok=True)
-        for path, payload in ((OUT_3WAY, out_3way), (OUT_NATIVE, out_native)):
-            tmp_f = path.with_suffix(".json.tmp")
-            tmp_f.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-            tmp_f.replace(path)
-
+        tmp_f = OUT_3WAY.with_suffix(".json.tmp")
+        tmp_f.write_text(json.dumps(out_3way, indent=2) + "\n", encoding="utf-8")
+        tmp_f.replace(OUT_3WAY)
         print(f"\nSaved {OUT_3WAY}")
-        print(f"Saved {OUT_NATIVE}")
+
+        if not args.wasm_only:
+            out_native = {
+                "timestamp": now_iso,
+                "system": system_info,
+                "toolchainVersions": toolchain_versions,
+                "revisions": revisions,
+                "notes": {
+                    "methodology": out_3way["methodology"],
+                },
+                "targets": native_targets,
+            }
+            tmp_n = OUT_NATIVE.with_suffix(".json.tmp")
+            tmp_n.write_text(json.dumps(out_native, indent=2) + "\n", encoding="utf-8")
+            tmp_n.replace(OUT_NATIVE)
+            print(f"Saved {OUT_NATIVE}")
         print("\nSummary — Wasm Release (clean / 1-line inc, pre-wasm-opt):")
         for k, v in wasm_targets.items():
             print(f"  {k.ljust(14)}: {v['cleanFullSec']:6.2f}s clean / {v['incremental1LineSec']:6.2f}s inc (+wasm-opt {v['wasmOptSec']:.2f}s)")

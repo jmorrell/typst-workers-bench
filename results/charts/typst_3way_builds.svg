@@ -1,79 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="485" viewBox="0 0 1420 485">
-<rect width="1420" height="485" fill="#FFFFFF" rx="16"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="515" viewBox="0 0 1420 515">
+<rect width="1420" height="515" fill="#FFFFFF" rx="16"/>
 <text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="24" font-weight="800" fill="#0F172A">Typst Release Build Times (Wasm vs. Native arm64): Rust vs. Blood vs. MoonBit</text>
 <text x="32" y="65" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="500" fill="#475569">Full clean build &amp; 1-line incremental rebuild on Apple M6 (12 cores) in detached /tmp worktrees · Rust 1.100.1 · Blood 0.0.19 · MoonBit 0.1.20261207 · Lower is faster</text>
-<rect x="32.0" y="84" width="13" height="13" rx="3.5" fill="#EA580C"/>
-<text x="51.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust</text>
-<rect x="109.2" y="84" width="13" height="13" rx="3.5" fill="#DC2626"/>
-<text x="128.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Blood</text>
-<rect x="194.2" y="84" width="13" height="13" rx="3.5" fill="#7C3AED"/>
-<text x="213.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit</text>
-<rect x="330" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
-<text x="349" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang (237 MB cmd.c)</text>
-<rect x="32" y="114" width="666" height="345" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="32.0" y="84" width="13" height="13" rx="3.5" fill="#C2410C"/>
+<text x="51.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust -O3 (speed / native)</text>
+<rect x="273.0" y="84" width="13" height="13" rx="3.5" fill="#FB923C"/>
+<text x="292.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust -Oz (Wasm size)</text>
+<rect x="475.0" y="84" width="13" height="13" rx="3.5" fill="#DC2626"/>
+<text x="494.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Blood</text>
+<rect x="560.0" y="84" width="13" height="13" rx="3.5" fill="#7C3AED"/>
+<text x="579.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit</text>
+<rect x="650" y="84" width="13" height="13" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
+<text x="669" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" fill="#64748B">MoonBit native clang (237 MB cmd.c)</text>
+<rect x="32" y="114" width="666" height="375" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
 <text x="52" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Wasm Release Build Time (seconds)</text>
 <text x="52" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Full clean build &amp; 1-line incremental rebuild (pre-wasm-opt)</text>
-<line x1="164.0" y1="182" x2="164.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="164.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0s</text>
-<line x1="277.0" y1="182" x2="277.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="277.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">25s</text>
-<line x1="390.0" y1="182" x2="390.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="390.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">50s</text>
-<line x1="503.0" y1="182" x2="503.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="503.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">75s</text>
-<line x1="616.0" y1="182" x2="616.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="616.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">100s</text>
-<text x="152" y="233.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Clean Build</text>
-<text x="152" y="249.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Release Wasm</text>
-<rect x="164" y="194.0" width="328.4" height="24.8" rx="4" fill="#EA580C"/>
-<text x="499.4" y="211.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">72.7s</text>
-<rect x="164" y="223.8" width="187.4" height="24.8" rx="4" fill="#DC2626"/>
-<text x="358.4" y="241.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">41.5s</text>
-<rect x="164" y="253.7" width="20.2" height="24.8" rx="4" fill="#7C3AED"/>
-<text x="191.2" y="271.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">4.5s</text>
-<line x1="48" y1="290.5" x2="682" y2="290.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="152" y="341.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1-Line Inc</text>
-<text x="152" y="357.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Rebuild</text>
-<rect x="164" y="302.5" width="176.1" height="24.8" rx="4" fill="#EA580C"/>
-<text x="347.1" y="320.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">39.0s</text>
-<rect x="164" y="332.3" width="16.3" height="24.8" rx="4" fill="#DC2626"/>
-<text x="187.3" y="350.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">3.6s</text>
-<rect x="164" y="362.2" width="10.4" height="24.8" rx="4" fill="#7C3AED"/>
-<text x="181.4" y="380.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">2.3s</text>
-<text x="52" y="434" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#475569" font-weight="600">MoonBit compiles 16.2x faster than Rust clean (4.5s vs 72.7s); Blood inc is 10.8x faster.</text>
-<text x="52" y="449" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Rust uses opt-level="z" + full LTO; wasm-opt -Oz adds 4.8–8.8s.</text>
-<rect x="722" y="114" width="666" height="345" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="164.0" y1="182" x2="164.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="164.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0s</text>
+<line x1="254.4" y1="182" x2="254.4" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.4" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">25s</text>
+<line x1="344.8" y1="182" x2="344.8" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="344.8" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">50s</text>
+<line x1="435.2" y1="182" x2="435.2" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="435.2" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">75s</text>
+<line x1="525.6" y1="182" x2="525.6" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="525.6" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">100s</text>
+<line x1="616.0" y1="182" x2="616.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="616.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">125s</text>
+<text x="152" y="240.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Clean Build</text>
+<text x="152" y="256.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Release Wasm</text>
+<rect x="164" y="194.0" width="405.9" height="21.2" rx="4" fill="#C2410C"/>
+<text x="576.9" y="209.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">112.2s</text>
+<rect x="164" y="217.8" width="259.6" height="21.2" rx="4" fill="#FB923C"/>
+<text x="430.6" y="233.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">71.8s</text>
+<rect x="164" y="245.5" width="153.9" height="21.2" rx="4" fill="#DC2626"/>
+<text x="324.9" y="260.8" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">42.5s</text>
+<rect x="164" y="272.2" width="15.9" height="21.2" rx="4" fill="#7C3AED"/>
+<text x="186.9" y="287.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">4.4s</text>
+<line x1="48" y1="305.5" x2="682" y2="305.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="152" y="364.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1-Line Inc</text>
+<text x="152" y="380.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Rebuild</text>
+<rect x="164" y="317.5" width="235.3" height="21.2" rx="4" fill="#C2410C"/>
+<text x="406.3" y="332.8" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">65.1s</text>
+<rect x="164" y="341.2" width="136.8" height="21.2" rx="4" fill="#FB923C"/>
+<text x="307.8" y="356.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">37.8s</text>
+<rect x="164" y="369.0" width="15.8" height="21.2" rx="4" fill="#DC2626"/>
+<text x="186.8" y="384.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">4.4s</text>
+<rect x="164" y="395.8" width="8.2" height="21.2" rx="4" fill="#7C3AED"/>
+<text x="179.2" y="411.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">2.3s</text>
+<text x="52" y="464" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#475569" font-weight="600">MoonBit clean (4.4s) is 25.5x faster than Rust -O3 &amp; 16.3x faster than -Oz; Blood inc is 4.4s.</text>
+<text x="52" y="479" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Rust uses full LTO + codegen-units=1; wasm-opt adds 4.8–13.4s (13.4s for -O3).</text>
+<rect x="722" y="114" width="666" height="375" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
 <text x="742" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Native arm64 Release Build Time (seconds)</text>
 <text x="742" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Full clean build &amp; 1-line incremental rebuild (thin LTO) · MoonBit split into moonc + clang</text>
-<line x1="854.0" y1="182" x2="854.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="854.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0s</text>
-<line x1="951.5" y1="182" x2="951.5" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="951.5" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">25s</text>
-<line x1="1049.0" y1="182" x2="1049.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1049.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">50s</text>
-<line x1="1146.5" y1="182" x2="1146.5" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1146.5" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">75s</text>
-<line x1="1244.0" y1="182" x2="1244.0" y2="399" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1244.0" y="415" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">100s</text>
-<text x="842" y="233.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Clean Build</text>
-<text x="842" y="249.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Native Release</text>
-<rect x="854.0" y="194.0" width="323.8" height="24.8" rx="4" fill="#EA580C"/>
-<text x="1184.8" y="211.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">83.0s</text>
-<rect x="854.0" y="223.8" width="160.3" height="24.8" rx="4" fill="#DC2626"/>
-<text x="1021.3" y="241.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">41.1s</text>
-<rect x="854.0" y="253.7" width="31.2" height="24.8" rx="3.5" fill="#7C3AED"/>
-<rect x="886.7" y="253.7" width="320.8" height="24.8" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
-<text x="1214.5" y="271.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">8.0 + 82.6 = 90.6s</text>
-<line x1="738" y1="290.5" x2="1372" y2="290.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="842" y="341.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1-Line Inc</text>
-<text x="842" y="357.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Rebuild</text>
-<rect x="854.0" y="302.5" width="117.0" height="24.8" rx="4" fill="#EA580C"/>
-<text x="978.0" y="320.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">30.0s</text>
-<rect x="854.0" y="332.3" width="8.5" height="24.8" rx="4" fill="#DC2626"/>
-<text x="869.5" y="350.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">2.2s</text>
-<rect x="854.0" y="362.2" width="19.8" height="24.8" rx="3.5" fill="#7C3AED"/>
-<rect x="875.3" y="362.2" width="320.8" height="24.8" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
-<text x="1203.1" y="380.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">5.1 + 82.7 = 87.7s</text>
-<text x="742" y="434" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="600" fill="#475569">91–94% of MoonBit native build is clang compiling one 236.8 MB cmd.c (moonc: 8.0s / 5.1s).</text>
-<text x="742" y="449" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Blood --lto full (used for native wall-time bench): 80.5s clean / 44.8s inc. Rust uses thin LTO.</text>
+<line x1="854.0" y1="182" x2="854.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="854.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0s</text>
+<line x1="932.0" y1="182" x2="932.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="932.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">25s</text>
+<line x1="1010.0" y1="182" x2="1010.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1010.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">50s</text>
+<line x1="1088.0" y1="182" x2="1088.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1088.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">75s</text>
+<line x1="1166.0" y1="182" x2="1166.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1166.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">100s</text>
+<line x1="1244.0" y1="182" x2="1244.0" y2="429" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1244.0" y="445" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">125s</text>
+<text x="842" y="240.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Clean Build</text>
+<text x="842" y="256.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Native Release</text>
+<rect x="854.0" y="196.0" width="259.1" height="27.8" rx="4" fill="#C2410C"/>
+<text x="1120.1" y="216.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">83.0s</text>
+<rect x="854.0" y="229.8" width="128.2" height="27.8" rx="4" fill="#DC2626"/>
+<text x="989.2" y="249.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">41.1s</text>
+<rect x="854.0" y="263.7" width="25.0" height="27.8" rx="3.5" fill="#7C3AED"/>
+<rect x="880.5" y="263.7" width="256.3" height="27.8" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
+<text x="1143.8" y="283.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">8.0 + 82.6 = 90.6s</text>
+<line x1="738" y1="305.5" x2="1372" y2="305.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="842" y="364.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1-Line Inc</text>
+<text x="842" y="380.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Rebuild</text>
+<rect x="854.0" y="319.5" width="93.6" height="27.8" rx="4" fill="#C2410C"/>
+<text x="954.6" y="339.5" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">30.0s</text>
+<rect x="854.0" y="353.3" width="6.8" height="27.8" rx="4" fill="#DC2626"/>
+<text x="867.8" y="373.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">2.2s</text>
+<rect x="854.0" y="387.2" width="15.8" height="27.8" rx="3.5" fill="#7C3AED"/>
+<rect x="871.3" y="387.2" width="256.4" height="27.8" rx="3.5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1"/>
+<text x="1134.7" y="407.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#475569">5.1 + 82.7 = 87.7s</text>
+<text x="742" y="464" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="600" fill="#475569">91–94% of MoonBit native build is clang compiling one 236.8 MB cmd.c (moonc: 8.0s / 5.1s).</text>
+<text x="742" y="479" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Blood --lto full (used for native wall-time bench): 80.5s clean / 44.8s inc. Rust uses thin LTO.</text>
 </svg>
