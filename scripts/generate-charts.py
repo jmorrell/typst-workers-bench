@@ -1699,24 +1699,23 @@ def generate_chart_8_rust_o3_vs_all_wasm(
     mv = short_ver(tc_versions.get("moon", ""), "0.1")
 
     engs = o3_data["engines"]
-    keys = ["rust-o3", "rust-oz", "blood", "mbt-wasm", "mbt-wasm-gc"]
-    series_5 = [
+    keys = ["rust-o3", "rust-oz", "blood", "mbt-wasm-gc"]
+    series_4 = [
         ("Rust -O3 (speed)", "Rust -O3"),
         ("Rust -Oz (size)", "Rust -Oz"),
         ("Blood WASM", "Blood"),
-        ("MoonBit Linear", "MoonBit Linear"),
         ("MoonBit WasmGC", "MoonBit"),
     ]
 
-    W8, H8 = 1420, 700
+    W8, H8 = 1420, 995
     s8 = svg_header(W8, H8)
     s8.append(
-        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Rust -O3 (Speed) vs. -Oz (Size) Alongside All Wasm Targets</text>'
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Rust -O3 (Speed) vs. -Oz (Size) Alongside Blood &amp; MoonBit WasmGC</text>'
     )
     s8.append(
-        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Local workerd (PDF, 4 docs / 83 pages) · Rust {rv} · Blood {bv} · MoonBit {mv} (ef74eb87) · Shared x-axis · Lower is faster</text>'
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Local workerd (PDF, 4 docs / 83 pages) · Rust {rv} · Blood {bv} · MoonBit {mv} (ef74eb87) · Lower is better</text>'
     )
-    draw_legend(s8, 32, 95, series_5)
+    draw_legend(s8, 32, 95, series_4)
 
     cold_groups = []
     warm_groups = []
@@ -1726,38 +1725,110 @@ def generate_chart_8_rust_o3_vs_all_wasm(
         cold_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": c_vals, "fmt": lambda v: f"{int(round(v))}ms"})
         warm_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": w_vals, "fmt": lambda v: f"{int(round(v))}ms"})
 
-    all_vals = [v for g in cold_groups + warm_groups for v in g["vals"]]
-    shared_max, shared_ticks = nice_axis(all_vals, headroom=1.08, min_ceiling=400.0)
+    all_lat_vals = [v for g in cold_groups + warm_groups for v in g["vals"]]
+    shared_max, shared_ticks = nice_axis(all_lat_vals, headroom=1.08, min_ceiling=400.0)
 
     c_r3 = sum(g["vals"][0] for g in cold_groups)
     c_rz = sum(g["vals"][1] for g in cold_groups)
-    c_gc = sum(g["vals"][4] for g in cold_groups)
+    c_gc = sum(g["vals"][3] for g in cold_groups)
     w_r3 = sum(g["vals"][0] for g in warm_groups)
     w_rz = sum(g["vals"][1] for g in warm_groups)
-    w_gc = sum(g["vals"][4] for g in warm_groups)
+    w_gc = sum(g["vals"][3] for g in warm_groups)
     r3_vs_rz_warm = w_rz / w_r3 if w_r3 > 0 else 1.0
     gc_vs_r3_warm = w_gc / w_r3 if w_r3 > 0 else 1.0
 
+    # Top-Left: Cold Compile
     grouped_bar_panel(
-        s8, 32, 114, 666, 560,
+        s8, 32, 114, 666, 515,
         "Local workerd: Cold Compile (ms)",
         f"4-doc sum: MoonBit WasmGC {int(round(c_gc))}ms · Rust -O3 {int(round(c_r3))}ms · Rust -Oz {int(round(c_rz))}ms",
-        cold_groups, series_5, shared_max, "ms", shared_ticks,
+        cold_groups, series_4, shared_max, "ms", shared_ticks,
         note="MoonBit WasmGC (7.8M raw) still edges out Rust -O3 (27M raw) cold overall (wins 01 & 03).",
-        note2="1st request after init (V8 Liftoff JIT); Rust -O3 compiles ~27M Wasm (~563–631M OS peak).",
+        note2="1st request after init (V8 Liftoff JIT); Rust -O3 expands to ~563–631M OS peak vs -Oz 320–415M.",
         left_label_w=126, right_margin=72,
-        bar_gaps=[2.5, 8.0, 8.0, 2.5],
+        bar_gaps=[2.5, 8.0, 6.0],
     )
 
+    # Top-Right: Warm Compile (shared x-axis)
     grouped_bar_panel(
-        s8, 722, 114, 666, 560,
+        s8, 722, 114, 666, 515,
         "Local workerd: Warm Compile (ms)",
         f"4-doc sum: Rust -O3 {int(round(w_r3))}ms ({r3_vs_rz_warm:.2f}x vs -Oz) · MoonBit WasmGC {int(round(w_gc))}ms ({gc_vs_r3_warm:.2f}x)",
-        warm_groups, series_5, shared_max, "ms", shared_ticks,
-        note=f"At -O3, Rust reclaims warm speed ({r3_vs_rz_warm:.2f}x over -Oz, {gc_vs_r3_warm:.2f}x over WasmGC) at 27M raw / 113s build.",
+        warm_groups, series_4, shared_max, "ms", shared_ticks,
+        note=f"At -O3, Rust reclaims warm speed ({r3_vs_rz_warm:.2f}x over -Oz, {gc_vs_r3_warm:.2f}x over WasmGC).",
         note2="Cloudflare's 64 MiB uncompressed limit allows Rust -O3, though 128 MiB isolate RAM still applies.",
         left_label_w=126, right_margin=72,
-        bar_gaps=[2.5, 8.0, 8.0, 2.5],
+        bar_gaps=[2.5, 8.0, 6.0],
+    )
+
+    # Bottom-Left: Wasm Bundle Size (Raw & Gzip)
+    raw_vals = [float(engs[k]["raw_wasm_mib"]) for k in keys]
+    gz_vals = [float(engs[k]["gzip9_wasm_mib"]) for k in keys]
+    sz_max, sz_ticks = nice_axis(raw_vals + gz_vals, headroom=1.08, min_ceiling=20.0)
+    r3_vs_gc_raw = raw_vals[0] / raw_vals[3] if raw_vals[3] > 0 else 1.0
+    grouped_bar_panel(
+        s8, 32, 649, 666, 320,
+        "Wasm Bundle Size (MiB, after wasm-opt)",
+        f"Rust -O3 is {r3_vs_gc_raw:.1f}x larger raw ({raw_vals[0]:.1f}M) & {gz_vals[0]/gz_vals[3]:.1f}x larger gzipped ({gz_vals[0]:.2f}M) than MoonBit",
+        [
+            {"label": ("Gzipped", "gzip -9"), "vals": gz_vals, "fmt": lambda v: f"{v:.2f}M"},
+            {"label": ("Raw WASM", "after wasm-opt"), "vals": raw_vals, "fmt": lambda v: f"{v:.1f}M"},
+        ],
+        series_4, sz_max, "M", sz_ticks,
+        note="All 4 fit under Cloudflare's 64 MiB uncompressed Worker limit (Rust -O3 is 27M raw / 9.91M gz).",
+        left_label_w=126, right_margin=76,
+        bar_gaps=[2.5, 6.0, 5.0],
+    )
+
+    # Bottom-Right: Clean Wasm Release Build Time (seconds)
+    bx0, by0, bpw, bph = 722, 649, 666, 320
+    s8.append(
+        f'<rect x="{bx0}" y="{by0}" width="{bpw}" height="{bph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    bld_vals = [float(engs[k]["clean_build_s"]) for k in keys]
+    bld_max, bld_ticks = nice_axis(bld_vals, headroom=1.08, min_ceiling=40.0)
+    bld_win = argmin_non_none(bld_vals)
+    r3_vs_mbt_bld = bld_vals[0] / bld_vals[3] if bld_vals[3] > 0 else 1.0
+    s8.append(
+        f'<text x="{bx0+20}" y="{by0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Clean Wasm Release Build Time (seconds)</text>'
+    )
+    s8.append(
+        f'<text x="{bx0+20}" y="{by0+49}" font-family="{FONT}" font-size="12" font-weight="500" fill="#64748B">Full clean build (pre-wasm-opt) · MoonBit is {r3_vs_mbt_bld:.1f}x faster than Rust -O3</text>'
+    )
+
+    bcx = bx0 + 148
+    bcy = by0 + 70
+    bcw = bpw - 148 - 78
+    bch = bph - 70 - 54
+
+    for tv in bld_ticks:
+        tx = bcx + (tv / bld_max) * bcw
+        s8.append(
+            f'<line x1="{tx:.1f}" y1="{bcy}" x2="{tx:.1f}" y2="{bcy+bch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        s8.append(
+            f'<text x="{tx:.1f}" y="{bcy+bch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{int(tv)}s</text>'
+        )
+
+    row_h = bch / len(series_4)
+    bar_h = 24.0
+    for idx, ((lbl, col_key), val) in enumerate(zip(series_4, bld_vals)):
+        ry = bcy + idx * row_h
+        by = ry + (row_h - bar_h) / 2
+        bw = max(4.0, (val / bld_max) * bcw)
+        is_win = idx == bld_win
+        s8.append(
+            f'<text x="{bcx-12}" y="{by+bar_h*0.70:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.5" font-weight="{"700" if is_win else "600"}" fill="{"#0F172A" if is_win else "#334155"}">{esc(lbl)}</text>'
+        )
+        s8.append(
+            f'<rect x="{bcx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="4.5" fill="{COLORS[col_key]}"/>'
+        )
+        s8.append(
+            f'<text x="{bcx+bw+8:.1f}" y="{by+bar_h*0.70:.1f}" font-family="{MONO}" font-size="11" font-weight="{"700" if is_win else "500"}" fill="{"#0F172A" if is_win else "#475569"}">{val:.1f}s</text>'
+        )
+
+    s8.append(
+        f'<text x="{bx0+20}" y="{by0+bph-11}" font-family="{FONT}" font-size="10.5" fill="#64748B">Rust -O3 + full LTO adds +{bld_vals[0]-bld_vals[1]:.0f}s over -Oz ({bld_vals[0]:.0f}s vs {bld_vals[1]:.1f}s) on Apple M6 (12 cores).</text>'
     )
 
     s8.append("</svg>")
