@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-28T06:01:00.356Z",
+  "revisions": {
+    "rust": "e58a63a",
+    "blood": "b4379d2",
+    "mbt": "ef74eb87"
+  },
+  "engines": {
+    "rust": {
+      "label": "Rust WASM",
+      "upload_raw_mib": 19.06,
+      "upload_gzip_mib": 7.59,
+      "docs": {
+        "01-magazine-essay": {
+          "pages": 11,
+          "cold_compile_ms": 464,
+          "warm_compile_ms": 234,
+          "linear_mem_mib": 125.88,
+          "peak_footprint_mib": 379.38,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 367.58,
+          "cap128_linear_mem_mib": 125.88
+        },
+        "02-academic-paper": {
+          "pages": 11,
+          "cold_compile_ms": 363,
+          "warm_compile_ms": 214,
+          "linear_mem_mib": 63.81,
+          "peak_footprint_mib": 319.59,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 316.5,
+          "cap128_linear_mem_mib": 63.44
+        },
+        "03-magpie-anthology": {
+          "pages": 41,
+          "cold_compile_ms": 665,
+          "warm_compile_ms": 426,
+          "linear_mem_mib": 114.94,
+          "peak_footprint_mib": 369.83,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 363.3,
+          "cap128_linear_mem_mib": 113.19
+        },
+        "04-stress-tables-math": {
+          "pages": 20,
+          "cold_compile_ms": 641,
+          "warm_compile_ms": 518,
+          "linear_mem_mib": 169.56,
+          "peak_footprint_mib": 415.44,
+          "cap128_ok": false,
+          "cap128_peak_footprint_mib": null,
+          "cap128_linear_mem_mib": null
+        }
+      }
+    },
+    "blood": {
+      "label": "Blood WASM",
+      "upload_raw_mib": 11.44,
+      "upload_gzip_mib": 4.24,
+      "docs": {
+        "01-magazine-essay": {
+          "pages": 11,
+          "cold_compile_ms": 519,
+          "warm_compile_ms": 247,
+          "linear_mem_mib": 52.81,
+          "peak_footprint_mib": 548.05,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 596.89,
+          "cap128_linear_mem_mib": 52.81
+        },
+        "02-academic-paper": {
+          "pages": 11,
+          "cold_compile_ms": 644,
+          "warm_compile_ms": 355,
+          "linear_mem_mib": 70.44,
+          "peak_footprint_mib": 590.88,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 598.86,
+          "cap128_linear_mem_mib": 70.44
+        },
+        "03-magpie-anthology": {
+          "pages": 41,
+          "cold_compile_ms": 914,
+          "warm_compile_ms": 594,
+          "linear_mem_mib": 94.06,
+          "peak_footprint_mib": 618.03,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 613.11,
+          "cap128_linear_mem_mib": 92.25
+        },
+        "04-stress-tables-math": {
+          "pages": 20,
+          "cold_compile_ms": 770,
+          "warm_compile_ms": 441,
+          "linear_mem_mib": 105.5,
+          "peak_footprint_mib": 626.92,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 650.67,
+          "cap128_linear_mem_mib": 105.5
+        }
+      }
+    },
+    "mbt-wasm": {
+      "label": "MoonBit Linear WASM",
+      "upload_raw_mib": 8.77,
+      "upload_gzip_mib": 4.34,
+      "docs": {
+        "01-magazine-essay": {
+          "pages": 11,
+          "cold_compile_ms": 589,
+          "warm_compile_ms": 328,
+          "linear_mem_mib": 128,
+          "peak_footprint_mib": 235.25,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 210.94,
+          "cap128_linear_mem_mib": 64
+        },
+        "02-academic-paper": {
+          "pages": 11,
+          "cold_compile_ms": 505,
+          "warm_compile_ms": 318,
+          "linear_mem_mib": 128,
+          "peak_footprint_mib": 227.92,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 211.59,
+          "cap128_linear_mem_mib": 64
+        },
+        "03-magpie-anthology": {
+          "pages": 41,
+          "cold_compile_ms": 799,
+          "warm_compile_ms": 531,
+          "linear_mem_mib": 128,
+          "peak_footprint_mib": 268.77,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 226.94,
+          "cap128_linear_mem_mib": 128
+        },
+        "04-stress-tables-math": {
+          "pages": 20,
+          "cold_compile_ms": 1079,
+          "warm_compile_ms": 946,
+          "linear_mem_mib": 128,
+          "peak_footprint_mib": 273.89,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 267.92,
+          "cap128_linear_mem_mib": 128
+        }
+      }
+    },
+    "mbt-wasm-gc": {
+      "label": "MoonBit WasmGC",
+      "upload_raw_mib": 7.86,
+      "upload_gzip_mib": 4.22,
+      "docs": {
+        "01-magazine-essay": {
+          "pages": 11,
+          "cold_compile_ms": 312,
+          "warm_compile_ms": 161,
+          "linear_mem_mib": 1.44,
+          "peak_footprint_mib": 360.84,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 227.58,
+          "cap128_linear_mem_mib": 1.44
+        },
+        "02-academic-paper": {
+          "pages": 11,
+          "cold_compile_ms": 330,
+          "warm_compile_ms": 158,
+          "linear_mem_mib": 1.44,
+          "peak_footprint_mib": 383.41,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 267.67,
+          "cap128_linear_mem_mib": 1.44
+        },
+        "03-magpie-anthology": {
+          "pages": 41,
+          "cold_compile_ms": 429,
+          "warm_compile_ms": 259,
+          "linear_mem_mib": 1.44,
+          "peak_footprint_mib": 391.78,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 244.59,
+          "cap128_linear_mem_mib": 1.44
+        },
+        "04-stress-tables-math": {
+          "pages": 20,
+          "cold_compile_ms": 514,
+          "warm_compile_ms": 379,
+          "linear_mem_mib": 1.44,
+          "peak_footprint_mib": 468.72,
+          "cap128_ok": true,
+          "cap128_peak_footprint_mib": 318.25,
+          "cap128_linear_mem_mib": 1.44
+        }
+      }
+    }
+  }
+}

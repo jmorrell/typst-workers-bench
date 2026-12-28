@@ -10,6 +10,7 @@ and generates all 5 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
   4. typst_3way_builds.{svg,png}                 — Side-by-side Wasm Release Build Time (left) vs. Native arm64 Release Build Time (right) on a shared x-axis
   5. typst_3way_native_vs_workerd_cold.{svg,png} — Side-by-side Native CLI Wall Time (left) vs. Local workerd Cold Compile (right) on a shared x-axis
   6. typst_wasm_vs_mbt_js.{svg,png}              — Local workerd 01 Magazine Essay (11p): Rust/Blood/MoonBit Wasm vs. MoonBit JS/TS (latency & footprint)
+  7. typst_mbt_linear_vs_gc.{svg,png}            — MoonBit Linear WASM vs. MoonBit WasmGC (with Rust & Blood refs): speed & memory across 4 docs
 
 Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
 """
@@ -42,6 +43,7 @@ COLORS = {
     "Blood (MT)": "#FB7185",
     "MoonBit (1T)": "#7C3AED",
     "MoonBit JS": "#0284C7",
+    "MoonBit Linear": "#0D9488",
 }
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif"
@@ -1470,6 +1472,220 @@ def generate_chart_6_wasm_vs_js(
     )
 
 
+def generate_chart_7_mbt_linear_vs_gc(
+    lvg: dict,
+    mem_bd: dict | None,
+    tc_versions: dict,
+    svg2png_bin: Path,
+) -> None:
+    rv = short_ver(tc_versions.get("rustc", ""), "1.100.1")
+    bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    mv = short_ver(tc_versions.get("moon", ""), "0.1")
+
+    engs = lvg["engines"]
+    eng_keys = ["rust", "blood", "mbt-wasm", "mbt-wasm-gc"]
+    series_4 = [
+        ("Rust WASM (ref)", "Rust"),
+        ("Blood WASM (ref)", "Blood"),
+        ("MoonBit Linear WASM", "MoonBit Linear"),
+        ("MoonBit WasmGC", "MoonBit"),
+    ]
+
+    W7, H7 = 1420, 700
+    s7 = svg_header(W7, H7)
+    s7.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">MoonBit Linear WASM vs. WasmGC (with Rust &amp; Blood References)</text>'
+    )
+    s7.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Local workerd · Same MoonBit codebase (ef74eb87, {mv}) · Rust {rv} · Blood {bv} · PDF across 4 docs (83 pages) · Lower is better</text>'
+    )
+    draw_legend(s7, 32, 95, series_4)
+
+    # Left Panel: Warm Compile Execution Speed (ms, Local workerd)
+    speed_groups = []
+    ratios = []
+    for doc_id, short_lbl, pages in DOC_META:
+        vals = [float(engs[k]["docs"][doc_id]["warm_compile_ms"]) for k in eng_keys]
+        speed_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals, "fmt": lambda v: f"{int(round(v))}ms"})
+        ratios.append(vals[2] / vals[3] if vals[3] > 0 else 1.0)
+
+    lin_sum = sum(g["vals"][2] for g in speed_groups)
+    gc_sum = sum(g["vals"][3] for g in speed_groups)
+    rust_sum = sum(g["vals"][0] for g in speed_groups)
+    blood_sum = sum(g["vals"][1] for g in speed_groups)
+    sum_ratio = lin_sum / gc_sum if gc_sum > 0 else 1.0
+    sp_max, sp_ticks = nice_axis([v for g in speed_groups for v in g["vals"]], headroom=1.08, min_ceiling=400.0)
+
+    grouped_bar_panel(
+        s7, 32, 114, 666, 560,
+        "Execution Speed: Warm Compile (Local workerd, ms)",
+        f"4-doc sum: WasmGC {int(round(gc_sum))}ms vs Linear {int(round(lin_sum))}ms ({sum_ratio:.2f}x faster) · Rust {int(round(rust_sum))}ms · Blood {int(round(blood_sum))}ms",
+        speed_groups, series_4, sp_max, "ms", sp_ticks,
+        note=f"WasmGC beats MoonBit Linear WASM by {min(ratios):.2f}x–{max(ratios):.2f}x across all 4 docs (same ef74eb87 code).",
+        note2="Median of 3 warm compiles in standalone workerd (unconstrained, caches evicted between runs).",
+        left_label_w=126, right_margin=72,
+    )
+
+    # Right Panel: Stacked Memory Cost (Isolate Heap vs V8 JIT & workerd Host, 128 MiB Cap)
+    fx0, fy0, fpw, fph = 722, 114, 666, 560
+    s7.append(
+        f'<rect x="{fx0}" y="{fy0}" width="{fpw}" height="{fph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    s7.append(
+        f'<text x="{fx0+20}" y="{fy0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Memory Cost: Isolate Heap vs. V8 JIT &amp; Host (128M Cap, MiB)</text>'
+    )
+    sub_y = fy0 + 49
+    s7.append(f'<rect x="{fx0+20}" y="{sub_y-9}" width="10" height="10" rx="2.5" fill="#475569"/>')
+    s7.append(
+        f'<text x="{fx0+35}" y="{sub_y}" font-family="{FONT}" font-size="11.3" font-weight="600" fill="#334155">Isolate heap (128M cap)</text>'
+    )
+    s7.append(f'<rect x="{fx0+185}" y="{sub_y-9}" width="10" height="10" rx="2.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>')
+    s7.append(
+        f'<text x="{fx0+200}" y="{sub_y}" font-family="{FONT}" font-size="11.3" font-weight="500" fill="#64748B">V8 JIT &amp; workerd host (uncapped)</text>'
+    )
+
+    # Colors per engine: (solid_fill, light_fill, light_stroke)
+    eng_styles = [
+        ("#EA580C", "#FFEDD5", "#FB923C"),
+        ("#DC2626", "#FEE2E2", "#F87171"),
+        ("#0D9488", "#CCFBF1", "#2DD4BF"),
+        ("#7C3AED", "#DDD6FE", "#8B5CF6"),
+    ]
+
+    bd_eng = mem_bd["engines"] if (mem_bd and "engines" in mem_bd) else {}
+    mem_cells: dict[tuple[str, str], dict] = {}
+    all_totals: list[float] = []
+    max_lbl_len = 0
+
+    for doc_id, _, _ in DOC_META:
+        for k in eng_keys:
+            d = engs[k]["docs"][doc_id]
+            ok = bool(d["cap128_ok"])
+            if k == "mbt-wasm":
+                # MoonBit Linear Wasm: linear slab (128M) + negligible ~1M JS wrapper
+                iso = float(d["cap128_linear_mem_mib"] if ok else d["linear_mem_mib"])
+                tot = float(d["cap128_peak_footprint_mib"]) if ok else None
+            elif k in bd_eng and doc_id in bd_eng[k]:
+                iso = float(bd_eng[k][doc_id]["isolate_heap_used_mib"])
+                tot = float(d["cap128_peak_footprint_mib"]) if ok else None
+            else:
+                iso = float(d["cap128_linear_mem_mib"] if ok else d["linear_mem_mib"])
+                tot = float(d["cap128_peak_footprint_mib"]) if ok else None
+
+            mem_cells[(k, doc_id)] = {"ok": ok, "iso": iso, "tot": tot}
+            if ok and tot is not None:
+                all_totals.append(tot)
+                tot_i = int(round(tot))
+                iso_i = int(round(iso))
+                jit_i = max(0, tot_i - iso_i)
+                max_lbl_len = max(max_lbl_len, len(f"{iso_i} + {jit_i} = {tot_i}M"))
+            else:
+                all_totals.append(iso)
+                max_lbl_len = max(max_lbl_len, len(f"FAIL ({int(round(iso))}M > 128M)"))
+
+    m_max, m_ticks = nice_axis(all_totals, headroom=1.08, min_ceiling=200.0)
+    f_lw = 122
+    f_rm = max(124, int(math.ceil(max_lbl_len * 6.3 + 16)))
+    fcx = fx0 + f_lw
+    fcy = fy0 + 76
+    fcw = fpw - f_lw - f_rm
+    fch = fph - 76 - 60
+
+    for tv in m_ticks:
+        tx = fcx + (tv / m_max) * fcw
+        s7.append(
+            f'<line x1="{tx:.1f}" y1="{fcy}" x2="{tx:.1f}" y2="{fcy+fch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+        )
+        lbl = f"{int(tv)}M" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}M"
+        s7.append(
+            f'<text x="{tx:.1f}" y="{fcy+fch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.2" fill="#64748B">{esc(lbl)}</text>'
+        )
+
+    cap_x = fcx + (128.0 / m_max) * fcw
+    s7.append(
+        f'<line x1="{cap_x:.1f}" y1="{fcy-2}" x2="{cap_x:.1f}" y2="{fcy+fch}" stroke="#DC2626" stroke-opacity="0.55" stroke-width="1.25" stroke-dasharray="4 3"/>'
+    )
+    s7.append(
+        f'<text x="{cap_x:.1f}" y="{fcy-6}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="#B91C1C">128M cap</text>'
+    )
+
+    fg_h = fch / len(DOC_META)
+    fb_gap = 4.5
+    fb_pad = 10.0
+    fb_h = (fg_h - 2 * fb_pad - 3 * fb_gap) / 4.0
+
+    for gi, (doc_id, short_lbl, pages) in enumerate(DOC_META):
+        gy = fcy + gi * fg_h
+        if gi > 0:
+            s7.append(
+                f'<line x1="{fx0+16}" y1="{gy:.1f}" x2="{fx0+fpw-16}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>'
+            )
+        s7.append(
+            f'<text x="{fcx-10}" y="{gy+fg_h/2-2:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.2" font-weight="700" fill="#0F172A">{esc(short_lbl)}</text>'
+        )
+        s7.append(
+            f'<text x="{fcx-10}" y="{gy+fg_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="10.8" font-weight="500" fill="#64748B">{pages} pages</text>'
+        )
+
+        row_tots = [mem_cells[(k, doc_id)]["tot"] if mem_cells[(k, doc_id)]["ok"] else None for k in eng_keys]
+        win_idx = argmin_non_none(row_tots)
+
+        for ei, k in enumerate(eng_keys):
+            by = gy + fb_pad + ei * (fb_h + fb_gap)
+            cell = mem_cells[(k, doc_id)]
+            solid_col, tint_col, stroke_col = eng_styles[ei]
+            if not cell["ok"] or cell["tot"] is None:
+                iso = cell["iso"]
+                iso_w = max(4.0, min(iso / m_max, 1.0) * fcw)
+                s7.append(
+                    f'<rect x="{fcx:.1f}" y="{by:.1f}" width="{iso_w:.1f}" height="{fb_h:.1f}" rx="3.5" fill="#FEF2F2" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>'
+                )
+                tag = f"FAIL ({int(round(iso))}M > 128M)"
+                s7.append(
+                    f'<text x="{fcx+iso_w+6:.1f}" y="{by+fb_h*0.74:.1f}" font-family="{MONO}" font-size="9.8" font-weight="700" fill="#B91C1C">{esc(tag)}</text>'
+                )
+            else:
+                tot = cell["tot"]
+                iso = cell["iso"]
+                jit = max(0.0, tot - iso)
+                iso_w = max(3.5, (iso / m_max) * fcw)
+                jit_w = max(3.0, (jit / m_max) * fcw)
+                s7.append(
+                    f'<rect x="{fcx:.1f}" y="{by:.1f}" width="{iso_w:.1f}" height="{fb_h:.1f}" rx="3.5" fill="{solid_col}"/>'
+                )
+                s7.append(
+                    f'<rect x="{fcx+iso_w+1.2:.1f}" y="{by:.1f}" width="{max(2.0, jit_w-1.2):.1f}" height="{fb_h:.1f}" rx="3.5" fill="{tint_col}" stroke="{stroke_col}" stroke-width="0.95"/>'
+                )
+                tot_i = int(round(tot))
+                iso_i = int(round(iso))
+                jit_i = max(0, tot_i - iso_i)
+                lbl = f"{iso_i} + {jit_i} = {tot_i}M"
+                is_win = win_idx == ei
+                fw = "700" if is_win else "500"
+                fc = "#0F172A" if is_win else "#475569"
+                s7.append(
+                    f'<text x="{fcx+iso_w+jit_w+6:.1f}" y="{by+fb_h*0.74:.1f}" font-family="{MONO}" font-size="9.8" font-weight="{fw}" fill="{fc}" paint-order="stroke" stroke="#F8FAFC" stroke-width="3.5" stroke-linejoin="round">{esc(lbl)}</text>'
+                )
+
+    lin_isos = [int(round(mem_cells[("mbt-wasm", d)]["iso"])) for d, _, _ in DOC_META]
+    lin_tots = [int(round(mem_cells[("mbt-wasm", d)]["tot"])) for d, _, _ in DOC_META if mem_cells[("mbt-wasm", d)]["tot"] is not None]
+    gc_isos = [int(round(mem_cells[("mbt-wasm-gc", d)]["iso"])) for d, _, _ in DOC_META]
+    s7.append(
+        f'<text x="{fx0+20}" y="{fy0+fph-25}" font-family="{FONT}" font-size="10.4" font-weight="600" fill="#475569">Linear MoonBit grows in {min(lin_isos)}→{max(lin_isos)}M slabs (lowest OS peak: {min(lin_tots)}–{max(lin_tots)}M), trading 2.0–2.5x speed.</text>'
+    )
+    s7.append(
+        f'<text x="{fx0+20}" y="{fy0+fph-10}" font-family="{FONT}" font-size="10.2" fill="#64748B">WasmGC keeps live isolate heap at {min(gc_isos)}–{max(gc_isos)}M (reclaimable by V8 GC) at slightly higher V8 JIT/host cost.</text>'
+    )
+
+    s7.append("</svg>")
+    validate_and_render(
+        s7,
+        CHARTS_DIR / "typst_mbt_linear_vs_gc.svg",
+        CHARTS_DIR / "typst_mbt_linear_vs_gc.png",
+        W7, H7, svg2png_bin,
+    )
+
+
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
@@ -1506,6 +1722,9 @@ def main() -> None:
     vs_js = load_optional_json(RESULTS_DIR / "workerd-01-magazine-vs-js.json")
     if vs_js:
         generate_chart_6_wasm_vs_js(vs_js, tc_versions, svg2png_bin)
+    lvg = load_optional_json(RESULTS_DIR / "workerd-mbt-linear-vs-gc.json")
+    if lvg:
+        generate_chart_7_mbt_linear_vs_gc(lvg, mem_bd, tc_versions, svg2png_bin)
     print(f"All dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
 
 
