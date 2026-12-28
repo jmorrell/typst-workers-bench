@@ -77,6 +77,12 @@ const PRESETS: readonly PresetMeta[] = [
     file: "04-stress-tables-math.typ",
     pages: 20,
   },
+  {
+    id: "05-stress-tables-math-3x",
+    label: "05 · Stress Tables & Math ×3 (60p, OOM test)",
+    file: "05-stress-tables-math-3x.typ",
+    pages: 60,
+  },
 ];
 
 const CORPUS_ASSET_NAMES = ["photo.jpg", "diagram.png", "chart.svg", "refs.bib"] as const;
@@ -171,17 +177,16 @@ function formatErrorMessage(status: number, bytes: Uint8Array): string {
     // fall through
   }
   if (/1102|exceeded resource|memory limit/i.test(rawErr)) {
-    return `Cloudflare Workers resource limit exceeded (HTTP ${status} / 1102): ${rawErr
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 260)}`;
+    return `Exceeded Cloudflare Workers memory limit (HTTP ${status} / Error 1102).`;
+  }
+  if (/worker threw exception|out of memory|memory\.grow|unreachable|wasm/i.test(rawErr) || status === 500 || status === 503) {
+    return `Worker crashed / ran out of memory inside Cloudflare Workers isolate (HTTP ${status}).`;
   }
   return `HTTP ${status}: ${rawErr
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 300)}`;
+    .slice(0, 260)}`;
 }
 
 export default {
@@ -272,31 +277,39 @@ export default {
         getCorpusAssets(env),
       ]);
 
+      // Use per-page NDJSON streaming on the 60-page OOM stress preset for engines that
+      // support it (Rust & MoonBit) so monolithic 19 MB SVG assembly doesn't mask layout OOMs.
+      const useStreamingPages = preset.id === "05-stress-tables-math-3x" && meta.id !== "blood";
+      const compileFormat = useStreamingPages ? "svg-pages" : "svg";
+
       const t0 = performance.now();
       let res: Response;
       try {
         res = await binding.fetch(
-          new Request("https://engine.internal/compile?format=svg", {
+          new Request(`https://engine.internal/compile?format=${compileFormat}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ doc: source, format: "svg", assets }),
+            body: JSON.stringify({ doc: source, format: compileFormat, assets }),
           }),
         );
       } catch (err) {
         const wallMs = +(performance.now() - t0).toFixed(2);
+        const msg = err instanceof Error ? err.message : String(err);
+        const isOom = /unreachable|memory|resource|1102|disposed|aborted|cancelled|reset|exception/i.test(msg);
         return Response.json(
           {
-            error: `Service binding call failed: ${err instanceof Error ? err.message : String(err)}`,
+            error: isOom
+              ? `Out of memory in Cloudflare Workers isolate (WASM trap: ${msg})`
+              : `Service binding call failed: ${msg}`,
             wallMs,
           },
-          { status: 502 },
+          { status: isOom ? 503 : 502 },
         );
       }
 
-      const bytes = new Uint8Array(await res.arrayBuffer());
-      const wallMs = +(performance.now() - t0).toFixed(2);
-
       if (res.status !== 200) {
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const wallMs = +(performance.now() - t0).toFixed(2);
         return Response.json(
           {
             error: formatErrorMessage(res.status, bytes),
@@ -306,6 +319,24 @@ export default {
           { status: res.status >= 400 ? res.status : 500 },
         );
       }
+
+      if (useStreamingPages && res.body) {
+        const wallMs = +(performance.now() - t0).toFixed(2);
+        const headers = new Headers({
+          "Content-Type": "application/x-ndjson; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Engine": meta.id,
+          "X-Pages": res.headers.get("x-pages") ?? String(preset.pages),
+          "X-Wall-Ms": String(wallMs),
+          "X-Compile-Ms": res.headers.get("x-compile-ms") ?? "0",
+          "X-Init-Ms": res.headers.get("x-init-ms") ?? "0",
+          "X-Cold": res.headers.get("x-cold") ?? "0",
+        });
+        return new Response(res.body, { status: 200, headers });
+      }
+
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      const wallMs = +(performance.now() - t0).toFixed(2);
 
       const [digest, aspectRatio] = [await sha256Hex(bytes), extractSvgAspectRatio(bytes)];
       const headers = new Headers({

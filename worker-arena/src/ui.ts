@@ -848,18 +848,19 @@ function updateBarChart(nowTs) {
       row.classList.add("failed");
       const frac = Math.min(1, Math.max(0.02, r.ttfbMs / scaleMax));
       fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
-      val.textContent = "ERR " + fmtMs(r.ttfbMs);
+      const isOom = r.status === 500 || r.status === 503 || /memory|1102|resource/i.test(r.error || "");
+      val.textContent = (isOom ? "OOM · " : "ERR · ") + fmtMs(r.ttfbMs);
       continue;
     }
 
-    const isWinner = allDone && okCount >= 2 && e.id === fastestId;
+    const isWinner = allDone && okCount >= 1 && e.id === fastestId;
     if (isWinner) row.classList.add("winner");
     const frac = Math.min(1, Math.max(0.02, r.effectiveMs / scaleMax));
     fill.style.transform = "scaleX(" + frac.toFixed(4) + ")";
     const rel = allDone && !isWinner && fastestMs > 0
       ? " (" + (r.effectiveMs / fastestMs).toFixed(2) + "×)"
       : isWinner
-        ? " · fastest ★"
+        ? (okCount === 1 ? " · passed ✓" : " · fastest ★")
         : "";
     val.textContent = fmtMs(r.effectiveMs) + rel;
   }
@@ -1006,7 +1007,7 @@ function pickNextRenderTask() {
   for (const p of sortedRows) {
     for (const eng of BOOTSTRAP.engines) {
       const ep = state.enginePages.get(eng.id);
-      if (!ep || p >= ep.blobs.length) continue;
+      if (!ep || !ep.blobs[p]) continue;
       const rec = state.cells.get(eng.id + ":" + p);
       if (!rec || rec.status === "rendering") continue;
       const targetCssW = Math.max(200, Math.round(rec.card.clientWidth));
@@ -1089,7 +1090,8 @@ function renderColumnHeader(engine, r) {
   if (!r.ok) {
     hdr.classList.add("failed");
     st.className = "pill err";
-    st.textContent = "HTTP " + r.status;
+    const isOom = r.status === 500 || r.status === 503 || /memory|1102|resource|unreachable/i.test(r.error || "");
+    st.textContent = isOom ? "OOM" : "HTTP " + r.status;
     shaEl.textContent = "";
     return;
   }
@@ -1151,8 +1153,9 @@ function updateVerdict() {
     els.verdictSpeed.textContent = fastest.engine.label + " succeeded";
   }
 
-  els.verdictMeta.textContent =
-    fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG";
+  els.verdictMeta.textContent = fastest.r.outBytes > 0
+    ? fastest.r.pages + " pages · " + fmtSize(fastest.r.outBytes) + " SVG"
+    : fastest.r.pages + " pages · streamed SVG";
 
   if (okResults.length === total) {
     const hashes = new Set(okResults.map((x) => x.r.sha256).filter(Boolean));
@@ -1180,6 +1183,12 @@ function showColumnError(engine, status, message) {
       '<div class="error-box"><div class="title">' + escapeHtml(engine.label) +
       (status ? ' failed (HTTP ' + status + ')' : ' request error') + '</div>' +
       escapeHtml(message) + '</div>';
+  }
+  for (let p = 1; p < state.pageCount; p++) {
+    const rec = state.cells.get(engine.id + ":" + p);
+    if (rec) {
+      rec.card.style.display = "none";
+    }
   }
 }
 
@@ -1214,14 +1223,83 @@ async function compileEngine(engine, presetId, runSeq, signal) {
       return;
     }
 
-    const buf = await res.arrayBuffer();
-    const clientMs = performance.now() - t0;
-    if (runSeq !== state.runSeq) return;
-
     const compileMs = Number(res.headers.get("x-compile-ms")) || 0;
     const initMs = Number(res.headers.get("x-init-ms")) || 0;
     const cold = res.headers.get("x-cold") === "1";
     const pages = Number(res.headers.get("x-pages")) || 0;
+    const contentType = res.headers.get("content-type") || "";
+
+    // Streamed per-page NDJSON path (used for the 60-page OOM stress preset)
+    if (contentType.includes("application/x-ndjson") && res.body) {
+      const result = {
+        ok: true,
+        status: 200,
+        ttfbMs,
+        compileMs,
+        effectiveMs: compileMs > 0 ? compileMs : ttfbMs,
+        clientMs: ttfbMs,
+        initMs,
+        cold,
+        pages,
+        outBytes: 0,
+        sha256: null,
+      };
+      state.results.set(engine.id, result);
+      renderColumnHeader(engine, result);
+      updateVerdict();
+
+      const blobs = new Array(pages);
+      const ep = { pageW: state.pageW, pageH: state.pageH, blobs };
+      state.enginePages.set(engine.id, ep);
+
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let carry = "";
+      let totalBytes = 0;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (runSeq !== state.runSeq) {
+          reader.cancel().catch(() => {});
+          return;
+        }
+        if (value) {
+          totalBytes += value.byteLength;
+          carry += dec.decode(value, { stream: true });
+          let nl;
+          while ((nl = carry.indexOf("\n")) >= 0) {
+            const line = carry.slice(0, nl).trim();
+            carry = carry.slice(nl + 1);
+            if (!line) continue;
+            try {
+              const obj = JSON.parse(line);
+              if (typeof obj.page === "number" && typeof obj.svg === "string") {
+                if (obj.page === 0) {
+                  const mVb = obj.svg.slice(0, 300).match(/viewBox="\s*0\s+0\s+([0-9.]+)\s+([0-9.]+)\s*"/);
+                  if (mVb) {
+                    ep.pageW = Number(mVb[1]);
+                    ep.pageH = Number(mVb[2]);
+                    updateGridAspectRatio(ep.pageW, ep.pageH);
+                  }
+                }
+                blobs[obj.page] = new Blob([obj.svg], { type: "image/svg+xml" });
+                scheduleRenderPump();
+              }
+            } catch {}
+          }
+        }
+        if (done) break;
+      }
+      result.outBytes = totalBytes;
+      result.clientMs = performance.now() - t0;
+      updateVerdict();
+      return;
+    }
+
+    const buf = await res.arrayBuffer();
+    const clientMs = performance.now() - t0;
+    if (runSeq !== state.runSeq) return;
+
     const outBytes = Number(res.headers.get("x-out-bytes")) || buf.byteLength;
     const sha256 = res.headers.get("x-sha256");
 
@@ -1296,7 +1374,7 @@ async function runAll() {
 
   const presetId = els.preset.value;
   const presetMeta = BOOTSTRAP.presets.find((p) => p.id === presetId) || BOOTSTRAP.presets[0];
-  const isA4 = presetId === "04-stress-tables-math";
+  const isA4 = presetId.startsWith("04-stress") || presetId.startsWith("05-stress");
 
   els.rerunBtn.disabled = true;
   els.verdictSpeed.textContent = "Compiling… (0/3)";
