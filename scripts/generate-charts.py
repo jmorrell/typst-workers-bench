@@ -506,7 +506,7 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
     blood_v = short_ver(tc_versions.get("blood", ""), "0.0.19")
     bs = resolve_bundle_sizes(wd)
 
-    W2, H2 = 1420, 845
+    W2, H2 = 1420, 900
     s2 = svg_header(W2, H2)
     s2.append(
         f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst Wasm Footprint, Cold Init, Build Speed &amp; Memory</text>'
@@ -583,7 +583,7 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
     bl_vs_rust_inc = inc_vals[0] / inc_vals[1] if inc_vals[1] > 0 else 0
     opt_range = f"{min(opt_secs):.1f}–{max(opt_secs):.1f}s" if opt_secs else "n/a"
     grouped_bar_panel(
-        s2, 32, 429, 666, 390,
+        s2, 32, 429, 666, 445,
         "Toolchain Wasm Release Build Time (seconds)",
         "Full clean build & 1-line incremental rebuild (before wasm-opt)",
         [
@@ -606,7 +606,7 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
 
     if mem_bd and "engines" in mem_bd:
         bd_eng = mem_bd["engines"]
-        fx0, fy0, fpw, fph = 722, 429, 666, 390
+        fx0, fy0, fpw, fph = 722, 429, 666, 445
         s2.append(
             f'<rect x="{fx0}" y="{fy0}" width="{fpw}" height="{fph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
         )
@@ -627,6 +627,7 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
         stack_rows = [
             ("Cold Init", "WASM + 17 fonts", "init"),
             ("01 Magazine", "11p · 128M Cap", "01-magazine-essay"),
+            ("02 Academic", "11p · 128M Cap", "02-academic-paper"),
             ("03 Anthology", "41p · 128M Cap", "03-magpie-anthology"),
             ("04 Stress", "20p · 128M Cap", "04-stress-tables-math"),
         ]
@@ -683,8 +684,8 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
         )
 
         fg_h = fch / len(stack_rows)
-        fb_gap = 4.2
-        fb_pad = 8.5
+        fb_gap = 3.8
+        fb_pad = 7.5
         fb_h = (fg_h - 2 * fb_pad - 2 * fb_gap) / 3.0
 
         for gi, (l1, l2, key_id) in enumerate(stack_rows):
@@ -769,12 +770,13 @@ def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict,
         foot_groups = [
             {"label": ("Cold Init", "WASM + 17 fonts"), "vals": [uncon[k]["afterColdInitFonts"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
             {"label": ("01 Magazine", "11p · 128M Cap"), "vals": [c128[k]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
+            {"label": ("02 Academic", "11p · 128M Cap"), "vals": [c128[k]["docs"]["02-academic-paper"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
             {"label": ("03 Anthology", "41p · 128M Cap"), "vals": [c128[k]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
             {"label": ("04 Stress", "20p · 128M Cap"), "vals": row4_vals, "fmt": lambda v: f"{int(round(v))}M", "oom_labels": row4_oom_labels},
         ]
         foot_max, foot_ticks = nice_axis([v for g in foot_groups for v in g["vals"]], headroom=1.08, min_ceiling=200.0)
         grouped_bar_panel(
-            s2, 722, 429, 666, 390,
+            s2, 722, 429, 666, 445,
             "Whole-Process Peak Footprint (workerd, PDF, MiB)",
             f"WORKERD_ISOLATE_MEMORY_MB=128: Rust {pass_counts['rust']}/4 PDF · Blood {pass_counts['blood']}/4 PASS · MoonBit {pass_counts['mbt-wasm-gc']}/4 PASS",
             foot_groups, series_3, foot_max, "M", foot_ticks,
