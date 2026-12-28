@@ -1367,65 +1367,98 @@ def generate_chart_6_wasm_vs_js(
     svg2png_bin: Path,
 ) -> None:
     engs = vs_js["engines"]
-    rows = [
+    time_rows = [
         ("Rust WASM", "Rust", float(engs["rust"]["pdf"]["cold_compile_ms"])),
         ("Blood WASM", "Blood", float(engs["blood"]["pdf"]["cold_compile_ms"])),
         ("MoonBit WasmGC", "MoonBit", float(engs["mbt-wasm-gc"]["pdf"]["cold_compile_ms"])),
         ("MoonBit JS/TS", "MoonBit JS", float(engs["mbt-js"]["pdf"]["cold_compile_ms"])),
     ]
-    vals = [r[2] for r in rows]
-    win_idx = argmin_non_none(vals)
-    x_max, x_ticks = nice_axis(vals, headroom=1.08, min_ceiling=500.0)
-    js_ratio = vals[3] / vals[2] if vals[2] > 0 else 1.0
+    mem_rows = [
+        ("Rust WASM", "Rust", float(engs["rust"]["pdf"]["peak_footprint_mib"])),
+        ("Blood WASM", "Blood", float(engs["blood"]["pdf"]["peak_footprint_mib"])),
+        ("MoonBit WasmGC", "MoonBit", float(engs["mbt-wasm-gc"]["pdf"]["peak_footprint_mib"])),
+        ("MoonBit JS/TS", "MoonBit JS", float(engs["mbt-js"]["pdf"]["peak_footprint_mib"])),
+    ]
 
-    W6, H6 = 860, 340
+    t_vals = [r[2] for r in time_rows]
+    m_vals = [r[2] for r in mem_rows]
+    js_time_ratio = t_vals[3] / t_vals[2] if t_vals[2] > 0 else 1.0
+    js_mem_ratio = m_vals[3] / m_vals[2] if m_vals[2] > 0 else 1.0
+
+    W6, H6 = 860, 590
     s6 = svg_header(W6, H6)
     s6.append(
-        f'<text x="32" y="42" font-family="{FONT}" font-size="22" font-weight="800" fill="#0F172A">Local workerd Cold Compile: 01 Magazine Essay (11p)</text>'
+        f'<text x="32" y="42" font-family="{FONT}" font-size="22" font-weight="800" fill="#0F172A">Local workerd: 01 Magazine Essay (11p, PDF)</text>'
     )
     s6.append(
-        f'<text x="32" y="64" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">Rust, Blood &amp; MoonBit Wasm vs. MoonBit compiled to JS/TS · PDF · Lower is faster</text>'
+        f'<text x="32" y="64" font-family="{FONT}" font-size="13" font-weight="500" fill="#64748B">Rust, Blood &amp; MoonBit Wasm vs. MoonBit compiled to JS/TS (ef74eb87) · 4/4 byte-identical · Lower is better</text>'
     )
 
-    px0, py0, pw, ph = 32, 82, W6 - 64, H6 - 106
-    s6.append(
-        f'<rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+    def draw_simple_panel(y0: int, ph: int, title: str, rows: list[tuple[str, str, float]], unit: str, min_ceil: float, note: str | None = None) -> None:
+        px0, pw = 32, W6 - 64
+        s6.append(
+            f'<rect x="{px0}" y="{y0}" width="{pw}" height="{ph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+        )
+        s6.append(
+            f'<text x="{px0+20}" y="{y0+28}" font-family="{FONT}" font-size="15" font-weight="700" fill="#0F172A">{esc(title)}</text>'
+        )
+        vals = [r[2] for r in rows]
+        win_idx = argmin_non_none(vals)
+        x_max, x_ticks = nice_axis(vals, headroom=1.08, min_ceiling=min_ceil)
+
+        cx = px0 + 150
+        cy = y0 + 44
+        cw = pw - 150 - 82
+        ch = ph - 44 - (48 if note else 30)
+
+        for tv in x_ticks:
+            tx = cx + (tv / x_max) * cw
+            s6.append(
+                f'<line x1="{tx:.1f}" y1="{cy}" x2="{tx:.1f}" y2="{cy+ch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+            )
+            lbl = f"{int(tv)}{unit}"
+            s6.append(
+                f'<text x="{tx:.1f}" y="{cy+ch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
+            )
+
+        row_h = ch / len(rows)
+        bar_h = 22.0
+        for idx, (label, col_key, val) in enumerate(rows):
+            ry = cy + idx * row_h
+            by = ry + (row_h - bar_h) / 2
+            bw = max(4.0, (val / x_max) * cw)
+            is_win = idx == win_idx
+            s6.append(
+                f'<text x="{cx-14}" y="{by+bar_h*0.70:.1f}" text-anchor="end" font-family="{FONT}" font-size="13" font-weight="{"700" if is_win else "600"}" fill="{"#0F172A" if is_win else "#334155"}">{esc(label)}</text>'
+            )
+            s6.append(
+                f'<rect x="{cx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="5" fill="{COLORS[col_key]}"/>'
+            )
+            s6.append(
+                f'<text x="{cx+bw+9:.1f}" y="{by+bar_h*0.70:.1f}" font-family="{MONO}" font-size="11.5" font-weight="{"700" if is_win else "500"}" fill="{"#0F172A" if is_win else "#475569"}">{int(round(val))}{unit}</text>'
+            )
+
+        if note:
+            s6.append(
+                f'<text x="{px0+20}" y="{y0+ph-11}" font-family="{FONT}" font-size="10.8" fill="#64748B">{esc(note)}</text>'
+            )
+
+    mbt_warm = float(engs["mbt-wasm-gc"]["pdf"]["warm_compile_ms"])
+    js_warm = float(engs["mbt-js"]["pdf"]["warm_compile_ms"])
+    warm_ratio = js_warm / mbt_warm if mbt_warm > 0 else 1.0
+    js_raw = float(engs["mbt-js"]["upload_raw_mib"])
+
+    draw_simple_panel(
+        82, 232,
+        "Cold Compile Time (ms)",
+        time_rows, "ms", 500.0,
+        note=f"Same MoonBit codebase: WasmGC is {js_time_ratio:.1f}x faster cold than JS/TS (warm: {int(round(mbt_warm))}ms vs {int(round(js_warm))}ms, {warm_ratio:.1f}x).",
     )
-
-    cx = px0 + 150
-    cy = py0 + 22
-    cw = pw - 150 - 82
-    ch = ph - 22 - 54
-
-    for tv in x_ticks:
-        tx = cx + (tv / x_max) * cw
-        s6.append(
-            f'<line x1="{tx:.1f}" y1="{cy}" x2="{tx:.1f}" y2="{cy+ch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
-        )
-        lbl = f"{int(tv)}ms"
-        s6.append(
-            f'<text x="{tx:.1f}" y="{cy+ch+17}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="#64748B">{esc(lbl)}</text>'
-        )
-
-    row_h = ch / len(rows)
-    bar_h = 24.0
-    for idx, (label, col_key, val) in enumerate(rows):
-        ry = cy + idx * row_h
-        by = ry + (row_h - bar_h) / 2
-        bw = max(4.0, (val / x_max) * cw)
-        is_win = idx == win_idx
-        s6.append(
-            f'<text x="{cx-14}" y="{by+bar_h*0.69:.1f}" text-anchor="end" font-family="{FONT}" font-size="13" font-weight="{"700" if is_win else "600"}" fill="{"#0F172A" if is_win else "#334155"}">{esc(label)}</text>'
-        )
-        s6.append(
-            f'<rect x="{cx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bar_h:.1f}" rx="5" fill="{COLORS[col_key]}"/>'
-        )
-        s6.append(
-            f'<text x="{cx+bw+9:.1f}" y="{by+bar_h*0.69:.1f}" font-family="{MONO}" font-size="11.5" font-weight="{"700" if is_win else "500"}" fill="{"#0F172A" if is_win else "#475569"}">{int(round(val))}ms</text>'
-        )
-
-    s6.append(
-        f'<text x="{px0+20}" y="{py0+ph-12}" font-family="{FONT}" font-size="11" fill="#64748B">Same MoonBit codebase (ef74eb87): WasmGC is {js_ratio:.1f}x faster cold than JS/TS · 4/4 byte-identical output.</text>'
+    draw_simple_panel(
+        330, 232,
+        "Whole-Process Peak Footprint (MiB)",
+        mem_rows, "M", 400.0,
+        note=f"Direct /usr/bin/time -l ri_phys_footprint · WasmGC uses {js_mem_ratio:.1f}x less peak RAM than JS/TS ({js_raw:.1f}M raw JS bundle).",
     )
 
     s6.append("</svg>")
