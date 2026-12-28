@@ -11,6 +11,7 @@ and generates all 5 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
   5. typst_3way_native_vs_workerd_cold.{svg,png} — Side-by-side Native CLI Wall Time (left) vs. Local workerd Cold Compile (right) on a shared x-axis
   6. typst_wasm_vs_mbt_js.{svg,png}              — Local workerd 01 Magazine Essay (11p): Rust/Blood/MoonBit Wasm vs. MoonBit JS/TS (latency & footprint)
   7. typst_mbt_linear_vs_gc.{svg,png}            — MoonBit Linear WASM vs. MoonBit WasmGC (with Rust & Blood refs): speed & memory across 4 docs
+  8. typst_rust_o3_vs_all_wasm.{svg,png}         — Rust -O3 (speed) vs. Rust -Oz (size) alongside Blood, MoonBit Linear & MoonBit WasmGC (local workerd Cold & Warm)
 
 Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
 """
@@ -44,6 +45,8 @@ COLORS = {
     "MoonBit (1T)": "#7C3AED",
     "MoonBit JS": "#0284C7",
     "MoonBit Linear": "#0D9488",
+    "Rust -O3": "#C2410C",
+    "Rust -Oz": "#FB923C",
 }
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif"
@@ -1686,6 +1689,86 @@ def generate_chart_7_mbt_linear_vs_gc(
     )
 
 
+def generate_chart_8_rust_o3_vs_all_wasm(
+    o3_data: dict,
+    tc_versions: dict,
+    svg2png_bin: Path,
+) -> None:
+    rv = short_ver(tc_versions.get("rustc", ""), "1.100.1")
+    bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    mv = short_ver(tc_versions.get("moon", ""), "0.1")
+
+    engs = o3_data["engines"]
+    keys = ["rust-o3", "rust-oz", "blood", "mbt-wasm", "mbt-wasm-gc"]
+    series_5 = [
+        ("Rust -O3 (speed)", "Rust -O3"),
+        ("Rust -Oz (size)", "Rust -Oz"),
+        ("Blood WASM", "Blood"),
+        ("MoonBit Linear", "MoonBit Linear"),
+        ("MoonBit WasmGC", "MoonBit"),
+    ]
+
+    W8, H8 = 1420, 700
+    s8 = svg_header(W8, H8)
+    s8.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Rust -O3 (Speed) vs. -Oz (Size) Alongside All Wasm Targets</text>'
+    )
+    s8.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Local workerd (PDF, 4 docs / 83 pages) · Rust {rv} · Blood {bv} · MoonBit {mv} (ef74eb87) · Shared x-axis · Lower is faster</text>'
+    )
+    draw_legend(s8, 32, 95, series_5)
+
+    cold_groups = []
+    warm_groups = []
+    for doc_id, short_lbl, pages in DOC_META:
+        c_vals = [float(engs[k]["docs"][doc_id]["cold_compile_ms"]) for k in keys]
+        w_vals = [float(engs[k]["docs"][doc_id]["warm_compile_ms"]) for k in keys]
+        cold_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": c_vals, "fmt": lambda v: f"{int(round(v))}ms"})
+        warm_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": w_vals, "fmt": lambda v: f"{int(round(v))}ms"})
+
+    all_vals = [v for g in cold_groups + warm_groups for v in g["vals"]]
+    shared_max, shared_ticks = nice_axis(all_vals, headroom=1.08, min_ceiling=400.0)
+
+    c_r3 = sum(g["vals"][0] for g in cold_groups)
+    c_rz = sum(g["vals"][1] for g in cold_groups)
+    c_gc = sum(g["vals"][4] for g in cold_groups)
+    w_r3 = sum(g["vals"][0] for g in warm_groups)
+    w_rz = sum(g["vals"][1] for g in warm_groups)
+    w_gc = sum(g["vals"][4] for g in warm_groups)
+    r3_vs_rz_warm = w_rz / w_r3 if w_r3 > 0 else 1.0
+    gc_vs_r3_warm = w_gc / w_r3 if w_r3 > 0 else 1.0
+
+    grouped_bar_panel(
+        s8, 32, 114, 666, 560,
+        "Local workerd: Cold Compile (ms)",
+        f"4-doc sum: MoonBit WasmGC {int(round(c_gc))}ms · Rust -O3 {int(round(c_r3))}ms · Rust -Oz {int(round(c_rz))}ms",
+        cold_groups, series_5, shared_max, "ms", shared_ticks,
+        note="MoonBit WasmGC (7.8M raw) still edges out Rust -O3 (27M raw) cold overall (wins 01 & 03).",
+        note2="1st request after init (V8 Liftoff JIT); Rust -O3 compiles ~27M Wasm (~563–631M OS peak).",
+        left_label_w=126, right_margin=72,
+        bar_gaps=[2.5, 8.0, 8.0, 2.5],
+    )
+
+    grouped_bar_panel(
+        s8, 722, 114, 666, 560,
+        "Local workerd: Warm Compile (ms)",
+        f"4-doc sum: Rust -O3 {int(round(w_r3))}ms ({r3_vs_rz_warm:.2f}x vs -Oz) · MoonBit WasmGC {int(round(w_gc))}ms ({gc_vs_r3_warm:.2f}x)",
+        warm_groups, series_5, shared_max, "ms", shared_ticks,
+        note=f"At -O3, Rust reclaims warm speed ({r3_vs_rz_warm:.2f}x over -Oz, {gc_vs_r3_warm:.2f}x over WasmGC) at 27M raw / 113s build.",
+        note2="Cloudflare's 64 MiB uncompressed limit allows Rust -O3, though 128 MiB isolate RAM still applies.",
+        left_label_w=126, right_margin=72,
+        bar_gaps=[2.5, 8.0, 8.0, 2.5],
+    )
+
+    s8.append("</svg>")
+    validate_and_render(
+        s8,
+        CHARTS_DIR / "typst_rust_o3_vs_all_wasm.svg",
+        CHARTS_DIR / "typst_rust_o3_vs_all_wasm.png",
+        W8, H8, svg2png_bin,
+    )
+
+
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
@@ -1725,6 +1808,9 @@ def main() -> None:
     lvg = load_optional_json(RESULTS_DIR / "workerd-mbt-linear-vs-gc.json")
     if lvg:
         generate_chart_7_mbt_linear_vs_gc(lvg, mem_bd, tc_versions, svg2png_bin)
+    o3_data = load_optional_json(RESULTS_DIR / "workerd-rust-o3-vs-all-wasm.json")
+    if o3_data:
+        generate_chart_8_rust_o3_vs_all_wasm(o3_data, tc_versions, svg2png_bin)
     print(f"All dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
 
 
