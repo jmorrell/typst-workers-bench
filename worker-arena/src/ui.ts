@@ -220,7 +220,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .bar-row {
     display: grid;
-    grid-template-columns: 142px minmax(0, 1fr) 152px;
+    grid-template-columns: 146px minmax(0, 1fr) 152px;
     align-items: center;
     gap: 10px;
   }
@@ -527,7 +527,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
       gap: 10px;
     }
     .bar-row {
-      grid-template-columns: 112px minmax(0, 1fr) 128px;
+      grid-template-columns: 144px minmax(0, 1fr) 144px;
     }
     .verdict-box {
       align-items: flex-start;
@@ -539,6 +539,14 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
     }
     .col-sha { display: none; }
     .page-cell { padding: 8px 6px 2px; }
+  }
+
+  @media (max-width: 560px) {
+    .bar-row {
+      grid-template-columns: 122px minmax(0, 1fr) 118px;
+      gap: 6px;
+    }
+    .bar-label, .bar-value { font-size: 11px; }
   }
 </style>
 </head>
