@@ -220,7 +220,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .bar-row {
     display: grid;
-    grid-template-columns: 128px minmax(0, 1fr) 152px;
+    grid-template-columns: 142px minmax(0, 1fr) 152px;
     align-items: center;
     gap: 10px;
   }
@@ -1267,7 +1267,7 @@ async function compileEngine(engine, presetId, runSeq, signal) {
           totalBytes += value.byteLength;
           carry += dec.decode(value, { stream: true });
           let nl;
-          while ((nl = carry.indexOf("\n")) >= 0) {
+          while ((nl = carry.indexOf("\\n")) >= 0) {
             const line = carry.slice(0, nl).trim();
             carry = carry.slice(nl + 1);
             if (!line) continue;
@@ -1275,7 +1275,7 @@ async function compileEngine(engine, presetId, runSeq, signal) {
               const obj = JSON.parse(line);
               if (typeof obj.page === "number" && typeof obj.svg === "string") {
                 if (obj.page === 0) {
-                  const mVb = obj.svg.slice(0, 300).match(/viewBox="\s*0\s+0\s+([0-9.]+)\s+([0-9.]+)\s*"/);
+                  const mVb = obj.svg.slice(0, 300).match(/viewBox="\\s*0\\s+0\\s+([0-9.]+)\\s+([0-9.]+)\\s*"/);
                   if (mVb) {
                     ep.pageW = Number(mVb[1]);
                     ep.pageH = Number(mVb[2]);
