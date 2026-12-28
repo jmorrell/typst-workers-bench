@@ -9,6 +9,7 @@ and generates all 5 crisp, 2x Retina SVG & PNG charts into `results/charts/`:
   3. typst_3way_native.{svg,png}                 — 2x2 PDF (Grouped Native Wall · Native 1T Memory · Native Build w/ moonc+clang · Binary Size Code vs Fonts)
   4. typst_3way_builds.{svg,png}                 — Side-by-side Wasm Release Build Time (left) vs. Native arm64 Release Build Time (right) on a shared x-axis
   5. typst_3way_native_vs_workerd_cold.{svg,png} — Side-by-side Native CLI Wall Time (left) vs. Local workerd Cold Compile (right) on a shared x-axis
+  6. typst_wasm_vs_mbt_js.{svg,png}              — Local workerd 01 Magazine Essay (11p): Rust/Blood/MoonBit Wasm vs. MoonBit JS/TS (latency & footprint)
 
 Auto-compiles `scripts/svg2png.swift` to `_build/svg2png` if missing or stale.
 """
@@ -40,6 +41,7 @@ COLORS = {
     "Blood (1T)": "#DC2626",
     "Blood (MT)": "#FB7185",
     "MoonBit (1T)": "#7C3AED",
+    "MoonBit JS": "#0284C7",
 }
 
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif"
@@ -1359,6 +1361,90 @@ def generate_chart_5_native_vs_workerd_cold(
     )
 
 
+def generate_chart_6_wasm_vs_js(
+    vs_js: dict,
+    tc_versions: dict,
+    svg2png_bin: Path,
+) -> None:
+    rv = short_ver(tc_versions.get("rustc", ""), "1.100.1")
+    bv = short_ver(tc_versions.get("blood", ""), "0.0.19")
+    mv = short_ver(tc_versions.get("moon", ""), "0.1")
+
+    engs = vs_js["engines"]
+    keys = ["rust", "blood", "mbt-wasm-gc", "mbt-js"]
+    series_4 = [
+        ("Rust WASM", "Rust"),
+        ("Blood WASM", "Blood"),
+        ("MoonBit WasmGC", "MoonBit"),
+        ("MoonBit JS/TS", "MoonBit JS"),
+    ]
+
+    W6, H6 = 1420, 520
+    s6 = svg_header(W6, H6)
+    s6.append(
+        f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Wasm vs. JS/TS in Local workerd: 01 Magazine Essay (11 pages)</text>'
+    )
+    s6.append(
+        f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">Rust ({rv}) · Blood ({bv}) · MoonBit WasmGC vs. MoonBit JS/TS ({mv}, same ef74eb87 code) · 4/4 byte-identical SVG · Lower is better</text>'
+    )
+    draw_legend(s6, 32, 95, series_4)
+
+    # Left Panel: Compile Latency (Cold & Warm PDF)
+    cold_vals = [float(engs[k]["pdf"]["cold_compile_ms"]) for k in keys]
+    warm_vals = [float(engs[k]["pdf"]["warm_compile_ms"]) for k in keys]
+    lat_max, lat_ticks = nice_axis(cold_vals + warm_vals, headroom=1.08, min_ceiling=500.0)
+    cold_ratio = cold_vals[3] / cold_vals[2] if cold_vals[2] > 0 else 1.0
+    warm_ratio = warm_vals[3] / warm_vals[2] if warm_vals[2] > 0 else 1.0
+    rust_warm_ratio = warm_vals[3] / warm_vals[0] if warm_vals[0] > 0 else 1.0
+
+    grouped_bar_panel(
+        s6, 32, 114, 666, 380,
+        "PDF Compile Time (Local workerd, ms)",
+        f"Same MoonBit codebase: WasmGC is {cold_ratio:.1f}x faster cold & {warm_ratio:.1f}x faster warm than JS",
+        [
+            {"label": ("Cold Compile", "1st request"), "vals": cold_vals, "fmt": lambda v: f"{int(round(v))}ms"},
+            {"label": ("Warm Compile", "Median of 3"), "vals": warm_vals, "fmt": lambda v: f"{int(round(v))}ms"},
+        ],
+        series_4, lat_max, "ms", lat_ticks,
+        note=f"All 3 Wasm engines beat MoonBit JS warm by {min(warm_vals[3]/warm_vals[1], rust_warm_ratio):.1f}x–{warm_ratio:.1f}x (SVG: WasmGC {int(round(engs['mbt-wasm-gc']['svg']['warm_compile_ms']))}ms vs JS {int(round(engs['mbt-js']['svg']['warm_compile_ms']))}ms).",
+        note2="Standalone workerd serve --experimental (unconstrained, caches evicted between runs).",
+        left_label_w=132, right_margin=76,
+    )
+
+    # Right Panel: Peak Whole-Process Footprint (Cold Init & 01 Magazine PDF)
+    init_mem = [float(engs[k]["cold_init_peak_footprint_mib"]) for k in keys]
+    doc_mem = [float(engs[k]["pdf"]["peak_footprint_mib"]) for k in keys]
+    mem_max, mem_ticks = nice_axis(init_mem + doc_mem, headroom=1.08, min_ceiling=400.0)
+    init_ratio = init_mem[3] / init_mem[2] if init_mem[2] > 0 else 1.0
+    doc_ratio = doc_mem[3] / doc_mem[2] if doc_mem[2] > 0 else 1.0
+    js_raw = engs["mbt-js"]["upload_raw_mib"]
+    js_gz = engs["mbt-js"]["upload_gzip_mib"]
+    gc_raw = engs["mbt-wasm-gc"]["upload_raw_mib"]
+    gc_gz = engs["mbt-wasm-gc"]["upload_gzip_mib"]
+
+    grouped_bar_panel(
+        s6, 722, 114, 666, 380,
+        "Whole-Process Peak Footprint (Local workerd, MiB)",
+        f"Parsing MoonBit's {js_raw:.1f}M JS bundle uses {init_ratio:.1f}x more cold-init RAM than WasmGC",
+        [
+            {"label": ("Cold Init", "Module + 17 fonts"), "vals": init_mem, "fmt": lambda v: f"{int(round(v))}M"},
+            {"label": ("01 Magazine", "11p · PDF compile"), "vals": doc_mem, "fmt": lambda v: f"{int(round(v))}M"},
+        ],
+        series_4, mem_max, "M", mem_ticks,
+        note=f"01 Magazine peak: WasmGC {int(round(doc_mem[2]))}M vs MoonBit JS {int(round(doc_mem[3]))}M ({doc_ratio:.1f}x lower).",
+        note2=f"Direct /usr/bin/time -l ri_phys_footprint · Upload size: WasmGC {gc_raw:.1f}M ({gc_gz:.2f}M gz) vs JS {js_raw:.1f}M ({js_gz:.2f}M gz).",
+        left_label_w=132, right_margin=76,
+    )
+
+    s6.append("</svg>")
+    validate_and_render(
+        s6,
+        CHARTS_DIR / "typst_wasm_vs_mbt_js.svg",
+        CHARTS_DIR / "typst_wasm_vs_mbt_js.png",
+        W6, H6, svg2png_bin,
+    )
+
+
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
@@ -1392,7 +1478,10 @@ def main() -> None:
         svg2png_bin,
     )
     generate_chart_5_native_vs_workerd_cold(nat, wd, tc_versions, svg2png_bin)
-    print(f"All 5 dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
+    vs_js = load_optional_json(RESULTS_DIR / "workerd-01-magazine-vs-js.json")
+    if vs_js:
+        generate_chart_6_wasm_vs_js(vs_js, tc_versions, svg2png_bin)
+    print(f"All dynamic 2x Retina charts written cleanly to {CHARTS_DIR}/")
 
 
 if __name__ == "__main__":

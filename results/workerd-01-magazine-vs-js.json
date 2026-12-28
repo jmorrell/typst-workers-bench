@@ -1,0 +1,148 @@
+{
+  "timestamp": "2026-12-28T05:27:17.782Z",
+  "doc": "01-magazine-essay",
+  "pages": 11,
+  "revisions": {
+    "rust": "e58a63a",
+    "blood": "b4379d2",
+    "mbt": "ef74eb87"
+  },
+  "engines": {
+    "rust": {
+      "label": "Rust WASM",
+      "upload_raw_mib": 19.06,
+      "upload_gzip_mib": 7.59,
+      "cold_init_ms": 21,
+      "cold_init_peak_footprint_mib": 211.05,
+      "pdf": {
+        "pages": 11,
+        "outBytes": 526999,
+        "cold_compile_ms": 468,
+        "warm_compile_ms": 234,
+        "warm_samples_ms": [
+          241,
+          234,
+          230
+        ],
+        "peak_footprint_mib": 377.52,
+        "max_rss_mib": 417.17
+      },
+      "svg": {
+        "pages": 11,
+        "outBytes": 5490268,
+        "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "cold_compile_ms": 465,
+        "warm_compile_ms": 235,
+        "warm_samples_ms": [
+          237,
+          233
+        ],
+        "svgParity": true,
+        "peak_footprint_mib": 382.8,
+        "max_rss_mib": 422.42
+      }
+    },
+    "blood": {
+      "label": "Blood WASM",
+      "upload_raw_mib": 11.44,
+      "upload_gzip_mib": 4.24,
+      "cold_init_ms": 4,
+      "cold_init_peak_footprint_mib": 128.31,
+      "pdf": {
+        "pages": 11,
+        "outBytes": 542412,
+        "cold_compile_ms": 528,
+        "warm_compile_ms": 246,
+        "warm_samples_ms": [
+          249,
+          234,
+          246
+        ],
+        "peak_footprint_mib": 580.08,
+        "max_rss_mib": 618.5
+      },
+      "svg": {
+        "pages": 11,
+        "outBytes": 5490268,
+        "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "cold_compile_ms": 452,
+        "warm_compile_ms": 217,
+        "warm_samples_ms": [
+          221,
+          213
+        ],
+        "svgParity": true,
+        "peak_footprint_mib": 597.13,
+        "max_rss_mib": 635.39
+      }
+    },
+    "mbt-wasm-gc": {
+      "label": "MoonBit WasmGC",
+      "upload_raw_mib": 7.86,
+      "upload_gzip_mib": 4.22,
+      "cold_init_ms": 23,
+      "cold_init_peak_footprint_mib": 120.25,
+      "pdf": {
+        "pages": 11,
+        "outBytes": 539065,
+        "cold_compile_ms": 315,
+        "warm_compile_ms": 158,
+        "warm_samples_ms": [
+          160,
+          158,
+          158
+        ],
+        "peak_footprint_mib": 358.8,
+        "max_rss_mib": 399.06
+      },
+      "svg": {
+        "pages": 11,
+        "outBytes": 5490268,
+        "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "cold_compile_ms": 313,
+        "warm_compile_ms": 159,
+        "warm_samples_ms": [
+          161,
+          157
+        ],
+        "svgParity": true,
+        "peak_footprint_mib": 341.89,
+        "max_rss_mib": 382.2
+      }
+    },
+    "mbt-js": {
+      "label": "MoonBit JS/TS",
+      "upload_raw_mib": 53.12,
+      "upload_gzip_mib": 7.58,
+      "cold_init_ms": 17,
+      "cold_init_peak_footprint_mib": 623.42,
+      "pdf": {
+        "pages": 11,
+        "outBytes": 539065,
+        "cold_compile_ms": 1250,
+        "warm_compile_ms": 663,
+        "warm_samples_ms": [
+          738,
+          663,
+          593
+        ],
+        "peak_footprint_mib": 807.44,
+        "max_rss_mib": 845.44
+      },
+      "svg": {
+        "pages": 11,
+        "outBytes": 5490268,
+        "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+        "cold_compile_ms": 1191,
+        "warm_compile_ms": 651,
+        "warm_samples_ms": [
+          701,
+          601
+        ],
+        "svgParity": true,
+        "peak_footprint_mib": 826.33,
+        "max_rss_mib": 864.31
+      }
+    }
+  }
+}
