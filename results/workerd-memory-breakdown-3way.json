@@ -1,0 +1,179 @@
+{
+  "timestamp": "2026-12-28T00:00:28.396Z",
+  "sourceWholeMemoryJson": "results/workerd-whole-memory-3way.json",
+  "workerdVersion": "workerd 2026-12-16\nv8 16.0.141.12",
+  "revisions": {
+    "rust": "e58a63a",
+    "blood": "b4379d2",
+    "mbt": "ef74eb87"
+  },
+  "methodology": {
+    "isolateLimitEnv": "WORKERD_ISOLATE_MEMORY_MB=128",
+    "wholeProcessMetric": "ri_phys_footprint (peak memory footprint from /usr/bin/time -l on standalone workerd)",
+    "isolateHeapUsedFormula": "linear_mem_mib + v8_heap_used_mib (WebAssembly.Memory + V8 CDP Runtime.getHeapUsage usedSize)",
+    "isolateHeapCommittedFormula": "linear_mem_mib + v8_heap_total_mib (WebAssembly.Memory + V8 CDP Runtime.getHeapUsage totalSize)",
+    "v8JitHostFormula": "total_peak_footprint_mib - isolate_heap_used_mib",
+    "moonbitPeakCapture": "CDP Runtime.getHeapUsage sampled immediately after compile_doc(0) finishes (before drop_doc()) via svg-pages first-chunk pause under WORKERD_ISOLATE_MEMORY_MB=128",
+    "rustBloodV8JsCapture": "CDP Runtime.getHeapUsage after PDF compile (unconstrained so workerd keeps the isolate live for inspector query; linear memory from constrained 128 MiB canonical run)"
+  },
+  "engines": {
+    "rust": {
+      "init": {
+        "ok": true,
+        "total_peak_footprint_mib": 210.88,
+        "linear_mem_mib": 19.69,
+        "v8_heap_used_mib": 1.11,
+        "v8_heap_total_mib": 2.42,
+        "isolate_heap_used_mib": 20.8,
+        "isolate_heap_committed_mib": 22.11,
+        "v8_jit_host_mib": 190.08
+      },
+      "01-magazine-essay": {
+        "ok": true,
+        "total_peak_footprint_mib": 379.22,
+        "linear_mem_mib": 125.88,
+        "v8_heap_used_mib": 2.07,
+        "v8_heap_total_mib": 3.47,
+        "isolate_heap_used_mib": 127.95,
+        "isolate_heap_committed_mib": 129.35,
+        "v8_jit_host_mib": 251.27
+      },
+      "02-academic-paper": {
+        "ok": true,
+        "total_peak_footprint_mib": 318.72,
+        "linear_mem_mib": 63.81,
+        "v8_heap_used_mib": 1.71,
+        "v8_heap_total_mib": 3.42,
+        "isolate_heap_used_mib": 65.52,
+        "isolate_heap_committed_mib": 67.23,
+        "v8_jit_host_mib": 253.2
+      },
+      "03-magpie-anthology": {
+        "ok": true,
+        "total_peak_footprint_mib": 373.38,
+        "linear_mem_mib": 113.19,
+        "v8_heap_used_mib": 2.09,
+        "v8_heap_total_mib": 3.47,
+        "isolate_heap_used_mib": 115.28,
+        "isolate_heap_committed_mib": 116.66,
+        "v8_jit_host_mib": 258.1
+      },
+      "04-stress-tables-math": {
+        "ok": false,
+        "total_peak_footprint_mib": null,
+        "unconstrained_total_peak_footprint_mib": 414.88,
+        "linear_mem_mib": 169.56,
+        "v8_heap_used_mib": 1.94,
+        "v8_heap_total_mib": 3.22,
+        "isolate_heap_used_mib": 171.5,
+        "isolate_heap_committed_mib": 172.78,
+        "v8_jit_host_mib": 243.38,
+        "error": "Internal Server Error"
+      }
+    },
+    "blood": {
+      "init": {
+        "ok": true,
+        "total_peak_footprint_mib": 127.91,
+        "linear_mem_mib": 14.69,
+        "v8_heap_used_mib": 0.5,
+        "v8_heap_total_mib": 2,
+        "isolate_heap_used_mib": 15.19,
+        "isolate_heap_committed_mib": 16.69,
+        "v8_jit_host_mib": 112.72
+      },
+      "01-magazine-essay": {
+        "ok": true,
+        "total_peak_footprint_mib": 589.11,
+        "linear_mem_mib": 52.81,
+        "v8_heap_used_mib": 1.15,
+        "v8_heap_total_mib": 3.25,
+        "isolate_heap_used_mib": 53.96,
+        "isolate_heap_committed_mib": 56.06,
+        "v8_jit_host_mib": 535.15
+      },
+      "02-academic-paper": {
+        "ok": true,
+        "total_peak_footprint_mib": 598.75,
+        "linear_mem_mib": 70.44,
+        "v8_heap_used_mib": 1.65,
+        "v8_heap_total_mib": 3.3,
+        "isolate_heap_used_mib": 72.09,
+        "isolate_heap_committed_mib": 73.74,
+        "v8_jit_host_mib": 526.66
+      },
+      "03-magpie-anthology": {
+        "ok": true,
+        "total_peak_footprint_mib": 604.31,
+        "linear_mem_mib": 92.25,
+        "v8_heap_used_mib": 1.61,
+        "v8_heap_total_mib": 3.05,
+        "isolate_heap_used_mib": 93.86,
+        "isolate_heap_committed_mib": 95.3,
+        "v8_jit_host_mib": 510.45
+      },
+      "04-stress-tables-math": {
+        "ok": true,
+        "total_peak_footprint_mib": 647.11,
+        "linear_mem_mib": 105.5,
+        "v8_heap_used_mib": 1.55,
+        "v8_heap_total_mib": 2.8,
+        "isolate_heap_used_mib": 107.05,
+        "isolate_heap_committed_mib": 108.3,
+        "v8_jit_host_mib": 540.06
+      }
+    },
+    "mbt-wasm-gc": {
+      "init": {
+        "ok": true,
+        "total_peak_footprint_mib": 120.14,
+        "linear_mem_mib": 1.44,
+        "v8_heap_used_mib": 17.11,
+        "v8_heap_total_mib": 20.11,
+        "isolate_heap_used_mib": 18.55,
+        "isolate_heap_committed_mib": 21.55,
+        "v8_jit_host_mib": 101.59
+      },
+      "01-magazine-essay": {
+        "ok": true,
+        "total_peak_footprint_mib": 270.3,
+        "linear_mem_mib": 1.44,
+        "v8_heap_used_mib": 68.19,
+        "v8_heap_total_mib": 79.31,
+        "isolate_heap_used_mib": 69.63,
+        "isolate_heap_committed_mib": 80.75,
+        "v8_jit_host_mib": 200.67
+      },
+      "02-academic-paper": {
+        "ok": true,
+        "total_peak_footprint_mib": 303.55,
+        "linear_mem_mib": 1.44,
+        "v8_heap_used_mib": 64.15,
+        "v8_heap_total_mib": 76.31,
+        "isolate_heap_used_mib": 65.59,
+        "isolate_heap_committed_mib": 77.75,
+        "v8_jit_host_mib": 237.96
+      },
+      "03-magpie-anthology": {
+        "ok": true,
+        "total_peak_footprint_mib": 303.42,
+        "linear_mem_mib": 1.44,
+        "v8_heap_used_mib": 75.98,
+        "v8_heap_total_mib": 86.31,
+        "isolate_heap_used_mib": 77.42,
+        "isolate_heap_committed_mib": 87.75,
+        "v8_jit_host_mib": 226
+      },
+      "04-stress-tables-math": {
+        "ok": true,
+        "total_peak_footprint_mib": 316.06,
+        "linear_mem_mib": 1.44,
+        "v8_heap_used_mib": 104.21,
+        "v8_heap_total_mib": 114.92,
+        "isolate_heap_used_mib": 105.65,
+        "isolate_heap_committed_mib": 116.36,
+        "v8_jit_host_mib": 210.41
+      }
+    }
+  }
+}

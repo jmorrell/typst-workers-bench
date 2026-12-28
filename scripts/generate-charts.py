@@ -498,7 +498,7 @@ def generate_chart_1_latency(wd: dict, edge: dict | None, tc_versions: dict, svg
     )
 
 
-def generate_chart_2_footprint(wd: dict, wasm_builds: dict, tc_versions: dict, sys_chip: str, sys_cores: int, svg2png_bin: Path) -> None:
+def generate_chart_2_footprint(wd: dict, mem_bd: dict | None, wasm_builds: dict, tc_versions: dict, sys_chip: str, sys_cores: int, svg2png_bin: Path) -> None:
     series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
     eng_keys = ["rust", "blood", "mbt-wasm-gc"]
 
@@ -596,77 +596,191 @@ def generate_chart_2_footprint(wd: dict, wasm_builds: dict, tc_versions: dict, s
         left_label_w=145, right_margin=82,
     )
 
-    # Panel 4 (Bottom-Right): Whole-Process Peak Footprint (workerd, PDF)
+    # Panel 4 (Bottom-Right): Stacked Whole-Process Peak Footprint (Isolate Heap vs. V8 JIT & workerd Host)
     c128 = wd["workerdConstrained128MiB"]
     pass_counts = {}
     for k in eng_keys:
         p_pdf = sum(1 for d, _, _ in DOC_META if c128[k]["docs"][d]["pdf"]["ok"])
         pass_counts[k] = p_pdf
-
-    # Row 4: 04 Stress under 128 MiB cap (None if failed -> red FAIL box with exact unconstrained linear peak)
-    row4_vals = []
-    row4_oom_labels = {}
-    for i, k in enumerate(eng_keys):
-        c_cell = c128[k]["docs"]["04-stress-tables-math"]["pdf"]
-        u_lin = uncon[k]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
-        if c_cell["ok"]:
-            row4_vals.append(c_cell["total_peak_footprint_mib"])
-        else:
-            row4_vals.append(None)
-            row4_oom_labels[i] = f"FAIL ({int(round(u_lin))}M lin)"
-
-    foot_groups = [
-        {
-            "label": ("Cold Init", "WASM + 17 fonts"),
-            "vals": [uncon[k]["afterColdInitFonts"]["total_peak_footprint_mib"] for k in eng_keys],
-            "fmt": lambda v: f"{int(round(v))}M",
-        },
-        {
-            "label": ("01 Magazine", "11 pages · Uncon"),
-            "vals": [uncon[k]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys],
-            "fmt": lambda v: f"{int(round(v))}M",
-        },
-        {
-            "label": ("03 Anthology", "41 pages · Uncon"),
-            "vals": [uncon[k]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys],
-            "fmt": lambda v: f"{int(round(v))}M",
-        },
-        {
-            "label": ("04 Stress", "20p · 128 MiB Cap"),
-            "vals": row4_vals,
-            "fmt": lambda v: f"{int(round(v))}M",
-            "oom_labels": row4_oom_labels,
-        },
-    ]
-    foot_max, foot_ticks = nice_axis([v for g in foot_groups for v in g["vals"]], headroom=1.08, min_ceiling=200.0)
-
-    r04_lin = uncon["rust"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
-    b04_lin = uncon["blood"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
-    b_max_lin = max(uncon["blood"]["docs"][d]["pdf"]["linear_mem_mib"] for d, _, _ in DOC_META)
-    m04_lin = uncon["mbt-wasm-gc"]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
     idle_m = wd["idleEmptyWorker"]["mean_peak_footprint_mib"]
-    bl_peaks = [
-        uncon["blood"]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"],
-        uncon["blood"]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"],
-    ]
-    if row4_vals[1] is not None:
-        bl_peaks.append(row4_vals[1])
 
-    pass_sub = (
-        f"WORKERD_ISOLATE_MEMORY_MB=128: Rust {pass_counts['rust']}/4 PDF · "
-        f"Blood {pass_counts['blood']}/4 {'PASS' if pass_counts['blood']==4 else 'PDF'} · "
-        f"MoonBit {pass_counts['mbt-wasm-gc']}/4 {'PASS' if pass_counts['mbt-wasm-gc']==4 else 'PDF'}"
-    )
-    r04_oom_tag = " (OOM >128M)" if row4_vals[0] is None else ""
-    grouped_bar_panel(
-        s2, 722, 429, 666, 390,
-        "Whole-Process Peak Footprint (workerd, PDF, MiB)",
-        pass_sub,
-        foot_groups, series_3, foot_max, "M", foot_ticks,
-        note=f"04 linear peak: Rust {r04_lin:.1f}M{r04_oom_tag} · Blood {b04_lin:.1f}M (all 4/4 <={math.ceil(b_max_lin)}M) · MoonBit {m04_lin:.1f}M lin.",
-        note2=f"Direct /usr/bin/time -l ri_phys_footprint (idle {idle_m:.1f}M). Blood {int(round(min(bl_peaks)))}–{int(round(max(bl_peaks)))}M OS peak is V8 JIT.",
-        left_label_w=148, right_margin=86,
-    )
+    if mem_bd and "engines" in mem_bd:
+        bd_eng = mem_bd["engines"]
+        fx0, fy0, fpw, fph = 722, 429, 666, 390
+        s2.append(
+            f'<rect x="{fx0}" y="{fy0}" width="{fpw}" height="{fph}" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>'
+        )
+        s2.append(
+            f'<text x="{fx0+20}" y="{fy0+30}" font-family="{FONT}" font-size="16" font-weight="700" fill="#0F172A">Workerd Memory: Isolate Heap vs. V8 JIT &amp; Host (MiB)</text>'
+        )
+        # Compact inline stacked-segment swatch legend in subtitle row
+        sub_y = fy0 + 49
+        s2.append(f'<rect x="{fx0+20}" y="{sub_y-9}" width="10" height="10" rx="2.5" fill="#475569"/>')
+        s2.append(
+            f'<text x="{fx0+35}" y="{sub_y}" font-family="{FONT}" font-size="11.3" font-weight="600" fill="#334155">Isolate heap (128M cap)</text>'
+        )
+        s2.append(f'<rect x="{fx0+185}" y="{sub_y-9}" width="10" height="10" rx="2.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>')
+        s2.append(
+            f'<text x="{fx0+200}" y="{sub_y}" font-family="{FONT}" font-size="11.3" font-weight="500" fill="#64748B">V8 JIT &amp; workerd host (uncapped)</text>'
+        )
+
+        stack_rows = [
+            ("Cold Init", "WASM + 17 fonts", "init"),
+            ("01 Magazine", "11p · 128M Cap", "01-magazine-essay"),
+            ("03 Anthology", "41p · 128M Cap", "03-magpie-anthology"),
+            ("04 Stress", "20p · 128M Cap", "04-stress-tables-math"),
+        ]
+        # Colors per engine: (solid_fill, light_fill, light_stroke)
+        eng_styles = [
+            ("#EA580C", "#FFEDD5", "#FB923C"),
+            ("#DC2626", "#FEE2E2", "#F87171"),
+            ("#7C3AED", "#DDD6FE", "#8B5CF6"),
+        ]
+
+        all_totals: list[float] = []
+        max_lbl_len = 0
+        for _, _, key_id in stack_rows:
+            for k in eng_keys:
+                cell = bd_eng[k][key_id]
+                if cell["ok"]:
+                    tot = float(cell["total_peak_footprint_mib"])
+                    iso = float(cell["isolate_heap_used_mib"])
+                    jit = max(0.0, tot - iso)
+                    all_totals.append(tot)
+                    lbl = f"{int(round(iso))} + {int(round(jit))} = {int(round(tot))}M"
+                    max_lbl_len = max(max_lbl_len, len(lbl))
+                else:
+                    iso = float(cell["isolate_heap_used_mib"])
+                    all_totals.append(iso)
+                    lbl = f"FAIL ({int(round(iso))}M > 128M)"
+                    max_lbl_len = max(max_lbl_len, len(lbl))
+
+        foot_max, foot_ticks = nice_axis(all_totals, headroom=1.08, min_ceiling=200.0)
+        f_lw = 128
+        f_rm = max(124, int(math.ceil(max_lbl_len * 6.3 + 16)))
+        fcx = fx0 + f_lw
+        fcy = fy0 + 74
+        fcw = fpw - f_lw - f_rm
+        fch = fph - 74 - 60
+
+        for tv in foot_ticks:
+            tx = fcx + (tv / foot_max) * fcw
+            s2.append(
+                f'<line x1="{tx:.1f}" y1="{fcy}" x2="{tx:.1f}" y2="{fcy+fch}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>'
+            )
+            lbl = f"{int(tv)}M" if abs(tv - int(tv)) < 1e-6 else f"{tv:g}M"
+            s2.append(
+                f'<text x="{tx:.1f}" y="{fcy+fch+16}" text-anchor="middle" font-family="{MONO}" font-size="10.2" fill="#64748B">{esc(lbl)}</text>'
+            )
+
+        # Vertical 128 MiB isolate cap reference line
+        cap_x = fcx + (128.0 / foot_max) * fcw
+        s2.append(
+            f'<line x1="{cap_x:.1f}" y1="{fcy-2}" x2="{cap_x:.1f}" y2="{fcy+fch}" stroke="#DC2626" stroke-opacity="0.55" stroke-width="1.25" stroke-dasharray="4 3"/>'
+        )
+        s2.append(
+            f'<text x="{cap_x:.1f}" y="{fcy-6}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="#B91C1C">128M cap</text>'
+        )
+
+        fg_h = fch / len(stack_rows)
+        fb_gap = 4.2
+        fb_pad = 8.5
+        fb_h = (fg_h - 2 * fb_pad - 2 * fb_gap) / 3.0
+
+        for gi, (l1, l2, key_id) in enumerate(stack_rows):
+            gy = fcy + gi * fg_h
+            if gi > 0:
+                s2.append(
+                    f'<line x1="{fx0+16}" y1="{gy:.1f}" x2="{fx0+fpw-16}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>'
+                )
+            s2.append(
+                f'<text x="{fcx-10}" y="{gy+fg_h/2-2:.1f}" text-anchor="end" font-family="{FONT}" font-size="12.2" font-weight="700" fill="#0F172A">{esc(l1)}</text>'
+            )
+            s2.append(
+                f'<text x="{fcx-10}" y="{gy+fg_h/2+13:.1f}" text-anchor="end" font-family="{FONT}" font-size="10.8" font-weight="500" fill="#64748B">{esc(l2)}</text>'
+            )
+
+            row_tots = [
+                bd_eng[k][key_id]["total_peak_footprint_mib"] if bd_eng[k][key_id]["ok"] else None
+                for k in eng_keys
+            ]
+            win_idx = argmin_non_none(row_tots)
+
+            for ei, k in enumerate(eng_keys):
+                by = gy + fb_pad + ei * (fb_h + fb_gap)
+                cell = bd_eng[k][key_id]
+                solid_col, tint_col, stroke_col = eng_styles[ei]
+                if not cell["ok"]:
+                    iso = float(cell["isolate_heap_used_mib"])
+                    iso_w = max(4.0, min(iso / foot_max, 1.0) * fcw)
+                    # Draw isolate bar crossing the 128M cap line to show exact OOM overshoot
+                    s2.append(
+                        f'<rect x="{fcx:.1f}" y="{by:.1f}" width="{iso_w:.1f}" height="{fb_h:.1f}" rx="3.5" fill="#FEF2F2" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>'
+                    )
+                    tag = f"FAIL ({int(round(iso))}M > 128M)"
+                    s2.append(
+                        f'<text x="{fcx+iso_w+6:.1f}" y="{by+fb_h*0.76:.1f}" font-family="{MONO}" font-size="9.8" font-weight="700" fill="#B91C1C">{esc(tag)}</text>'
+                    )
+                else:
+                    tot = float(cell["total_peak_footprint_mib"])
+                    iso = float(cell["isolate_heap_used_mib"])
+                    jit = max(0.0, tot - iso)
+                    iso_w = max(3.5, (iso / foot_max) * fcw)
+                    jit_w = max(3.0, (jit / foot_max) * fcw)
+                    s2.append(
+                        f'<rect x="{fcx:.1f}" y="{by:.1f}" width="{iso_w:.1f}" height="{fb_h:.1f}" rx="3.2" fill="{solid_col}"/>'
+                    )
+                    s2.append(
+                        f'<rect x="{fcx+iso_w+1.2:.1f}" y="{by:.1f}" width="{max(2.0, jit_w-1.2):.1f}" height="{fb_h:.1f}" rx="3.2" fill="{tint_col}" stroke="{stroke_col}" stroke-width="0.95"/>'
+                    )
+                    tot_i = int(round(tot))
+                    iso_i = int(round(iso))
+                    jit_i = max(0, tot_i - iso_i)
+                    lbl = f"{iso_i} + {jit_i} = {tot_i}M"
+                    is_win = win_idx == ei
+                    fw = "700" if is_win else "500"
+                    fc = "#0F172A" if is_win else "#475569"
+                    s2.append(
+                        f'<text x="{fcx+iso_w+jit_w+6:.1f}" y="{by+fb_h*0.76:.1f}" font-family="{MONO}" font-size="9.8" font-weight="{fw}" fill="{fc}" paint-order="stroke" stroke="#F8FAFC" stroke-width="3.5" stroke-linejoin="round">{esc(lbl)}</text>'
+                    )
+
+        pass_note = (
+            f"WORKERD_ISOLATE_MEMORY_MB=128 caps only the solid bar: Rust {pass_counts['rust']}/4 PDF · "
+            f"Blood {pass_counts['blood']}/4 PASS · MoonBit {pass_counts['mbt-wasm-gc']}/4 PASS."
+        )
+        s2.append(
+            f'<text x="{fx0+20}" y="{fy0+fph-25}" font-family="{FONT}" font-size="10.4" font-weight="600" fill="#475569">{esc(pass_note)}</text>'
+        )
+        s2.append(
+            f'<text x="{fx0+20}" y="{fy0+fph-10}" font-family="{FONT}" font-size="10.2" fill="#64748B">Solid = linear mem + V8 CDP live heap; Tint = remainder to /usr/bin/time -l ri_phys_footprint (idle {idle_m:.1f}M).</text>'
+        )
+    else:
+        # Fallback if breakdown JSON not present
+        row4_vals = []
+        row4_oom_labels = {}
+        for i, k in enumerate(eng_keys):
+            c_cell = c128[k]["docs"]["04-stress-tables-math"]["pdf"]
+            u_lin = uncon[k]["docs"]["04-stress-tables-math"]["pdf"]["linear_mem_mib"]
+            if c_cell["ok"]:
+                row4_vals.append(c_cell["total_peak_footprint_mib"])
+            else:
+                row4_vals.append(None)
+                row4_oom_labels[i] = f"FAIL ({int(round(u_lin))}M lin)"
+        foot_groups = [
+            {"label": ("Cold Init", "WASM + 17 fonts"), "vals": [uncon[k]["afterColdInitFonts"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
+            {"label": ("01 Magazine", "11p · 128M Cap"), "vals": [c128[k]["docs"]["01-magazine-essay"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
+            {"label": ("03 Anthology", "41p · 128M Cap"), "vals": [c128[k]["docs"]["03-magpie-anthology"]["pdf"]["total_peak_footprint_mib"] for k in eng_keys], "fmt": lambda v: f"{int(round(v))}M"},
+            {"label": ("04 Stress", "20p · 128M Cap"), "vals": row4_vals, "fmt": lambda v: f"{int(round(v))}M", "oom_labels": row4_oom_labels},
+        ]
+        foot_max, foot_ticks = nice_axis([v for g in foot_groups for v in g["vals"]], headroom=1.08, min_ceiling=200.0)
+        grouped_bar_panel(
+            s2, 722, 429, 666, 390,
+            "Whole-Process Peak Footprint (workerd, PDF, MiB)",
+            f"WORKERD_ISOLATE_MEMORY_MB=128: Rust {pass_counts['rust']}/4 PDF · Blood {pass_counts['blood']}/4 PASS · MoonBit {pass_counts['mbt-wasm-gc']}/4 PASS",
+            foot_groups, series_3, foot_max, "M", foot_ticks,
+            note=f"Direct /usr/bin/time -l ri_phys_footprint (idle {idle_m:.1f}M).",
+            left_label_w=148, right_margin=86,
+        )
 
     s2.append("</svg>")
     validate_and_render(
@@ -1246,6 +1360,7 @@ def generate_chart_5_native_vs_workerd_cold(
 def main() -> None:
     svg2png_bin = ensure_svg2png()
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
+    mem_bd = load_optional_json(RESULTS_DIR / "workerd-memory-breakdown-3way.json")
     edge = load_optional_json(RESULTS_DIR / "edge-3way-same-minute.json")
     nat = load_json(RESULTS_DIR / "native-bench-3way.json")
     wasm_builds, native_builds, tc_versions = resolve_build_data()
@@ -1258,6 +1373,7 @@ def main() -> None:
     generate_chart_1_latency(wd, edge, tc_versions, svg2png_bin)
     generate_chart_2_footprint(
         wd,
+        mem_bd,
         wasm_builds,
         tc_versions,
         nat["system"]["chip"],
