@@ -2,7 +2,7 @@
 
 A grounded, byte-verified head-to-head benchmark of three complete implementations of the **[Typst](https://github.com/typst/typst)** typesetting engine (`v0.15.1`, pinned at `e58a63a`) across **Cloudflare Workers (local `workerd` + live edge)** and **native Apple Silicon (`arm64`)**:
 
-- **Rust** — upstream [`typst/typst`](https://github.com/typst/typst) (`e58a63a`, `rustc 1.100.1`), `wasm32-unknown-unknown` (`opt-level = "z"`, full LTO) & native `typst-cli` (thin LTO)
+- **Rust** — upstream [`typst/typst`](https://github.com/typst/typst) (`e58a63a`, `rustc 1.100.1`), `wasm32-unknown-unknown` (`-O3` speed & `-Oz` size builds, full LTO) & native `typst-cli` (thin LTO)
 - **Blood** — [`jmorrell/typst-blood`](https://github.com/jmorrell/typst-blood) (`b4379d2`, `blood 0.0.19`), zero-GC freestanding `wasm32-unknown-unknown` (`0` host imports) & native arm64 (`--lto full`)
 - **MoonBit** — [`jmorrell/typst.mbt`](https://github.com/jmorrell/typst.mbt) (`ef74eb87`, `moon 0.1.20261207`, profiling-optimized fork of `moonbitlang/typst.mbt`), WasmGC (`wasm_esm_integration_builtins`) & native arm64
 
@@ -25,11 +25,13 @@ Every number below is measured on the same **4 multi-page Typst documents (83 pa
 
 ## 1. Cloudflare Workers & `workerd` Latency
 
-![Typst PDF on Cloudflare Workers: Rust vs. Blood vs. MoonBit](results/charts/typst_3way_latency.png)
+![Typst PDF on Cloudflare Workers: Rust (-O3 & -Oz) vs. Blood vs. MoonBit](results/charts/typst_3way_latency.png)
 
-- **Local `workerd` (V8 Liftoff cold & TurboFan warm):** Optimized MoonBit WasmGC wins **4/4 cold** (`1.16×–1.57×` faster than Rust) and **4/4 warm** (`1.35×–1.64×` faster than Rust). Blood beats Rust on `04-stress-tables-math` warm PDF (`446` vs. `528 ms`) and warm SVG (`371` vs. `524 ms`).
-- **Live Cloudflare Edge (`YVR`, same-minute interleaved round-robin, `24/24 ok` for all 3 engines):** All three engines pass `100%` of requests. MoonBit WasmGC leads on `02-academic-paper` (`603 ms` CPU) and `03-magpie-anthology` (`883 ms` CPU, `2.6×` faster than Rust's `2,312 ms`), while Blood leads on `01-magazine-essay` (`634 ms`) and `04-stress-tables-math` (`2,279 ms` PDF / `1,001 ms` SVG).
-- **The GC wall-time tax is real:** On live edge, `wallTimeMs - cpuTimeMs` stays tiny for linear-memory engines (Rust `3–121 ms`, Blood `2–72 ms`), while MoonBit WasmGC pays **`135–713 ms`** of V8 concurrent/incremental GC coordination gap under 128 MiB isolate pressure.
+- **Local `workerd` (V8 Liftoff cold & TurboFan warm):**
+  - **Rust `-O3` vs. `-Oz`:** Under Cloudflare's unified `64 MiB` uncompressed Worker limit, Rust can ship `opt-level = 3` (`27.0 MiB` raw / `9.91 MiB` gzip vs. `19.0 / 7.56 MiB` at `-Oz`). That jumps Rust warm speed by **`1.61×`** (`866 ms` vs. `1,392 ms` 4-doc sum), edging out MoonBit WasmGC (`957 ms`, `1.11×`) warm — at the cost of `3.4×` larger raw Wasm, `+200 MiB` V8 JIT RAM (`563–631 MiB`), and a `113 s` clean build (`25×` MoonBit's `4.5 s`).
+  - **Cold compile:** MoonBit WasmGC (`1,585 ms` 4-doc sum) still edges out Rust `-O3` (`1,667 ms`, winning `01` and `03`) and beats Rust `-Oz` (`2,133 ms`) and Blood (`2,847 ms`) 4/4.
+- **Live Cloudflare Edge (`YVR`, same-minute interleaved 4-way sweep, `100% ok`, `4/4` SVG SHA-256 parity):** Every engine wins at least one document — **Rust `-O3`** leads `01-magazine-essay` (`511 ms` CPU) and the 4-doc CPU sum (`3,905 ms`), **MoonBit WasmGC** leads `02-academic-paper` (`609 ms`) and `03-magpie-anthology` (`831 ms`, beating Rust `-O3`'s `1,055 ms` by `1.27×`, `4,226 ms` sum), and **Blood** leads `04-stress-tables-math` (`1,393 ms` CPU).
+- **The GC wall-time tax is real:** On live edge, `wallTimeMs - cpuTimeMs` stays tiny for linear-memory engines (Rust `-O3` `3–114 ms`, Blood `3–39 ms`), while MoonBit WasmGC pays **`121–489 ms`** of V8 concurrent/incremental GC coordination gap under 128 MiB isolate pressure.
 
 ---
 

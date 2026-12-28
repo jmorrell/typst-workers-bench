@@ -401,14 +401,124 @@ def win_summary_note(groups: list[dict], names: list[str], phase: str) -> str:
     return f"{phase.capitalize()} wins: " + " · ".join(parts) + "."
 
 
-def generate_chart_1_latency(wd: dict, edge: dict | None, tc_versions: dict, svg2png_bin: Path) -> None:
+def generate_chart_1_latency(
+    wd: dict,
+    edge: dict | None,
+    o3_data: dict | None,
+    edge4: dict | None,
+    tc_versions: dict,
+    svg2png_bin: Path,
+) -> None:
+    total_pages = sum(p for _, _, p in DOC_META)
+    rust_v = short_ver(tc_versions.get("rustc", ""), "1.100")
+    blood_v = short_ver(tc_versions.get("blood", ""), "0.0.19")
+
+    if o3_data and edge4 and "summary" in edge4:
+        series_4 = [
+            ("Rust -O3 (speed)", "Rust -O3"),
+            ("Rust -Oz (size)", "Rust -Oz"),
+            ("Blood WASM", "Blood"),
+            ("MoonBit WasmGC", "MoonBit"),
+        ]
+        keys_4 = ["rust-o3", "rust-oz", "blood", "mbt-wasm-gc"]
+        names_4 = ["Rust -O3", "Rust -Oz", "Blood", "MoonBit"]
+        engs = o3_data["engines"]
+
+        cold_groups = []
+        warm_groups = []
+        for doc_id, short_lbl, pages in DOC_META:
+            c_vals = [float(engs[k]["docs"][doc_id]["cold_compile_ms"]) for k in keys_4]
+            w_vals = [float(engs[k]["docs"][doc_id]["warm_compile_ms"]) for k in keys_4]
+            cold_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": c_vals})
+            warm_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": w_vals})
+
+        W1, H1 = 1520, 640
+        s1 = svg_header(W1, H1)
+        s1.append(
+            f'<text x="32" y="42" font-family="{FONT}" font-size="24" font-weight="800" fill="#0F172A">Typst PDF on Cloudflare Workers: Rust (-O3 &amp; -Oz) vs. Blood vs. MoonBit</text>'
+        )
+        s1.append(
+            f'<text x="32" y="65" font-family="{FONT}" font-size="13.5" font-weight="500" fill="#475569">PDF compilation across {len(DOC_META)} multi-page docs ({total_pages} pages, Typst 0.15.1 · Rust {rust_v} · Blood {blood_v} · MoonBit WasmGC) · Lower is faster</text>'
+        )
+        draw_legend(s1, 32, 95, series_4)
+
+        cold_max, cold_ticks = nice_axis([v for g in cold_groups for v in g["vals"]])
+        c_gc = sum(g["vals"][3] for g in cold_groups)
+        c_r3 = sum(g["vals"][0] for g in cold_groups)
+        grouped_bar_panel(
+            s1, 32, 114, 472, 498,
+            "Local workerd: Cold Compile",
+            "1st request after init (V8 Liftoff JIT)",
+            cold_groups, series_4, cold_max, "ms", cold_ticks,
+            note=f"4-doc sum: MoonBit {int(round(c_gc))}ms · Rust -O3 {int(round(c_r3))}ms (MoonBit wins 01 & 03).",
+            left_label_w=114, right_margin=64,
+            bar_gaps=[2.5, 6.5, 5.5],
+        )
+
+        warm_max, warm_ticks = nice_axis([v for g in warm_groups for v in g["vals"]])
+        w_r3 = sum(g["vals"][0] for g in warm_groups)
+        w_gc = sum(g["vals"][3] for g in warm_groups)
+        w_rz = sum(g["vals"][1] for g in warm_groups)
+        grouped_bar_panel(
+            s1, 524, 114, 472, 498,
+            "Local workerd: Warm Compile",
+            "Steady-state median (V8 TurboFan JIT)",
+            warm_groups, series_4, warm_max, "ms", warm_ticks,
+            note=f"4-doc sum: Rust -O3 {int(round(w_r3))}ms ({w_rz/w_r3:.2f}x vs -Oz) · MoonBit {int(round(w_gc))}ms.",
+            left_label_w=114, right_margin=64,
+            bar_gaps=[2.5, 6.5, 5.5],
+        )
+
+        es = edge4["summary"]
+        colos = sorted({c for k in keys_4 for c in es.get(k, {}).get("colos", [])})
+        colo_tag = "/".join(colos) if colos else "Edge"
+        tot_ok = sum(es[k]["pdfMeasuredOk"] for k in keys_4)
+        tot_all = sum(es[k]["pdfMeasuredTotal"] for k in keys_4)
+        ok_pct = int(round((tot_ok / tot_all) * 100)) if tot_all else 0
+
+        edge_groups = []
+        gap_ranges = {}
+        for k in keys_4:
+            gaps = []
+            for doc_id, _, _ in DOC_META:
+                g_obj = es[k]["docs"][doc_id]["pdf"].get("gcGapMs")
+                if g_obj and g_obj.get("p50") is not None:
+                    gaps.append(g_obj["p50"])
+            gap_ranges[k] = (int(round(min(gaps))), int(round(max(gaps)))) if gaps else (0, 0)
+
+        for doc_id, short_lbl, pages in DOC_META:
+            vals = []
+            for k in keys_4:
+                cpu_obj = es[k]["docs"][doc_id]["pdf"].get("serverCpuMs")
+                vals.append(cpu_obj["p50"] if cpu_obj and cpu_obj.get("p50") is not None else None)
+            edge_groups.append({"label": (short_lbl, f"{pages} pages"), "vals": vals})
+
+        edge_max, edge_ticks = nice_axis([v for g in edge_groups for v in g["vals"]])
+        e_r3 = sum(g["vals"][0] for g in edge_groups if g["vals"][0])
+        e_gc = sum(g["vals"][3] for g in edge_groups if g["vals"][3])
+        grouped_bar_panel(
+            s1, 1016, 114, 472, 498,
+            f"Live Cloudflare Edge ({colo_tag})",
+            f"Same-minute interleaved CPU p50 ({ok_pct}% ok · 4/4 SVG parity)",
+            edge_groups, series_4, edge_max, "ms", edge_ticks,
+            note=f"4-doc CPU: Rust -O3 {int(round(e_r3))}ms · MoonBit {int(round(e_gc))}ms (wins 02 & 03) · Blood wins 04.",
+            note2=f"Wall gap: Rust -O3 {gap_ranges['rust-o3'][0]}–{gap_ranges['rust-o3'][1]}ms · Blood {gap_ranges['blood'][0]}–{gap_ranges['blood'][1]}ms · MoonBit {gap_ranges['mbt-wasm-gc'][0]}–{gap_ranges['mbt-wasm-gc'][1]}ms.",
+            left_label_w=114, right_margin=66,
+            bar_gaps=[2.5, 6.5, 5.5],
+        )
+
+        s1.append("</svg>")
+        validate_and_render(
+            s1,
+            CHARTS_DIR / "typst_3way_latency.svg",
+            CHARTS_DIR / "typst_3way_latency.png",
+            W1, H1, svg2png_bin,
+        )
+        return
+
     series_3 = [("Rust", "Rust"), ("Blood", "Blood"), ("MoonBit", "MoonBit")]
     eng_keys = ["rust", "blood", "mbt-wasm-gc"]
     eng_names = ["Rust", "Blood", "MoonBit"]
-    total_pages = sum(p for _, _, p in DOC_META)
-
-    rust_v = short_ver(tc_versions.get("rustc", ""), "1.100")
-    blood_v = short_ver(tc_versions.get("blood", ""), "0.0.19")
 
     uncon = wd["unconstrained"]
     cold_groups = []
@@ -1845,6 +1955,8 @@ def main() -> None:
     wd = load_json(RESULTS_DIR / "workerd-whole-memory-3way.json")
     mem_bd = load_optional_json(RESULTS_DIR / "workerd-memory-breakdown-3way.json")
     edge = load_optional_json(RESULTS_DIR / "edge-3way-same-minute.json")
+    edge4 = load_optional_json(RESULTS_DIR / "edge-4way-same-minute.json")
+    o3_data = load_optional_json(RESULTS_DIR / "workerd-rust-o3-vs-all-wasm.json")
     nat = load_json(RESULTS_DIR / "native-bench-3way.json")
     wasm_builds, native_builds, tc_versions = resolve_build_data()
 
@@ -1853,7 +1965,7 @@ def main() -> None:
         tc_versions.setdefault(k, v)
 
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
-    generate_chart_1_latency(wd, edge, tc_versions, svg2png_bin)
+    generate_chart_1_latency(wd, edge, o3_data, edge4, tc_versions, svg2png_bin)
     generate_chart_2_footprint(
         wd,
         mem_bd,

@@ -1,158 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="610" viewBox="0 0 1520 610">
-<rect width="1520" height="610" fill="#FFFFFF" rx="16"/>
-<text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="24" font-weight="800" fill="#0F172A">Typst PDF on Cloudflare Workers: Rust vs. Blood vs. MoonBit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 1520 640">
+<rect width="1520" height="640" fill="#FFFFFF" rx="16"/>
+<text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="24" font-weight="800" fill="#0F172A">Typst PDF on Cloudflare Workers: Rust (-O3 &amp; -Oz) vs. Blood vs. MoonBit</text>
 <text x="32" y="65" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="500" fill="#475569">PDF compilation across 4 multi-page docs (83 pages, Typst 0.15.1 · Rust 1.100.1 · Blood 0.0.19 · MoonBit WasmGC) · Lower is faster</text>
-<rect x="32.0" y="84" width="13" height="13" rx="3.5" fill="#EA580C"/>
-<text x="51.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust</text>
-<rect x="109.2" y="84" width="13" height="13" rx="3.5" fill="#DC2626"/>
-<text x="128.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Blood</text>
-<rect x="194.2" y="84" width="13" height="13" rx="3.5" fill="#7C3AED"/>
-<text x="213.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit</text>
-<rect x="32" y="114" width="472" height="468" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="32.0" y="84" width="13" height="13" rx="3.5" fill="#C2410C"/>
+<text x="51.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust -O3 (speed)</text>
+<rect x="202.8" y="84" width="13" height="13" rx="3.5" fill="#FB923C"/>
+<text x="221.8" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust -Oz (size)</text>
+<rect x="365.8" y="84" width="13" height="13" rx="3.5" fill="#DC2626"/>
+<text x="384.8" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Blood WASM</text>
+<rect x="489.8" y="84" width="13" height="13" rx="3.5" fill="#7C3AED"/>
+<text x="508.8" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit WasmGC</text>
+<rect x="32" y="114" width="472" height="498" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
 <text x="52" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Local workerd: Cold Compile</text>
 <text x="52" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">1st request after init (V8 Liftoff JIT)</text>
-<line x1="150.0" y1="182" x2="150.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="150.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
-<line x1="222.5" y1="182" x2="222.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="222.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">250ms</text>
-<line x1="295.0" y1="182" x2="295.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="295.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">500ms</text>
-<line x1="367.5" y1="182" x2="367.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="367.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">750ms</text>
-<line x1="440.0" y1="182" x2="440.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="440.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1000ms</text>
-<text x="138" y="223.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
-<text x="138" y="239.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="150" y="194.0" width="137.2" height="18.2" rx="4" fill="#EA580C"/>
-<text x="294.2" y="207.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">473ms</text>
-<rect x="150" y="217.2" width="150.2" height="18.2" rx="4" fill="#DC2626"/>
-<text x="307.2" y="230.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">518ms</text>
-<rect x="150" y="240.3" width="91.9" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="248.9" y="253.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">317ms</text>
-<line x1="48" y1="270.5" x2="488" y2="270.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="138" y="311.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
-<text x="138" y="327.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="150" y="282.5" width="106.7" height="18.2" rx="4" fill="#EA580C"/>
-<text x="263.7" y="295.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">368ms</text>
-<rect x="150" y="305.7" width="187.1" height="18.2" rx="4" fill="#DC2626"/>
-<text x="344.1" y="318.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">645ms</text>
-<rect x="150" y="328.8" width="91.9" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="248.9" y="341.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">317ms</text>
-<line x1="48" y1="359.0" x2="488" y2="359.0" stroke="#E2E8F0" stroke-width="1"/>
-<text x="138" y="400.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
-<text x="138" y="416.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
-<rect x="150" y="371.0" width="195.8" height="18.2" rx="4" fill="#EA580C"/>
-<text x="352.8" y="384.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">675ms</text>
-<rect x="150" y="394.2" width="267.1" height="18.2" rx="4" fill="#DC2626"/>
-<text x="424.1" y="407.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">921ms</text>
-<rect x="150" y="417.3" width="124.7" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="281.7" y="430.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">430ms</text>
-<line x1="48" y1="447.5" x2="488" y2="447.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="138" y="488.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
-<text x="138" y="504.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
-<rect x="150" y="459.5" width="188.2" height="18.2" rx="4" fill="#EA580C"/>
-<text x="345.2" y="472.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">649ms</text>
-<rect x="150" y="482.7" width="225.0" height="18.2" rx="4" fill="#DC2626"/>
-<text x="382.0" y="495.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">776ms</text>
-<rect x="150" y="505.8" width="149.6" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="306.6" y="518.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">516ms</text>
-<text x="52" y="571" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">MoonBit wins 4/4 cold (1.16x–1.57x faster than Rust).</text>
-<rect x="524" y="114" width="472" height="468" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="146.0" y1="182" x2="146.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="146.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
+<line x1="219.5" y1="182" x2="219.5" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="219.5" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">250ms</text>
+<line x1="293.0" y1="182" x2="293.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="293.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">500ms</text>
+<line x1="366.5" y1="182" x2="366.5" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="366.5" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">750ms</text>
+<line x1="440.0" y1="182" x2="440.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="440.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1000ms</text>
+<text x="134" y="227.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
+<text x="134" y="243.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="146" y="194.0" width="110.2" height="14.4" rx="4" fill="#C2410C"/>
+<text x="263.2" y="204.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">375ms</text>
+<rect x="146" y="210.9" width="136.4" height="14.4" rx="4" fill="#FB923C"/>
+<text x="289.4" y="221.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">464ms</text>
+<rect x="146" y="231.8" width="152.6" height="14.4" rx="4" fill="#DC2626"/>
+<text x="305.6" y="242.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">519ms</text>
+<rect x="146" y="251.6" width="91.7" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="244.7" y="262.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">312ms</text>
+<line x1="48" y1="278.0" x2="488" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="134" y="323.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
+<text x="134" y="339.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="146" y="290.0" width="94.7" height="14.4" rx="4" fill="#C2410C"/>
+<text x="247.7" y="300.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">322ms</text>
+<rect x="146" y="306.9" width="106.7" height="14.4" rx="4" fill="#FB923C"/>
+<text x="259.7" y="317.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">363ms</text>
+<rect x="146" y="327.8" width="189.3" height="14.4" rx="4" fill="#DC2626"/>
+<text x="342.3" y="338.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">644ms</text>
+<rect x="146" y="347.6" width="97.0" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="250.0" y="358.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">330ms</text>
+<line x1="48" y1="374.0" x2="488" y2="374.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="134" y="419.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
+<text x="134" y="435.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
+<rect x="146" y="386.0" width="140.8" height="14.4" rx="4" fill="#C2410C"/>
+<text x="293.8" y="396.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">479ms</text>
+<rect x="146" y="402.9" width="195.5" height="14.4" rx="4" fill="#FB923C"/>
+<text x="348.5" y="413.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">665ms</text>
+<rect x="146" y="423.8" width="268.7" height="14.4" rx="4" fill="#DC2626"/>
+<text x="421.7" y="434.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">914ms</text>
+<rect x="146" y="443.6" width="126.1" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="279.1" y="454.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">429ms</text>
+<line x1="48" y1="470.0" x2="488" y2="470.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="134" y="515.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
+<text x="134" y="531.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
+<rect x="146" y="482.0" width="144.4" height="14.4" rx="4" fill="#C2410C"/>
+<text x="297.4" y="492.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">491ms</text>
+<rect x="146" y="498.9" width="188.5" height="14.4" rx="4" fill="#FB923C"/>
+<text x="341.5" y="509.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">641ms</text>
+<rect x="146" y="519.8" width="226.4" height="14.4" rx="4" fill="#DC2626"/>
+<text x="379.4" y="530.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">770ms</text>
+<rect x="146" y="539.6" width="151.1" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="304.1" y="550.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">514ms</text>
+<text x="52" y="601" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">4-doc sum: MoonBit 1585ms · Rust -O3 1667ms (MoonBit wins 01 &amp; 03).</text>
+<rect x="524" y="114" width="472" height="498" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
 <text x="544" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Local workerd: Warm Compile</text>
-<text x="544" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Steady-state p50 (V8 TurboFan JIT)</text>
-<line x1="642.0" y1="182" x2="642.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="642.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
-<line x1="714.5" y1="182" x2="714.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="714.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">175ms</text>
-<line x1="787.0" y1="182" x2="787.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="787.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">350ms</text>
-<line x1="859.5" y1="182" x2="859.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="859.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">525ms</text>
-<line x1="932.0" y1="182" x2="932.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="932.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">700ms</text>
-<text x="630" y="223.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
-<text x="630" y="239.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="642" y="194.0" width="99.2" height="18.2" rx="4" fill="#EA580C"/>
-<text x="748.2" y="207.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">240ms</text>
-<rect x="642" y="217.2" width="108.3" height="18.2" rx="4" fill="#DC2626"/>
-<text x="757.3" y="230.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">262ms</text>
-<rect x="642" y="240.3" width="67.3" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="716.3" y="253.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">162ms</text>
-<line x1="540" y1="270.5" x2="980" y2="270.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="630" y="311.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
-<text x="630" y="327.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="642" y="282.5" width="91.1" height="18.2" rx="4" fill="#EA580C"/>
-<text x="740.1" y="295.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">220ms</text>
-<rect x="642" y="305.7" width="145.4" height="18.2" rx="4" fill="#DC2626"/>
-<text x="794.4" y="318.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">351ms</text>
-<rect x="642" y="328.8" width="67.7" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="716.7" y="341.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">164ms</text>
-<line x1="540" y1="359.0" x2="980" y2="359.0" stroke="#E2E8F0" stroke-width="1"/>
-<text x="630" y="400.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
-<text x="630" y="416.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
-<rect x="642" y="371.0" width="180.2" height="18.2" rx="4" fill="#EA580C"/>
-<text x="829.2" y="384.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">435ms</text>
-<rect x="642" y="394.2" width="245.5" height="18.2" rx="4" fill="#DC2626"/>
-<text x="894.5" y="407.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">592ms</text>
-<rect x="642" y="417.3" width="109.6" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="758.6" y="430.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">264ms</text>
-<line x1="540" y1="447.5" x2="980" y2="447.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="630" y="488.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
-<text x="630" y="504.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
-<rect x="642" y="459.5" width="218.7" height="18.2" rx="4" fill="#EA580C"/>
-<text x="867.7" y="472.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">528ms</text>
-<rect x="642" y="482.7" width="185.0" height="18.2" rx="4" fill="#DC2626"/>
-<text x="834.0" y="495.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">446ms</text>
-<rect x="642" y="505.8" width="159.1" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="808.1" y="518.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">384ms</text>
-<text x="544" y="571" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">MoonBit wins 4/4 warm (1.35x–1.64x faster than Rust).</text>
-<rect x="1016" y="114" width="472" height="468" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="544" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Steady-state median (V8 TurboFan JIT)</text>
+<line x1="638.0" y1="182" x2="638.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="638.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
+<line x1="711.5" y1="182" x2="711.5" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="711.5" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">175ms</text>
+<line x1="785.0" y1="182" x2="785.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="785.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">350ms</text>
+<line x1="858.5" y1="182" x2="858.5" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="858.5" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">525ms</text>
+<line x1="932.0" y1="182" x2="932.0" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="932.0" y="582" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">700ms</text>
+<text x="626" y="227.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
+<text x="626" y="243.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="638" y="194.0" width="61.3" height="14.4" rx="4" fill="#C2410C"/>
+<text x="706.3" y="204.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">146ms</text>
+<rect x="638" y="210.9" width="98.3" height="14.4" rx="4" fill="#FB923C"/>
+<text x="743.3" y="221.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">234ms</text>
+<rect x="638" y="231.8" width="103.7" height="14.4" rx="4" fill="#DC2626"/>
+<text x="748.7" y="242.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">247ms</text>
+<rect x="638" y="251.6" width="67.6" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="712.6" y="262.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">161ms</text>
+<line x1="540" y1="278.0" x2="980" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="626" y="323.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
+<text x="626" y="339.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="638" y="290.0" width="55.9" height="14.4" rx="4" fill="#C2410C"/>
+<text x="700.9" y="300.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">133ms</text>
+<rect x="638" y="306.9" width="89.9" height="14.4" rx="4" fill="#FB923C"/>
+<text x="734.9" y="317.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">214ms</text>
+<rect x="638" y="327.8" width="149.1" height="14.4" rx="4" fill="#DC2626"/>
+<text x="794.1" y="338.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">355ms</text>
+<rect x="638" y="347.6" width="66.4" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="711.4" y="358.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">158ms</text>
+<line x1="540" y1="374.0" x2="980" y2="374.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="626" y="419.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
+<text x="626" y="435.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
+<rect x="638" y="386.0" width="100.8" height="14.4" rx="4" fill="#C2410C"/>
+<text x="745.8" y="396.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">240ms</text>
+<rect x="638" y="402.9" width="178.9" height="14.4" rx="4" fill="#FB923C"/>
+<text x="823.9" y="413.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">426ms</text>
+<rect x="638" y="423.8" width="249.5" height="14.4" rx="4" fill="#DC2626"/>
+<text x="894.5" y="434.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">594ms</text>
+<rect x="638" y="443.6" width="108.8" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="753.8" y="454.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">259ms</text>
+<line x1="540" y1="470.0" x2="980" y2="470.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="626" y="515.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
+<text x="626" y="531.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
+<rect x="638" y="482.0" width="145.7" height="14.4" rx="4" fill="#C2410C"/>
+<text x="790.7" y="492.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">347ms</text>
+<rect x="638" y="498.9" width="217.6" height="14.4" rx="4" fill="#FB923C"/>
+<text x="862.6" y="509.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">518ms</text>
+<rect x="638" y="519.8" width="185.2" height="14.4" rx="4" fill="#DC2626"/>
+<text x="830.2" y="530.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">441ms</text>
+<rect x="638" y="539.6" width="159.2" height="14.4" rx="4" fill="#7C3AED"/>
+<text x="804.2" y="550.0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">379ms</text>
+<text x="544" y="601" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">4-doc sum: Rust -O3 866ms (1.61x vs -Oz) · MoonBit 957ms.</text>
+<rect x="1016" y="114" width="472" height="498" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
 <text x="1036" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Live Cloudflare Edge (YVR)</text>
-<text x="1036" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Same-minute interleaved CPU p50 (100% ok)</text>
-<line x1="1134.0" y1="182" x2="1134.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1134.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
-<line x1="1205.5" y1="182" x2="1205.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1205.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">750ms</text>
-<line x1="1277.0" y1="182" x2="1277.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1277.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1500ms</text>
-<line x1="1348.5" y1="182" x2="1348.5" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1348.5" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">2250ms</text>
-<line x1="1420.0" y1="182" x2="1420.0" y2="536" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1420.0" y="552" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">3000ms</text>
-<text x="1122" y="223.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
-<text x="1122" y="239.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="1134" y="194.0" width="75.3" height="18.2" rx="4" fill="#EA580C"/>
-<text x="1216.3" y="207.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">790ms</text>
-<rect x="1134" y="217.2" width="60.4" height="18.2" rx="4" fill="#DC2626"/>
-<text x="1201.4" y="230.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">634ms</text>
-<rect x="1134" y="240.3" width="80.8" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="1221.8" y="253.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">848ms</text>
-<line x1="1032" y1="270.5" x2="1472" y2="270.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="1122" y="311.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
-<text x="1122" y="327.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
-<rect x="1134" y="282.5" width="142.3" height="18.2" rx="4" fill="#EA580C"/>
-<text x="1283.3" y="295.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1493ms</text>
-<rect x="1134" y="305.7" width="90.9" height="18.2" rx="4" fill="#DC2626"/>
-<text x="1231.9" y="318.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">954ms</text>
-<rect x="1134" y="328.8" width="57.5" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="1198.5" y="341.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">603ms</text>
-<line x1="1032" y1="359.0" x2="1472" y2="359.0" stroke="#E2E8F0" stroke-width="1"/>
-<text x="1122" y="400.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
-<text x="1122" y="416.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
-<rect x="1134" y="371.0" width="220.4" height="18.2" rx="4" fill="#EA580C"/>
-<text x="1361.4" y="384.1" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2312ms</text>
-<rect x="1134" y="394.2" width="169.2" height="18.2" rx="4" fill="#DC2626"/>
-<text x="1310.2" y="407.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1775ms</text>
-<rect x="1134" y="417.3" width="84.2" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="1225.2" y="430.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">883ms</text>
-<line x1="1032" y1="447.5" x2="1472" y2="447.5" stroke="#E2E8F0" stroke-width="1"/>
-<text x="1122" y="488.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
-<text x="1122" y="504.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
-<rect x="1134" y="459.5" width="246.1" height="18.2" rx="4" fill="#EA580C"/>
-<text x="1387.1" y="472.6" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2581ms</text>
-<rect x="1134" y="482.7" width="217.3" height="18.2" rx="4" fill="#DC2626"/>
-<text x="1358.3" y="495.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">2279ms</text>
-<rect x="1134" y="505.8" width="261.3" height="18.2" rx="4" fill="#7C3AED"/>
-<text x="1402.3" y="518.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2741ms</text>
-<text x="1036" y="571" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Wall gap: Rust 3–121ms · Blood 2–72ms · MoonBit 135–713ms.</text>
+<text x="1036" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Same-minute interleaved CPU p50 (100% ok · 4/4 SVG parity)</text>
+<line x1="1130.0" y1="182" x2="1130.0" y2="552" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1130.0" y="568" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
+<line x1="1203.0" y1="182" x2="1203.0" y2="552" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1203.0" y="568" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">750ms</text>
+<line x1="1276.0" y1="182" x2="1276.0" y2="552" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1276.0" y="568" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1500ms</text>
+<line x1="1349.0" y1="182" x2="1349.0" y2="552" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1349.0" y="568" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">2250ms</text>
+<line x1="1422.0" y1="182" x2="1422.0" y2="552" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1422.0" y="568" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">3000ms</text>
+<text x="1118" y="225.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
+<text x="1118" y="241.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="1130" y="194.0" width="49.7" height="13.5" rx="4" fill="#C2410C"/>
+<text x="1186.7" y="203.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">511ms</text>
+<rect x="1130" y="210.0" width="76.2" height="13.5" rx="4" fill="#FB923C"/>
+<text x="1213.2" y="219.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">783ms</text>
+<rect x="1130" y="230.0" width="62.0" height="13.5" rx="4" fill="#DC2626"/>
+<text x="1199.0" y="239.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">637ms</text>
+<rect x="1130" y="249.0" width="53.3" height="13.5" rx="4" fill="#7C3AED"/>
+<text x="1190.3" y="258.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">548ms</text>
+<line x1="1032" y1="274.5" x2="1472" y2="274.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1118" y="317.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">02 Academic</text>
+<text x="1118" y="333.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11 pages</text>
+<rect x="1130" y="286.5" width="72.3" height="13.5" rx="4" fill="#C2410C"/>
+<text x="1209.3" y="296.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">743ms</text>
+<rect x="1130" y="302.5" width="67.3" height="13.5" rx="4" fill="#FB923C"/>
+<text x="1204.3" y="312.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">691ms</text>
+<rect x="1130" y="322.5" width="160.7" height="13.5" rx="4" fill="#DC2626"/>
+<text x="1297.7" y="332.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1651ms</text>
+<rect x="1130" y="341.5" width="59.3" height="13.5" rx="4" fill="#7C3AED"/>
+<text x="1196.3" y="351.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">609ms</text>
+<line x1="1032" y1="367.0" x2="1472" y2="367.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1118" y="410.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">03 Anthology</text>
+<text x="1118" y="426.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">41 pages</text>
+<rect x="1130" y="379.0" width="102.7" height="13.5" rx="4" fill="#C2410C"/>
+<text x="1239.7" y="388.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1055ms</text>
+<rect x="1130" y="395.0" width="235.5" height="13.5" rx="4" fill="#FB923C"/>
+<text x="1372.5" y="404.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2420ms</text>
+<rect x="1130" y="415.0" width="172.4" height="13.5" rx="4" fill="#DC2626"/>
+<text x="1309.4" y="424.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1771ms</text>
+<rect x="1130" y="434.0" width="80.9" height="13.5" rx="4" fill="#7C3AED"/>
+<text x="1217.9" y="443.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">831ms</text>
+<line x1="1032" y1="459.5" x2="1472" y2="459.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1118" y="502.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">04 Stress</text>
+<text x="1118" y="518.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">20 pages</text>
+<rect x="1130" y="471.5" width="155.3" height="13.5" rx="4" fill="#C2410C"/>
+<text x="1292.3" y="481.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1596ms</text>
+<rect x="1130" y="487.5" width="225.7" height="13.5" rx="4" fill="#FB923C"/>
+<text x="1362.7" y="497.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2319ms</text>
+<rect x="1130" y="507.5" width="135.6" height="13.5" rx="4" fill="#DC2626"/>
+<text x="1272.6" y="517.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">1393ms</text>
+<rect x="1130" y="526.5" width="217.8" height="13.5" rx="4" fill="#7C3AED"/>
+<text x="1354.8" y="536.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">2238ms</text>
+<text x="1036" y="587" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#475569" font-weight="600">4-doc CPU: Rust -O3 3905ms · MoonBit 4226ms (wins 02 &amp; 03) · Blood wins 04.</text>
+<text x="1036" y="602" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Wall gap: Rust -O3 3–114ms · Blood 3–39ms · MoonBit 121–489ms.</text>
 </svg>

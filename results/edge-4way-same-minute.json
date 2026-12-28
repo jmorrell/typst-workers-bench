@@ -1,0 +1,4209 @@
+{
+  "timestamp": "2026-12-28T06:53:29.472Z",
+  "startTimeIso": "2026-12-28T06:50:58.741Z",
+  "endTimeIso": "2026-12-28T06:53:33.620Z",
+  "sweepDurationS": 129.88,
+  "protocol": "Interleaved round-robin across rust-o3, rust-oz, blood, mbt-wasm-gc per doc: 1 warmup + 3 measured PDF runs + 1 SVG parity check; joined via cfRay to logs.workersLogs",
+  "totalRequests": 80,
+  "matchedCfLogs": 80,
+  "summary": {
+    "rust-o3": {
+      "serviceName": "typst-bench-rust-o3",
+      "url": "https://typst-bench-rust-o3.jeremymorrell.workers.dev",
+      "colos": [
+        "YVR"
+      ],
+      "versions": [
+        "6c9123d4-b1cd-49cb-9d62-9508a57958a0"
+      ],
+      "pdfMeasuredOk": 12,
+      "pdfMeasuredTotal": 12,
+      "allOk": 20,
+      "allTotal": 20,
+      "svgParity": "4/4",
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 472,
+              "p50": 511,
+              "mean": 550.67,
+              "p95": 669,
+              "max": 669,
+              "samples": [
+                669,
+                511,
+                472
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 475,
+              "p50": 514,
+              "mean": 555.33,
+              "p95": 677,
+              "max": 677,
+              "samples": [
+                677,
+                514,
+                475
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 3,
+              "mean": 4.67,
+              "p95": 8,
+              "max": 8,
+              "samples": [
+                8,
+                3,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 589.37,
+              "p50": 628.46,
+              "mean": 690.59,
+              "p95": 853.95,
+              "max": 853.95,
+              "samples": [
+                853.95,
+                628.46,
+                589.37
+              ]
+            },
+            "wasmMemAfterMaxMB": 139.5,
+            "outBytes": 526999,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 569,
+              "p50": 569,
+              "mean": 569,
+              "p95": 569,
+              "max": 569,
+              "samples": [
+                569
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 581,
+              "p50": 581,
+              "mean": 581,
+              "p95": 581,
+              "max": 581,
+              "samples": [
+                581
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 12,
+              "p50": 12,
+              "mean": 12,
+              "p95": 12,
+              "max": 12,
+              "samples": [
+                12
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 683.71,
+              "p50": 683.71,
+              "mean": 683.71,
+              "p95": 683.71,
+              "max": 683.71,
+              "samples": [
+                683.71
+              ]
+            },
+            "wasmMemAfterMaxMB": 139.5,
+            "outBytes": 5490268,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 709,
+              "p50": 743,
+              "mean": 742,
+              "p95": 774,
+              "max": 774,
+              "samples": [
+                774,
+                709,
+                743
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 713,
+              "p50": 746,
+              "mean": 745.67,
+              "p95": 778,
+              "max": 778,
+              "samples": [
+                778,
+                713,
+                746
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 4,
+              "mean": 3.67,
+              "p95": 4,
+              "max": 4,
+              "samples": [
+                4,
+                4,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 863.97,
+              "p50": 876.83,
+              "mean": 957.92,
+              "p95": 1132.96,
+              "max": 1132.96,
+              "samples": [
+                876.83,
+                863.97,
+                1132.96
+              ]
+            },
+            "wasmMemAfterMaxMB": 132.69,
+            "outBytes": 630346,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 861,
+              "p50": 861,
+              "mean": 861,
+              "p95": 861,
+              "max": 861,
+              "samples": [
+                861
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 874,
+              "p50": 874,
+              "mean": 874,
+              "p95": 874,
+              "max": 874,
+              "samples": [
+                874
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 13,
+              "p50": 13,
+              "mean": 13,
+              "p95": 13,
+              "max": 13,
+              "samples": [
+                13
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 987.65,
+              "p50": 987.65,
+              "mean": 987.65,
+              "p95": 987.65,
+              "max": 987.65,
+              "samples": [
+                987.65
+              ]
+            },
+            "wasmMemAfterMaxMB": 140.75,
+            "outBytes": 6438828,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 835,
+              "p50": 1055,
+              "mean": 1010.33,
+              "p95": 1141,
+              "max": 1141,
+              "samples": [
+                1055,
+                1141,
+                835
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 838,
+              "p50": 1066,
+              "mean": 1021,
+              "p95": 1159,
+              "max": 1159,
+              "samples": [
+                1066,
+                1159,
+                838
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 11,
+              "mean": 10.67,
+              "p95": 18,
+              "max": 18,
+              "samples": [
+                11,
+                18,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 986.75,
+              "p50": 1181.3,
+              "mean": 1159.12,
+              "p95": 1309.32,
+              "max": 1309.32,
+              "samples": [
+                1181.3,
+                1309.32,
+                986.75
+              ]
+            },
+            "wasmMemAfterMaxMB": 140.75,
+            "outBytes": 871254,
+            "pages": 41,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1013,
+              "p50": 1013,
+              "mean": 1013,
+              "p95": 1013,
+              "max": 1013,
+              "samples": [
+                1013
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1040,
+              "p50": 1040,
+              "mean": 1040,
+              "p95": 1040,
+              "max": 1040,
+              "samples": [
+                1040
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 27,
+              "p50": 27,
+              "mean": 27,
+              "p95": 27,
+              "max": 27,
+              "samples": [
+                27
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1143.15,
+              "p50": 1143.15,
+              "mean": 1143.15,
+              "p95": 1143.15,
+              "max": 1143.15,
+              "samples": [
+                1143.15
+              ]
+            },
+            "wasmMemAfterMaxMB": 155.56,
+            "outBytes": 13296664,
+            "pages": 41,
+            "svgParity": true
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 1553,
+              "p50": 1596,
+              "mean": 1641.67,
+              "p95": 1776,
+              "max": 1776,
+              "samples": [
+                1776,
+                1553,
+                1596
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 1662,
+              "p50": 1710,
+              "mean": 1758,
+              "p95": 1902,
+              "max": 1902,
+              "samples": [
+                1902,
+                1662,
+                1710
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 109,
+              "p50": 114,
+              "mean": 116.33,
+              "p95": 126,
+              "max": 126,
+              "samples": [
+                126,
+                109,
+                114
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 2048.34,
+              "p50": 2152,
+              "mean": 2183.88,
+              "p95": 2351.3,
+              "max": 2351.3,
+              "samples": [
+                2351.3,
+                2048.34,
+                2152
+              ]
+            },
+            "wasmMemAfterMaxMB": 157.25,
+            "outBytes": 1127585,
+            "pages": 20,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1698,
+              "p50": 1698,
+              "mean": 1698,
+              "p95": 1698,
+              "max": 1698,
+              "samples": [
+                1698
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1835,
+              "p50": 1835,
+              "mean": 1835,
+              "p95": 1835,
+              "max": 1835,
+              "samples": [
+                1835
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 137,
+              "p50": 137,
+              "mean": 137,
+              "p95": 137,
+              "max": 137,
+              "samples": [
+                137
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 2150.13,
+              "p50": 2150.13,
+              "mean": 2150.13,
+              "p95": 2150.13,
+              "max": 2150.13,
+              "samples": [
+                2150.13
+              ]
+            },
+            "wasmMemAfterMaxMB": 164.81,
+            "outBytes": 7374836,
+            "pages": 20,
+            "svgParity": true
+          }
+        }
+      }
+    },
+    "rust-oz": {
+      "serviceName": "typst-bench-rust",
+      "url": "https://typst-bench-rust.jeremymorrell.workers.dev",
+      "colos": [
+        "YVR"
+      ],
+      "versions": [
+        "c7f31db7-fa05-42ad-981c-8962d413370f"
+      ],
+      "pdfMeasuredOk": 12,
+      "pdfMeasuredTotal": 12,
+      "allOk": 20,
+      "allTotal": 20,
+      "svgParity": "4/4",
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 753,
+              "p50": 783,
+              "mean": 774.33,
+              "p95": 787,
+              "max": 787,
+              "samples": [
+                783,
+                787,
+                753
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 756,
+              "p50": 786,
+              "mean": 777.33,
+              "p95": 790,
+              "max": 790,
+              "samples": [
+                786,
+                790,
+                756
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 3,
+              "mean": 3,
+              "p95": 3,
+              "max": 3,
+              "samples": [
+                3,
+                3,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 948.11,
+              "p50": 1011.2,
+              "mean": 992.54,
+              "p95": 1018.31,
+              "max": 1018.31,
+              "samples": [
+                948.11,
+                1011.2,
+                1018.31
+              ]
+            },
+            "wasmMemAfterMaxMB": 148.75,
+            "outBytes": 526999,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 940,
+              "p50": 940,
+              "mean": 940,
+              "p95": 940,
+              "max": 940,
+              "samples": [
+                940
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 953,
+              "p50": 953,
+              "mean": 953,
+              "p95": 953,
+              "max": 953,
+              "samples": [
+                953
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 13,
+              "p50": 13,
+              "mean": 13,
+              "p95": 13,
+              "max": 13,
+              "samples": [
+                13
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1169.72,
+              "p50": 1169.72,
+              "mean": 1169.72,
+              "p95": 1169.72,
+              "max": 1169.72,
+              "samples": [
+                1169.72
+              ]
+            },
+            "wasmMemAfterMaxMB": 148.75,
+            "outBytes": 5490268,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 687,
+              "p50": 691,
+              "mean": 717,
+              "p95": 773,
+              "max": 773,
+              "samples": [
+                773,
+                691,
+                687
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 690,
+              "p50": 694,
+              "mean": 720.33,
+              "p95": 777,
+              "max": 777,
+              "samples": [
+                777,
+                694,
+                690
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 3,
+              "mean": 3.33,
+              "p95": 4,
+              "max": 4,
+              "samples": [
+                4,
+                3,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 749.4,
+              "p50": 780.66,
+              "mean": 813.63,
+              "p95": 910.82,
+              "max": 910.82,
+              "samples": [
+                910.82,
+                780.66,
+                749.4
+              ]
+            },
+            "wasmMemAfterMaxMB": 148.75,
+            "outBytes": 630346,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 896,
+              "p50": 896,
+              "mean": 896,
+              "p95": 896,
+              "max": 896,
+              "samples": [
+                896
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 911,
+              "p50": 911,
+              "mean": 911,
+              "p95": 911,
+              "max": 911,
+              "samples": [
+                911
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 15,
+              "p50": 15,
+              "mean": 15,
+              "p95": 15,
+              "max": 15,
+              "samples": [
+                15
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1192.08,
+              "p50": 1192.08,
+              "mean": 1192.08,
+              "p95": 1192.08,
+              "max": 1192.08,
+              "samples": [
+                1192.08
+              ]
+            },
+            "wasmMemAfterMaxMB": 148.75,
+            "outBytes": 6438828,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 2024,
+              "p50": 2420,
+              "mean": 2334.67,
+              "p95": 2560,
+              "max": 2560,
+              "samples": [
+                2024,
+                2420,
+                2560
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 2070,
+              "p50": 2493,
+              "mean": 2408,
+              "p95": 2661,
+              "max": 2661,
+              "samples": [
+                2070,
+                2493,
+                2661
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 46,
+              "p50": 73,
+              "mean": 73.33,
+              "p95": 101,
+              "max": 101,
+              "samples": [
+                46,
+                73,
+                101
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 2249.28,
+              "p50": 2677.65,
+              "mean": 2567.58,
+              "p95": 2775.81,
+              "max": 2775.81,
+              "samples": [
+                2249.28,
+                2677.65,
+                2775.81
+              ]
+            },
+            "wasmMemAfterMaxMB": 117,
+            "outBytes": 871254,
+            "pages": 41,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1634,
+              "p50": 1634,
+              "mean": 1634,
+              "p95": 1634,
+              "max": 1634,
+              "samples": [
+                1634
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1678,
+              "p50": 1678,
+              "mean": 1678,
+              "p95": 1678,
+              "max": 1678,
+              "samples": [
+                1678
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 44,
+              "p50": 44,
+              "mean": 44,
+              "p95": 44,
+              "max": 44,
+              "samples": [
+                44
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1995.92,
+              "p50": 1995.92,
+              "mean": 1995.92,
+              "p95": 1995.92,
+              "max": 1995.92,
+              "samples": [
+                1995.92
+              ]
+            },
+            "wasmMemAfterMaxMB": 148.75,
+            "outBytes": 13296664,
+            "pages": 41,
+            "svgParity": true
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 2179,
+              "p50": 2319,
+              "mean": 2866.33,
+              "p95": 4101,
+              "max": 4101,
+              "samples": [
+                4101,
+                2319,
+                2179
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 2226,
+              "p50": 2473,
+              "mean": 2992.33,
+              "p95": 4278,
+              "max": 4278,
+              "samples": [
+                4278,
+                2473,
+                2226
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 47,
+              "p50": 154,
+              "mean": 126,
+              "p95": 177,
+              "max": 177,
+              "samples": [
+                177,
+                154,
+                47
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 2540.79,
+              "p50": 2920.4,
+              "mean": 3296.85,
+              "p95": 4429.35,
+              "max": 4429.35,
+              "samples": [
+                4429.35,
+                2920.4,
+                2540.79
+              ]
+            },
+            "wasmMemAfterMaxMB": 195.5,
+            "outBytes": 1127585,
+            "pages": 20,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 3109,
+              "p50": 3109,
+              "mean": 3109,
+              "p95": 3109,
+              "max": 3109,
+              "samples": [
+                3109
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 3300,
+              "p50": 3300,
+              "mean": 3300,
+              "p95": 3300,
+              "max": 3300,
+              "samples": [
+                3300
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 191,
+              "p50": 191,
+              "mean": 191,
+              "p95": 191,
+              "max": 191,
+              "samples": [
+                191
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 4362.36,
+              "p50": 4362.36,
+              "mean": 4362.36,
+              "p95": 4362.36,
+              "max": 4362.36,
+              "samples": [
+                4362.36
+              ]
+            },
+            "wasmMemAfterMaxMB": 164.81,
+            "outBytes": 7374836,
+            "pages": 20,
+            "svgParity": true
+          }
+        }
+      }
+    },
+    "blood": {
+      "serviceName": "typst-bench-blood",
+      "url": "https://typst-bench-blood.jeremymorrell.workers.dev",
+      "colos": [
+        "YVR"
+      ],
+      "versions": [
+        "75b741cf-550a-43bb-8865-a3ea98e0df97"
+      ],
+      "pdfMeasuredOk": 12,
+      "pdfMeasuredTotal": 12,
+      "allOk": 20,
+      "allTotal": 20,
+      "svgParity": "4/4",
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 584,
+              "p50": 637,
+              "mean": 629.67,
+              "p95": 668,
+              "max": 668,
+              "samples": [
+                584,
+                668,
+                637
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 587,
+              "p50": 640,
+              "mean": 632.67,
+              "p95": 671,
+              "max": 671,
+              "samples": [
+                587,
+                671,
+                640
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 3,
+              "p50": 3,
+              "mean": 3,
+              "p95": 3,
+              "max": 3,
+              "samples": [
+                3,
+                3,
+                3
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 794.1,
+              "p50": 801.31,
+              "mean": 824.19,
+              "p95": 877.15,
+              "max": 877.15,
+              "samples": [
+                794.1,
+                801.31,
+                877.15
+              ]
+            },
+            "wasmMemAfterMaxMB": 102.31,
+            "outBytes": 542412,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 666,
+              "p50": 666,
+              "mean": 666,
+              "p95": 666,
+              "max": 666,
+              "samples": [
+                666
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 678,
+              "p50": 678,
+              "mean": 678,
+              "p95": 678,
+              "max": 678,
+              "samples": [
+                678
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 12,
+              "p50": 12,
+              "mean": 12,
+              "p95": 12,
+              "max": 12,
+              "samples": [
+                12
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 815.05,
+              "p50": 815.05,
+              "mean": 815.05,
+              "p95": 815.05,
+              "max": 815.05,
+              "samples": [
+                815.05
+              ]
+            },
+            "wasmMemAfterMaxMB": 102.31,
+            "outBytes": 5490268,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 953,
+              "p50": 1651,
+              "mean": 1513.33,
+              "p95": 1936,
+              "max": 1936,
+              "samples": [
+                953,
+                1651,
+                1936
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 957,
+              "p50": 1690,
+              "mean": 1548.33,
+              "p95": 1998,
+              "max": 1998,
+              "samples": [
+                957,
+                1690,
+                1998
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 4,
+              "p50": 39,
+              "mean": 35,
+              "p95": 62,
+              "max": 62,
+              "samples": [
+                4,
+                39,
+                62
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 1095.28,
+              "p50": 1837.93,
+              "mean": 1704.58,
+              "p95": 2180.52,
+              "max": 2180.52,
+              "samples": [
+                1095.28,
+                1837.93,
+                2180.52
+              ]
+            },
+            "wasmMemAfterMaxMB": 102.31,
+            "outBytes": 624945,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1394,
+              "p50": 1394,
+              "mean": 1394,
+              "p95": 1394,
+              "max": 1394,
+              "samples": [
+                1394
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1431,
+              "p50": 1431,
+              "mean": 1431,
+              "p95": 1431,
+              "max": 1431,
+              "samples": [
+                1431
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 37,
+              "p50": 37,
+              "mean": 37,
+              "p95": 37,
+              "max": 37,
+              "samples": [
+                37
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1510.49,
+              "p50": 1510.49,
+              "mean": 1510.49,
+              "p95": 1510.49,
+              "max": 1510.49,
+              "samples": [
+                1510.49
+              ]
+            },
+            "wasmMemAfterMaxMB": 76.06,
+            "outBytes": 6438828,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 1533,
+              "p50": 1771,
+              "mean": 1906.33,
+              "p95": 2415,
+              "max": 2415,
+              "samples": [
+                2415,
+                1533,
+                1771
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 1543,
+              "p50": 1802,
+              "mean": 1946.67,
+              "p95": 2495,
+              "max": 2495,
+              "samples": [
+                2495,
+                1543,
+                1802
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 10,
+              "p50": 31,
+              "mean": 40.33,
+              "p95": 80,
+              "max": 80,
+              "samples": [
+                80,
+                10,
+                31
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 1743.17,
+              "p50": 1899.86,
+              "mean": 2119.37,
+              "p95": 2715.07,
+              "max": 2715.07,
+              "samples": [
+                2715.07,
+                1743.17,
+                1899.86
+              ]
+            },
+            "wasmMemAfterMaxMB": 102.31,
+            "outBytes": 1070450,
+            "pages": 41,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1710,
+              "p50": 1710,
+              "mean": 1710,
+              "p95": 1710,
+              "max": 1710,
+              "samples": [
+                1710
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1770,
+              "p50": 1770,
+              "mean": 1770,
+              "p95": 1770,
+              "max": 1770,
+              "samples": [
+                1770
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 60,
+              "p50": 60,
+              "mean": 60,
+              "p95": 60,
+              "max": 60,
+              "samples": [
+                60
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1971.14,
+              "p50": 1971.14,
+              "mean": 1971.14,
+              "p95": 1971.14,
+              "max": 1971.14,
+              "samples": [
+                1971.14
+              ]
+            },
+            "wasmMemAfterMaxMB": 102.31,
+            "outBytes": 13296664,
+            "pages": 41,
+            "svgParity": true
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 1237,
+              "p50": 1393,
+              "mean": 1341.33,
+              "p95": 1394,
+              "max": 1394,
+              "samples": [
+                1394,
+                1237,
+                1393
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 1256,
+              "p50": 1416,
+              "mean": 1363.33,
+              "p95": 1418,
+              "max": 1418,
+              "samples": [
+                1416,
+                1256,
+                1418
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 19,
+              "p50": 22,
+              "mean": 22,
+              "p95": 25,
+              "max": 25,
+              "samples": [
+                22,
+                19,
+                25
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 1513.85,
+              "p50": 1581.27,
+              "mean": 1582.15,
+              "p95": 1651.33,
+              "max": 1651.33,
+              "samples": [
+                1581.27,
+                1513.85,
+                1651.33
+              ]
+            },
+            "wasmMemAfterMaxMB": 105.38,
+            "outBytes": 1142582,
+            "pages": 20,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1682,
+              "p50": 1682,
+              "mean": 1682,
+              "p95": 1682,
+              "max": 1682,
+              "samples": [
+                1682
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1742,
+              "p50": 1742,
+              "mean": 1742,
+              "p95": 1742,
+              "max": 1742,
+              "samples": [
+                1742
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 60,
+              "p50": 60,
+              "mean": 60,
+              "p95": 60,
+              "max": 60,
+              "samples": [
+                60
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 2086.92,
+              "p50": 2086.92,
+              "mean": 2086.92,
+              "p95": 2086.92,
+              "max": 2086.92,
+              "samples": [
+                2086.92
+              ]
+            },
+            "wasmMemAfterMaxMB": 96,
+            "outBytes": 7374836,
+            "pages": 20,
+            "svgParity": true
+          }
+        }
+      }
+    },
+    "mbt-wasm-gc": {
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "url": "https://typst-bench-mbt-wasm-gc.jeremymorrell.workers.dev",
+      "colos": [
+        "YVR"
+      ],
+      "versions": [
+        "40a4212a-933a-428e-bba0-9bf321ba50c3"
+      ],
+      "pdfMeasuredOk": 12,
+      "pdfMeasuredTotal": 12,
+      "allOk": 20,
+      "allTotal": 20,
+      "svgParity": "4/4",
+      "docs": {
+        "01-magazine-essay": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 486,
+              "p50": 548,
+              "mean": 530,
+              "p95": 556,
+              "max": 556,
+              "samples": [
+                548,
+                556,
+                486
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 607,
+              "p50": 669,
+              "mean": 656.67,
+              "p95": 694,
+              "max": 694,
+              "samples": [
+                669,
+                694,
+                607
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 121,
+              "p50": 121,
+              "mean": 126.67,
+              "p95": 138,
+              "max": 138,
+              "samples": [
+                121,
+                138,
+                121
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 819.66,
+              "p50": 869.01,
+              "mean": 895.77,
+              "p95": 998.63,
+              "max": 998.63,
+              "samples": [
+                819.66,
+                998.63,
+                869.01
+              ]
+            },
+            "wasmMemAfterMaxMB": 1.44,
+            "outBytes": 539065,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 477,
+              "p50": 477,
+              "mean": 477,
+              "p95": 477,
+              "max": 477,
+              "samples": [
+                477
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 579,
+              "p50": 579,
+              "mean": 579,
+              "p95": 579,
+              "max": 579,
+              "samples": [
+                579
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 102,
+              "p50": 102,
+              "mean": 102,
+              "p95": 102,
+              "max": 102,
+              "samples": [
+                102
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 791.71,
+              "p50": 791.71,
+              "mean": 791.71,
+              "p95": 791.71,
+              "max": 791.71,
+              "samples": [
+                791.71
+              ]
+            },
+            "wasmMemAfterMaxMB": 5.31,
+            "outBytes": 5490268,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "02-academic-paper": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 607,
+              "p50": 609,
+              "mean": 648,
+              "p95": 728,
+              "max": 728,
+              "samples": [
+                609,
+                607,
+                728
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 738,
+              "p50": 762,
+              "mean": 797.67,
+              "p95": 893,
+              "max": 893,
+              "samples": [
+                762,
+                738,
+                893
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 131,
+              "p50": 153,
+              "mean": 149.67,
+              "p95": 165,
+              "max": 165,
+              "samples": [
+                153,
+                131,
+                165
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 839.31,
+              "p50": 852.83,
+              "mean": 916.21,
+              "p95": 1056.49,
+              "max": 1056.49,
+              "samples": [
+                839.31,
+                852.83,
+                1056.49
+              ]
+            },
+            "wasmMemAfterMaxMB": 5.31,
+            "outBytes": 655338,
+            "pages": 11,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 520,
+              "p50": 520,
+              "mean": 520,
+              "p95": 520,
+              "max": 520,
+              "samples": [
+                520
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 659,
+              "p50": 659,
+              "mean": 659,
+              "p95": 659,
+              "max": 659,
+              "samples": [
+                659
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 139,
+              "p50": 139,
+              "mean": 139,
+              "p95": 139,
+              "max": 139,
+              "samples": [
+                139
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 760.59,
+              "p50": 760.59,
+              "mean": 760.59,
+              "p95": 760.59,
+              "max": 760.59,
+              "samples": [
+                760.59
+              ]
+            },
+            "wasmMemAfterMaxMB": 6.25,
+            "outBytes": 6438828,
+            "pages": 11,
+            "svgParity": true
+          }
+        },
+        "03-magpie-anthology": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 758,
+              "p50": 831,
+              "mean": 832,
+              "p95": 907,
+              "max": 907,
+              "samples": [
+                758,
+                831,
+                907
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 906,
+              "p50": 969,
+              "mean": 987.33,
+              "p95": 1087,
+              "max": 1087,
+              "samples": [
+                906,
+                969,
+                1087
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 138,
+              "p50": 148,
+              "mean": 155.33,
+              "p95": 180,
+              "max": 180,
+              "samples": [
+                148,
+                138,
+                180
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 1062.35,
+              "p50": 1094.66,
+              "mean": 1125.35,
+              "p95": 1219.05,
+              "max": 1219.05,
+              "samples": [
+                1062.35,
+                1094.66,
+                1219.05
+              ]
+            },
+            "wasmMemAfterMaxMB": 6.25,
+            "outBytes": 910100,
+            "pages": 41,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1173,
+              "p50": 1173,
+              "mean": 1173,
+              "p95": 1173,
+              "max": 1173,
+              "samples": [
+                1173
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1417,
+              "p50": 1417,
+              "mean": 1417,
+              "p95": 1417,
+              "max": 1417,
+              "samples": [
+                1417
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 244,
+              "p50": 244,
+              "mean": 244,
+              "p95": 244,
+              "max": 244,
+              "samples": [
+                244
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1644.35,
+              "p50": 1644.35,
+              "mean": 1644.35,
+              "p95": 1644.35,
+              "max": 1644.35,
+              "samples": [
+                1644.35
+              ]
+            },
+            "wasmMemAfterMaxMB": 12.75,
+            "outBytes": 13296664,
+            "pages": 41,
+            "svgParity": true
+          }
+        },
+        "04-stress-tables-math": {
+          "pdf": {
+            "measuredOk": 3,
+            "measuredAttempts": 3,
+            "allOk": 4,
+            "allAttempts": 4,
+            "cfMatched": 3,
+            "outcomes": [
+              "ok",
+              "ok",
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 3,
+              "min": 1638,
+              "p50": 2238,
+              "mean": 2080.33,
+              "p95": 2365,
+              "max": 2365,
+              "samples": [
+                2365,
+                1638,
+                2238
+              ]
+            },
+            "serverWallMs": {
+              "n": 3,
+              "min": 2112,
+              "p50": 2727,
+              "mean": 2629,
+              "p95": 3048,
+              "max": 3048,
+              "samples": [
+                3048,
+                2112,
+                2727
+              ]
+            },
+            "gcGapMs": {
+              "n": 3,
+              "min": 474,
+              "p50": 489,
+              "mean": 548.67,
+              "p95": 683,
+              "max": 683,
+              "samples": [
+                683,
+                474,
+                489
+              ]
+            },
+            "clientWallMs": {
+              "n": 3,
+              "min": 2314.99,
+              "p50": 2948.92,
+              "mean": 2819.47,
+              "p95": 3194.51,
+              "max": 3194.51,
+              "samples": [
+                3194.51,
+                2314.99,
+                2948.92
+              ]
+            },
+            "wasmMemAfterMaxMB": 12.75,
+            "outBytes": 1170029,
+            "pages": 20,
+            "svgParity": null
+          },
+          "svg": {
+            "measuredOk": 1,
+            "measuredAttempts": 1,
+            "allOk": 1,
+            "allAttempts": 1,
+            "cfMatched": 1,
+            "outcomes": [
+              "ok"
+            ],
+            "serverCpuMs": {
+              "n": 1,
+              "min": 1238,
+              "p50": 1238,
+              "mean": 1238,
+              "p95": 1238,
+              "max": 1238,
+              "samples": [
+                1238
+              ]
+            },
+            "serverWallMs": {
+              "n": 1,
+              "min": 1674,
+              "p50": 1674,
+              "mean": 1674,
+              "p95": 1674,
+              "max": 1674,
+              "samples": [
+                1674
+              ]
+            },
+            "gcGapMs": {
+              "n": 1,
+              "min": 436,
+              "p50": 436,
+              "mean": 436,
+              "p95": 436,
+              "max": 436,
+              "samples": [
+                436
+              ]
+            },
+            "clientWallMs": {
+              "n": 1,
+              "min": 1954.26,
+              "p50": 1954.26,
+              "mean": 1954.26,
+              "p95": 1954.26,
+              "max": 1954.26,
+              "samples": [
+                1954.26
+              ]
+            },
+            "wasmMemAfterMaxMB": 7.13,
+            "outBytes": 7374836,
+            "pages": 20,
+            "svgParity": true
+          }
+        }
+      }
+    }
+  },
+  "requests": [
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2657d542194-YVR",
+      "rayId": "a70ea2657d542194",
+      "clientWallMs": 1446.11,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 139132928,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1055,
+      "serverWallMs": 1065,
+      "gcGapMs": 10
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea26e0d441c74-YVR",
+      "rayId": "a70ea26e0d441c74",
+      "clientWallMs": 1267.86,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 916,
+      "serverWallMs": 920,
+      "gcGapMs": 4
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea275f854a14f-YVR",
+      "rayId": "a70ea275f854a14f",
+      "clientWallMs": 1067.86,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 542412,
+      "sha256": "a329216963982420d39c05dd97ab2532cee1ceab2a2bff50e6b7ce0c5ef74285",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 775,
+      "serverWallMs": 778,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea27c9b3c2ae2-YVR",
+      "rayId": "a70ea27c9b3c2ae2",
+      "clientWallMs": 2059.18,
+      "pages": 11,
+      "memBeforeBytes": 1507328,
+      "memAfterBytes": 1507328,
+      "outBytes": 539065,
+      "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 1447,
+      "serverWallMs": 1692,
+      "gcGapMs": 245
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2890c391c74-YVR",
+      "rayId": "a70ea2890c391c74",
+      "clientWallMs": 948.11,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 783,
+      "serverWallMs": 786,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea28effe5a14f-YVR",
+      "rayId": "a70ea28effe5a14f",
+      "clientWallMs": 794.1,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 542412,
+      "sha256": "a329216963982420d39c05dd97ab2532cee1ceab2a2bff50e6b7ce0c5ef74285",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 584,
+      "serverWallMs": 587,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea293ec6e2ae2-YVR",
+      "rayId": "a70ea293ec6e2ae2",
+      "clientWallMs": 819.66,
+      "pages": 11,
+      "memBeforeBytes": 1507328,
+      "memAfterBytes": 1507328,
+      "outBytes": 539065,
+      "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 548,
+      "serverWallMs": 669,
+      "gcGapMs": 121
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2994e71f4ab-YVR",
+      "rayId": "a70ea2994e71f4ab",
+      "clientWallMs": 853.95,
+      "pages": 11,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 669,
+      "serverWallMs": 677,
+      "gcGapMs": 8
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea29e6dd4a14f-YVR",
+      "rayId": "a70ea29e6dd4a14f",
+      "clientWallMs": 801.31,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 542412,
+      "sha256": "a329216963982420d39c05dd97ab2532cee1ceab2a2bff50e6b7ce0c5ef74285",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 668,
+      "serverWallMs": 671,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2a36cc62ae2-YVR",
+      "rayId": "a70ea2a36cc62ae2",
+      "clientWallMs": 998.63,
+      "pages": 11,
+      "memBeforeBytes": 1507328,
+      "memAfterBytes": 1507328,
+      "outBytes": 539065,
+      "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 556,
+      "serverWallMs": 694,
+      "gcGapMs": 138
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2a99fc8f4ab-YVR",
+      "rayId": "a70ea2a99fc8f4ab",
+      "clientWallMs": 628.46,
+      "pages": 11,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 511,
+      "serverWallMs": 514,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2adf89bbdba-YVR",
+      "rayId": "a70ea2adf89bbdba",
+      "clientWallMs": 1011.2,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 787,
+      "serverWallMs": 790,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2b3eab82ae2-YVR",
+      "rayId": "a70ea2b3eab82ae2",
+      "clientWallMs": 869.01,
+      "pages": 11,
+      "memBeforeBytes": 1507328,
+      "memAfterBytes": 1507328,
+      "outBytes": 539065,
+      "sha256": "8c3ce127de1da19f8ad363c4dd6c302a2082d3673985feb61543258f7498b114",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 486,
+      "serverWallMs": 607,
+      "gcGapMs": 121
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2b95991f4ab-YVR",
+      "rayId": "a70ea2b95991f4ab",
+      "clientWallMs": 589.37,
+      "pages": 11,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 472,
+      "serverWallMs": 475,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2bd0ae4bdba-YVR",
+      "rayId": "a70ea2bd0ae4bdba",
+      "clientWallMs": 1018.31,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 526999,
+      "sha256": "5c402b1de35f64e931fd338216035d209344669843af8c50fb2765961031ec41",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 753,
+      "serverWallMs": 756,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "01-magazine-essay",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2c3dce018fa-YVR",
+      "rayId": "a70ea2c3dce018fa",
+      "clientWallMs": 877.15,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 542412,
+      "sha256": "a329216963982420d39c05dd97ab2532cee1ceab2a2bff50e6b7ce0c5ef74285",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 637,
+      "serverWallMs": 640,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "01-magazine-essay",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2c8d9cbf4ab-YVR",
+      "rayId": "a70ea2c8d9cbf4ab",
+      "clientWallMs": 683.71,
+      "pages": 11,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 5490268,
+      "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 569,
+      "serverWallMs": 581,
+      "gcGapMs": 12
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "01-magazine-essay",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2cd3e5ebdba-YVR",
+      "rayId": "a70ea2cd3e5ebdba",
+      "clientWallMs": 1169.72,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 5490268,
+      "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 940,
+      "serverWallMs": 953,
+      "gcGapMs": 13
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "01-magazine-essay",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2d48a1118fa-YVR",
+      "rayId": "a70ea2d48a1118fa",
+      "clientWallMs": 815.05,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 5490268,
+      "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 666,
+      "serverWallMs": 678,
+      "gcGapMs": 12
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "01-magazine-essay",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2d9c985db4e-YVR",
+      "rayId": "a70ea2d9c985db4e",
+      "clientWallMs": 791.71,
+      "pages": 11,
+      "memBeforeBytes": 1507328,
+      "memAfterBytes": 5570560,
+      "outBytes": 5490268,
+      "sha256": "a44dd14488b9bcdb6d257bc68c0d795b3e959136a8c6dc748b4e4e22f80d85f3",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 477,
+      "serverWallMs": 579,
+      "gcGapMs": 102
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2de9a6ebdba-YVR",
+      "rayId": "a70ea2de9a6ebdba",
+      "clientWallMs": 1244.58,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 979,
+      "serverWallMs": 984,
+      "gcGapMs": 5
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2e66a7a18fa-YVR",
+      "rayId": "a70ea2e66a7a18fa",
+      "clientWallMs": 1740.63,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 624945,
+      "sha256": "e3f5cb3ed0b6070130041339af7e0eb6ec178374cc919d5cecf5ffbb6228c9f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1457,
+      "serverWallMs": 1492,
+      "gcGapMs": 35
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2f14cf1db4e-YVR",
+      "rayId": "a70ea2f14cf1db4e",
+      "clientWallMs": 924.53,
+      "pages": 11,
+      "memBeforeBytes": 5570560,
+      "memAfterBytes": 5570560,
+      "outBytes": 655338,
+      "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 683,
+      "serverWallMs": 819,
+      "gcGapMs": 136
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2f76b283e7c-YVR",
+      "rayId": "a70ea2f76b283e7c",
+      "clientWallMs": 935.36,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 139132928,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 734,
+      "serverWallMs": 737,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea2fcfb3018fa-YVR",
+      "rayId": "a70ea2fcfb3018fa",
+      "clientWallMs": 1095.28,
+      "pages": 11,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 624945,
+      "sha256": "e3f5cb3ed0b6070130041339af7e0eb6ec178374cc919d5cecf5ffbb6228c9f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 953,
+      "serverWallMs": 957,
+      "gcGapMs": 4
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea303bd76db4e-YVR",
+      "rayId": "a70ea303bd76db4e",
+      "clientWallMs": 839.31,
+      "pages": 11,
+      "memBeforeBytes": 5570560,
+      "memAfterBytes": 5570560,
+      "outBytes": 655338,
+      "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 609,
+      "serverWallMs": 762,
+      "gcGapMs": 153
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea30908a33e7c-YVR",
+      "rayId": "a70ea30908a33e7c",
+      "clientWallMs": 876.83,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 139132928,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 774,
+      "serverWallMs": 778,
+      "gcGapMs": 4
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea30ea800078e-YVR",
+      "rayId": "a70ea30ea800078e",
+      "clientWallMs": 910.82,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 773,
+      "serverWallMs": 777,
+      "gcGapMs": 4
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3143ae6db4e-YVR",
+      "rayId": "a70ea3143ae6db4e",
+      "clientWallMs": 852.83,
+      "pages": 11,
+      "memBeforeBytes": 5570560,
+      "memAfterBytes": 5570560,
+      "outBytes": 655338,
+      "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 607,
+      "serverWallMs": 738,
+      "gcGapMs": 131
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea319ab623e7c-YVR",
+      "rayId": "a70ea319ab623e7c",
+      "clientWallMs": 863.97,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 139132928,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 709,
+      "serverWallMs": 713,
+      "gcGapMs": 4
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea31efbfb078e-YVR",
+      "rayId": "a70ea31efbfb078e",
+      "clientWallMs": 780.66,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 691,
+      "serverWallMs": 694,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3240d2bd214-YVR",
+      "rayId": "a70ea3240d2bd214",
+      "clientWallMs": 1837.93,
+      "pages": 11,
+      "memBeforeBytes": 79757312,
+      "memAfterBytes": 79757312,
+      "outBytes": 624945,
+      "sha256": "e3f5cb3ed0b6070130041339af7e0eb6ec178374cc919d5cecf5ffbb6228c9f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1651,
+      "serverWallMs": 1690,
+      "gcGapMs": 39
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea32f5aaf3e7c-YVR",
+      "rayId": "a70ea32f5aaf3e7c",
+      "clientWallMs": 1132.96,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 139132928,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 743,
+      "serverWallMs": 746,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3366d26078e-YVR",
+      "rayId": "a70ea3366d26078e",
+      "clientWallMs": 749.4,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 630346,
+      "sha256": "87cf403c86926423bac981e0ca0b29cc1704368f778c98c507fef384fccda0dc",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 687,
+      "serverWallMs": 690,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea33b1c18d214-YVR",
+      "rayId": "a70ea33b1c18d214",
+      "clientWallMs": 2180.52,
+      "pages": 11,
+      "memBeforeBytes": 79757312,
+      "memAfterBytes": 79757312,
+      "outBytes": 624945,
+      "sha256": "e3f5cb3ed0b6070130041339af7e0eb6ec178374cc919d5cecf5ffbb6228c9f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1936,
+      "serverWallMs": 1998,
+      "gcGapMs": 62
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "02-academic-paper",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea348fe435e5d-YVR",
+      "rayId": "a70ea348fe435e5d",
+      "clientWallMs": 1056.49,
+      "pages": 11,
+      "memBeforeBytes": 5570560,
+      "memAfterBytes": 5570560,
+      "outBytes": 655338,
+      "sha256": "112a49e17434f58d6d8c364073acf7f7a9064fb86b99b7b66ed2fc7245601cf4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 728,
+      "serverWallMs": 893,
+      "gcGapMs": 165
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "02-academic-paper",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea34f6f3f3e7c-YVR",
+      "rayId": "a70ea34f6f3f3e7c",
+      "clientWallMs": 987.65,
+      "pages": 11,
+      "memBeforeBytes": 139132928,
+      "memAfterBytes": 147587072,
+      "outBytes": 6438828,
+      "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 861,
+      "serverWallMs": 874,
+      "gcGapMs": 13
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "02-academic-paper",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea355e90f57e1-YVR",
+      "rayId": "a70ea355e90f57e1",
+      "clientWallMs": 1192.08,
+      "pages": 11,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 6438828,
+      "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 896,
+      "serverWallMs": 911,
+      "gcGapMs": 15
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "02-academic-paper",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea35d0c8ad214-YVR",
+      "rayId": "a70ea35d0c8ad214",
+      "clientWallMs": 1510.49,
+      "pages": 11,
+      "memBeforeBytes": 79757312,
+      "memAfterBytes": 79757312,
+      "outBytes": 6438828,
+      "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1394,
+      "serverWallMs": 1431,
+      "gcGapMs": 37
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "02-academic-paper",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3667ee85e5d-YVR",
+      "rayId": "a70ea3667ee85e5d",
+      "clientWallMs": 760.59,
+      "pages": 11,
+      "memBeforeBytes": 5570560,
+      "memAfterBytes": 6553600,
+      "outBytes": 6438828,
+      "sha256": "532675b61f831c10f1975b7f9b605a2388658c315963348c41298009e86838e1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 520,
+      "serverWallMs": 659,
+      "gcGapMs": 139
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea36b4e24d214-YVR",
+      "rayId": "a70ea36b4e24d214",
+      "clientWallMs": 3212.37,
+      "pages": 41,
+      "memBeforeBytes": 79757312,
+      "memAfterBytes": 96796672,
+      "outBytes": 1070450,
+      "sha256": "139c2d21129a0e29eedfce4d7a3bbaf90c67393a0d02e1d61e14f1954b3c9d9e",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 2970,
+      "serverWallMs": 3078,
+      "gcGapMs": 108
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea37f5fc55e5d-YVR",
+      "rayId": "a70ea37f5fc55e5d",
+      "clientWallMs": 1052.51,
+      "pages": 41,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 910100,
+      "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 746,
+      "serverWallMs": 901,
+      "gcGapMs": 155
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3862bd0b4a4-YVR",
+      "rayId": "a70ea3862bd0b4a4",
+      "clientWallMs": 1479.97,
+      "pages": 41,
+      "memBeforeBytes": 147587072,
+      "memAfterBytes": 147587072,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1328,
+      "serverWallMs": 1359,
+      "gcGapMs": 31
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea38f8a1dc6c5-YVR",
+      "rayId": "a70ea38f8a1dc6c5",
+      "clientWallMs": 3777.77,
+      "pages": 41,
+      "memBeforeBytes": 77266944,
+      "memAfterBytes": 122683392,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 3300,
+      "serverWallMs": 3433,
+      "gcGapMs": 133
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3a70a244d45-YVR",
+      "rayId": "a70ea3a70a244d45",
+      "clientWallMs": 1062.35,
+      "pages": 41,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 910100,
+      "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 758,
+      "serverWallMs": 906,
+      "gcGapMs": 148
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3ada8420c8d-YVR",
+      "rayId": "a70ea3ada8420c8d",
+      "clientWallMs": 1181.3,
+      "pages": 41,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1055,
+      "serverWallMs": 1066,
+      "gcGapMs": 11
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3b4edc8c6c5-YVR",
+      "rayId": "a70ea3b4edc8c6c5",
+      "clientWallMs": 2249.28,
+      "pages": 41,
+      "memBeforeBytes": 122683392,
+      "memAfterBytes": 122683392,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2024,
+      "serverWallMs": 2070,
+      "gcGapMs": 46
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3c33c10804a-YVR",
+      "rayId": "a70ea3c33c10804a",
+      "clientWallMs": 2715.07,
+      "pages": 41,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 1070450,
+      "sha256": "139c2d21129a0e29eedfce4d7a3bbaf90c67393a0d02e1d61e14f1954b3c9d9e",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 2415,
+      "serverWallMs": 2495,
+      "gcGapMs": 80
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3d419c65fdd-YVR",
+      "rayId": "a70ea3d419c65fdd",
+      "clientWallMs": 1309.32,
+      "pages": 41,
+      "memBeforeBytes": 147587072,
+      "memAfterBytes": 147587072,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1141,
+      "serverWallMs": 1159,
+      "gcGapMs": 18
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3dc5a93803b-YVR",
+      "rayId": "a70ea3dc5a93803b",
+      "clientWallMs": 2677.65,
+      "pages": 41,
+      "memBeforeBytes": 122683392,
+      "memAfterBytes": 122683392,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2420,
+      "serverWallMs": 2493,
+      "gcGapMs": 73
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3ecd8d6804a-YVR",
+      "rayId": "a70ea3ecd8d6804a",
+      "clientWallMs": 1743.17,
+      "pages": 41,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 1070450,
+      "sha256": "139c2d21129a0e29eedfce4d7a3bbaf90c67393a0d02e1d61e14f1954b3c9d9e",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1533,
+      "serverWallMs": 1543,
+      "gcGapMs": 10
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3f7ebf5295d-YVR",
+      "rayId": "a70ea3f7ebf5295d",
+      "clientWallMs": 1094.66,
+      "pages": 41,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 910100,
+      "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 831,
+      "serverWallMs": 969,
+      "gcGapMs": 138
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea3fe9d76803b-YVR",
+      "rayId": "a70ea3fe9d76803b",
+      "clientWallMs": 2775.81,
+      "pages": 41,
+      "memBeforeBytes": 122683392,
+      "memAfterBytes": 122683392,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2560,
+      "serverWallMs": 2661,
+      "gcGapMs": 101
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea40fff05804a-YVR",
+      "rayId": "a70ea40fff05804a",
+      "clientWallMs": 1899.86,
+      "pages": 41,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 1070450,
+      "sha256": "139c2d21129a0e29eedfce4d7a3bbaf90c67393a0d02e1d61e14f1954b3c9d9e",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1771,
+      "serverWallMs": 1802,
+      "gcGapMs": 31
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea41c19f3a14f-YVR",
+      "rayId": "a70ea41c19f3a14f",
+      "clientWallMs": 1219.05,
+      "pages": 41,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 910100,
+      "sha256": "8719bd8f0861654dbd45fe6a315dcc0681ebd8bdc580f1f9a0054a5f3f9b5dd4",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 907,
+      "serverWallMs": 1087,
+      "gcGapMs": 180
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "03-magpie-anthology",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea423bb11a57d-YVR",
+      "rayId": "a70ea423bb11a57d",
+      "clientWallMs": 986.75,
+      "pages": 41,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 146276352,
+      "outBytes": 871254,
+      "sha256": "0a9945182a7ccced7dbe5cd3c285ed04677055713fa0097af3451f982beda057",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 835,
+      "serverWallMs": 838,
+      "gcGapMs": 3
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "03-magpie-anthology",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea429ab7ca57d-YVR",
+      "rayId": "a70ea429ab7ca57d",
+      "clientWallMs": 1143.15,
+      "pages": 41,
+      "memBeforeBytes": 146276352,
+      "memAfterBytes": 163119104,
+      "outBytes": 13296664,
+      "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1013,
+      "serverWallMs": 1040,
+      "gcGapMs": 27
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "03-magpie-anthology",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4312bf31e19-YVR",
+      "rayId": "a70ea4312bf31e19",
+      "clientWallMs": 1995.92,
+      "pages": 41,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 155975680,
+      "outBytes": 13296664,
+      "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 1634,
+      "serverWallMs": 1678,
+      "gcGapMs": 44
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "03-magpie-anthology",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea43d99f75edc-YVR",
+      "rayId": "a70ea43d99f75edc",
+      "clientWallMs": 1971.14,
+      "pages": 41,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 107282432,
+      "outBytes": 13296664,
+      "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1710,
+      "serverWallMs": 1770,
+      "gcGapMs": 60
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "03-magpie-anthology",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea449f8892005-YVR",
+      "rayId": "a70ea449f8892005",
+      "clientWallMs": 1644.35,
+      "pages": 41,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 13369344,
+      "outBytes": 13296664,
+      "sha256": "536a85efa1b88c4188462ee5c17c46d5720c0eba7178e1be6e16dbd104808345",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 1173,
+      "serverWallMs": 1417,
+      "gcGapMs": 244
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4541f652005-YVR",
+      "rayId": "a70ea4541f652005",
+      "clientWallMs": 3881.5,
+      "pages": 20,
+      "memBeforeBytes": 13369344,
+      "memAfterBytes": 13369344,
+      "outBytes": 1170029,
+      "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 2997,
+      "serverWallMs": 3694,
+      "gcGapMs": 697
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea46cac984ad5-YVR",
+      "rayId": "a70ea46cac984ad5",
+      "clientWallMs": 1763.4,
+      "pages": 20,
+      "memBeforeBytes": 163119104,
+      "memAfterBytes": 206176256,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1475,
+      "serverWallMs": 1501,
+      "gcGapMs": 26
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea477b941078e-YVR",
+      "rayId": "a70ea477b941078e",
+      "clientWallMs": 2890.88,
+      "pages": 20,
+      "memBeforeBytes": 155975680,
+      "memAfterBytes": 208928768,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2652,
+      "serverWallMs": 2690,
+      "gcGapMs": 38
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 0,
+      "isWarmup": true,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea489cd7b95a2-YVR",
+      "rayId": "a70ea489cd7b95a2",
+      "clientWallMs": 1782.14,
+      "pages": 20,
+      "memBeforeBytes": 107282432,
+      "memAfterBytes": 110493696,
+      "outBytes": 1142582,
+      "sha256": "24330f7b1c0bc8afffdecc59202186709fbdcb931d3d0c05d6d5c84405a1f15b",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1512,
+      "serverWallMs": 1551,
+      "gcGapMs": 39
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea494fd2c8d3e-YVR",
+      "rayId": "a70ea494fd2c8d3e",
+      "clientWallMs": 2351.3,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 164888576,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1776,
+      "serverWallMs": 1902,
+      "gcGapMs": 126
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4a38e122086-YVR",
+      "rayId": "a70ea4a38e122086",
+      "clientWallMs": 4429.35,
+      "pages": 20,
+      "memBeforeBytes": 122683392,
+      "memAfterBytes": 204996608,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 4101,
+      "serverWallMs": 4278,
+      "gcGapMs": 177
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4bf3d32499f-YVR",
+      "rayId": "a70ea4bf3d32499f",
+      "clientWallMs": 1581.27,
+      "pages": 20,
+      "memBeforeBytes": 110493696,
+      "memAfterBytes": 110493696,
+      "outBytes": 1142582,
+      "sha256": "24330f7b1c0bc8afffdecc59202186709fbdcb931d3d0c05d6d5c84405a1f15b",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1394,
+      "serverWallMs": 1416,
+      "gcGapMs": 22
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4c919046c23-YVR",
+      "rayId": "a70ea4c919046c23",
+      "clientWallMs": 3194.51,
+      "pages": 20,
+      "memBeforeBytes": 13369344,
+      "memAfterBytes": 13369344,
+      "outBytes": 1170029,
+      "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 2365,
+      "serverWallMs": 3048,
+      "gcGapMs": 683
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4dd3cddb218-YVR",
+      "rayId": "a70ea4dd3cddb218",
+      "clientWallMs": 2920.4,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 164888576,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2319,
+      "serverWallMs": 2473,
+      "gcGapMs": 154
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4ef8906c67e-YVR",
+      "rayId": "a70ea4ef8906c67e",
+      "clientWallMs": 1513.85,
+      "pages": 20,
+      "memBeforeBytes": 110493696,
+      "memAfterBytes": 110493696,
+      "outBytes": 1142582,
+      "sha256": "24330f7b1c0bc8afffdecc59202186709fbdcb931d3d0c05d6d5c84405a1f15b",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1237,
+      "serverWallMs": 1256,
+      "gcGapMs": 19
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea4f8fee06d01-YVR",
+      "rayId": "a70ea4f8fee06d01",
+      "clientWallMs": 2314.99,
+      "pages": 20,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 1170029,
+      "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 1638,
+      "serverWallMs": 2112,
+      "gcGapMs": 474
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 2,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea5075e23d8fc-YVR",
+      "rayId": "a70ea5075e23d8fc",
+      "clientWallMs": 2048.34,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 164888576,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1553,
+      "serverWallMs": 1662,
+      "gcGapMs": 109
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea5142bc7499f-YVR",
+      "rayId": "a70ea5142bc7499f",
+      "clientWallMs": 1651.33,
+      "pages": 20,
+      "memBeforeBytes": 110493696,
+      "memAfterBytes": 110493696,
+      "outBytes": 1142582,
+      "sha256": "24330f7b1c0bc8afffdecc59202186709fbdcb931d3d0c05d6d5c84405a1f15b",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1393,
+      "serverWallMs": 1418,
+      "gcGapMs": 25
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea51e4d426d01-YVR",
+      "rayId": "a70ea51e4d426d01",
+      "clientWallMs": 2948.92,
+      "pages": 20,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 6553600,
+      "outBytes": 1170029,
+      "sha256": "d4720adce4c5db1a5533dce3d5cebf426b2eef92e7e711a5fb40097dec6469f1",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 2238,
+      "serverWallMs": 2727,
+      "gcGapMs": 489
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea530ebbabdba-YVR",
+      "rayId": "a70ea530ebbabdba",
+      "clientWallMs": 2152,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 164888576,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1596,
+      "serverWallMs": 1710,
+      "gcGapMs": 114
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "04-stress-tables-math",
+      "format": "pdf",
+      "round": 3,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea53e9d84eef3-YVR",
+      "rayId": "a70ea53e9d84eef3",
+      "clientWallMs": 2540.79,
+      "pages": 20,
+      "memBeforeBytes": 164888576,
+      "memAfterBytes": 177799168,
+      "outBytes": 1127585,
+      "sha256": "e556a8dbe9b0d4f459a04d7b69f6612b3861a0c4b0c6969abb4f6c8f096b553d",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 2179,
+      "serverWallMs": 2226,
+      "gcGapMs": 47
+    },
+    {
+      "engine": "rust-o3",
+      "serviceName": "typst-bench-rust-o3",
+      "doc": "04-stress-tables-math",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea54e181bbdba-YVR",
+      "rayId": "a70ea54e181bbdba",
+      "clientWallMs": 2150.13,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 172818432,
+      "outBytes": 7374836,
+      "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "6c9123d4-b1cd-49cb-9d62-9508a57958a0",
+      "serverCpuMs": 1698,
+      "serverWallMs": 1835,
+      "gcGapMs": 137
+    },
+    {
+      "engine": "rust-oz",
+      "serviceName": "typst-bench-rust",
+      "doc": "04-stress-tables-math",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea55b8843eef3-YVR",
+      "rayId": "a70ea55b8843eef3",
+      "clientWallMs": 4362.36,
+      "pages": 20,
+      "memBeforeBytes": 20643840,
+      "memAfterBytes": 172818432,
+      "outBytes": 7374836,
+      "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "c7f31db7-fa05-42ad-981c-8962d413370f",
+      "serverCpuMs": 3109,
+      "serverWallMs": 3300,
+      "gcGapMs": 191
+    },
+    {
+      "engine": "blood",
+      "serviceName": "typst-bench-blood",
+      "doc": "04-stress-tables-math",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea576ff3183f9-YVR",
+      "rayId": "a70ea576ff3183f9",
+      "clientWallMs": 2086.92,
+      "pages": 20,
+      "memBeforeBytes": 96796672,
+      "memAfterBytes": 100663296,
+      "outBytes": 7374836,
+      "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "75b741cf-550a-43bb-8865-a3ea98e0df97",
+      "serverCpuMs": 1682,
+      "serverWallMs": 1742,
+      "gcGapMs": 60
+    },
+    {
+      "engine": "mbt-wasm-gc",
+      "serviceName": "typst-bench-mbt-wasm-gc",
+      "doc": "04-stress-tables-math",
+      "format": "svg",
+      "round": 1,
+      "isWarmup": false,
+      "status": 200,
+      "ok": true,
+      "cfRay": "a70ea5842a7a2c71-YVR",
+      "rayId": "a70ea5842a7a2c71",
+      "clientWallMs": 1954.26,
+      "pages": 20,
+      "memBeforeBytes": 6553600,
+      "memAfterBytes": 7471104,
+      "outBytes": 7374836,
+      "sha256": "628f09547f9353c33df0371f72c382aa9660f6747d8c568ce0ca81d6e21916c2",
+      "errorText": null,
+      "cfMatched": true,
+      "cfOutcome": "ok",
+      "cfColo": "YVR",
+      "cfVersion": "40a4212a-933a-428e-bba0-9bf321ba50c3",
+      "serverCpuMs": 1238,
+      "serverWallMs": 1674,
+      "gcGapMs": 436
+    }
+  ]
+}
