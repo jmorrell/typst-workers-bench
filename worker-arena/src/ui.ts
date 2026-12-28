@@ -18,6 +18,7 @@ export interface RenderArenaOptions {
   engines: UiEngineOption[];
   presets: UiPresetOption[];
   defaultPreset: string;
+  hasRustO3?: boolean;
 }
 
 function safeJsonForScript(value: unknown): string {
@@ -25,11 +26,19 @@ function safeJsonForScript(value: unknown): string {
 }
 
 export function renderArenaHtml(opts: RenderArenaOptions): string {
+  const defaultRustProfile = opts.hasRustO3 ? "o3" : "oz";
   const bootstrap = safeJsonForScript({
     engines: opts.engines,
     presets: opts.presets,
     defaultPreset: opts.defaultPreset,
+    hasRustO3: Boolean(opts.hasRustO3),
+    defaultRustProfile,
   });
+
+  const displayLabel = (e: UiEngineOption) =>
+    e.id === "rust" && opts.hasRustO3
+      ? `Rust WASM (${defaultRustProfile === "o3" ? "-O3" : "-Oz"})`
+      : e.label;
 
   const presetOptionsHtml = opts.presets
     .map(
@@ -44,7 +53,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
       <div class="bar-row" id="barrow-${e.id}" style="--eng: ${e.accent};">
         <div class="bar-label">
           <span class="dot"></span>
-          <span>${e.label}</span>
+          <span id="barlbl-${e.id}">${displayLabel(e)}</span>
         </div>
         <div class="bar-track">
           <div class="bar-fill" id="barfill-${e.id}"></div>
@@ -59,7 +68,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
       (e) => `
       <div class="col-header" id="hdr-${e.id}" style="--eng: ${e.accent};">
         <span class="dot"></span>
-        <span class="col-title">${e.label}</span>
+        <span class="col-title" id="coltitle-${e.id}">${displayLabel(e)}</span>
         <span class="col-sha" id="sha-${e.id}"></span>
         <span class="pill neutral" id="status-${e.id}">Waiting</span>
       </div>`,
@@ -188,6 +197,48 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
   button.primary:hover { background: #27272a; }
   button.primary:disabled { opacity: 0.6; cursor: progress; }
 
+  .seg-toggle {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 2px;
+    gap: 2px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-muted);
+  }
+
+  .seg-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 0 6px 0 7px;
+    user-select: none;
+  }
+
+  .seg-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+
+  .seg-btn:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 650;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
   .spacer { flex: 1; }
 
   .repo-link {
@@ -220,7 +271,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
   .bar-row {
     display: grid;
-    grid-template-columns: 146px minmax(0, 1fr) 152px;
+    grid-template-columns: 156px minmax(0, 1fr) 152px;
     align-items: center;
     gap: 10px;
   }
@@ -527,7 +578,7 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
       gap: 10px;
     }
     .bar-row {
-      grid-template-columns: 144px minmax(0, 1fr) 144px;
+      grid-template-columns: 152px minmax(0, 1fr) 144px;
     }
     .verdict-box {
       align-items: flex-start;
@@ -559,6 +610,12 @@ export function renderArenaHtml(opts: RenderArenaOptions): string {
 
     <div class="controls">
       <select id="preset" aria-label="Document">${presetOptionsHtml}</select>
+${opts.hasRustO3 ? `
+      <div class="seg-toggle" id="rust-profile-toggle" role="group" aria-label="Rust compiler profile">
+        <span class="seg-label">Rust</span>
+        <button type="button" class="seg-btn active" data-rust-profile="o3" aria-pressed="true">-O3 Speed</button>
+        <button type="button" class="seg-btn" data-rust-profile="oz" aria-pressed="false">-Oz Size</button>
+      </div>` : ""}
 
       <button id="rerun-btn" class="primary" type="button">Compile</button>
 
@@ -766,6 +823,9 @@ const els = {
   barRows: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barrow-" + e.id)])),
   barFills: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barfill-" + e.id)])),
   barVals: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barval-" + e.id)])),
+  barLbls: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("barlbl-" + e.id)])),
+  colTitles: Object.fromEntries(BOOTSTRAP.engines.map((e) => [e.id, document.getElementById("coltitle-" + e.id)])),
+  rustProfileBtns: Array.from(document.querySelectorAll("[data-rust-profile]")),
 };
 
 const state = {
@@ -773,6 +833,7 @@ const state = {
   runStartTs: 0,
   barRafId: null,
   controller: null,
+  rustProfile: BOOTSTRAP.defaultRustProfile || "oz",
   results: new Map(),
   enginePages: new Map(),
   cells: new Map(),
@@ -793,6 +854,27 @@ function fmtSize(b) {
 function fmtMs(ms) {
   if (ms >= 1000) return (ms / 1000).toFixed(2) + " s";
   return Math.round(ms) + " ms";
+}
+
+function getEngineLabel(engine) {
+  if (engine.id === "rust" && BOOTSTRAP.hasRustO3) {
+    return "Rust WASM (" + (state.rustProfile === "o3" ? "-O3" : "-Oz") + ")";
+  }
+  return engine.label;
+}
+
+function syncRustProfileUi() {
+  const rustEng = BOOTSTRAP.engines.find((e) => e.id === "rust");
+  if (rustEng) {
+    const lbl = getEngineLabel(rustEng);
+    if (els.barLbls.rust) els.barLbls.rust.textContent = lbl;
+    if (els.colTitles.rust) els.colTitles.rust.textContent = lbl;
+  }
+  for (const btn of els.rustProfileBtns) {
+    const active = btn.dataset.rustProfile === state.rustProfile;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  }
 }
 
 function escapeHtml(s) {
@@ -1156,9 +1238,9 @@ function updateVerdict() {
   if (okResults.length >= 2) {
     const second = okResults[1];
     const ratio = (second.r.effectiveMs / Math.max(1, fastest.r.effectiveMs)).toFixed(2);
-    els.verdictSpeed.textContent = fastest.engine.label + " fastest (" + ratio + "×)";
+    els.verdictSpeed.textContent = getEngineLabel(fastest.engine) + " fastest (" + ratio + "×)";
   } else {
-    els.verdictSpeed.textContent = fastest.engine.label + " succeeded";
+    els.verdictSpeed.textContent = getEngineLabel(fastest.engine) + " succeeded";
   }
 
   els.verdictMeta.textContent = fastest.r.outBytes > 0
@@ -1188,7 +1270,7 @@ function showColumnError(engine, status, message) {
   const firstRec = state.cells.get(engine.id + ":0");
   if (firstRec) {
     firstRec.cell.innerHTML =
-      '<div class="error-box"><div class="title">' + escapeHtml(engine.label) +
+      '<div class="error-box"><div class="title">' + escapeHtml(getEngineLabel(engine)) +
       (status ? ' failed (HTTP ' + status + ')' : ' request error') + '</div>' +
       escapeHtml(message) + '</div>';
   }
@@ -1203,12 +1285,16 @@ function showColumnError(engine, status, message) {
 async function compileEngine(engine, presetId, runSeq, signal) {
   const t0 = performance.now();
   try {
+    const profileQs = engine.id === "rust" ? "&rustProfile=" + encodeURIComponent(state.rustProfile) : "";
     const res = await fetch(
-      "/api/compile/" + encodeURIComponent(engine.id) + "?preset=" + encodeURIComponent(presetId),
+      "/api/compile/" + encodeURIComponent(engine.id) + "?preset=" + encodeURIComponent(presetId) + profileQs,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ preset: presetId }),
+        body: JSON.stringify({
+          preset: presetId,
+          rustProfile: engine.id === "rust" ? state.rustProfile : undefined,
+        }),
         signal,
       },
     );
@@ -1416,6 +1502,16 @@ async function runAll() {
 
 els.preset.addEventListener("change", () => runAll());
 els.rerunBtn.addEventListener("click", () => runAll());
+for (const btn of els.rustProfileBtns) {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.rustProfile;
+    if (!next || next === state.rustProfile) return;
+    state.rustProfile = next;
+    syncRustProfileUi();
+    runAll();
+  });
+}
+syncRustProfileUi();
 
 let resizeTimer = null;
 window.addEventListener("resize", () => {

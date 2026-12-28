@@ -10,6 +10,7 @@
   },
   "services": [
     { "binding": "RUST", "service": "typst-bench-rust" },
+    { "binding": "RUST_O3", "service": "typst-bench-rust-o3" },
     { "binding": "BLOOD", "service": "typst-bench-blood" },
     { "binding": "MBT_WASM_GC", "service": "typst-bench-mbt-wasm-gc" }
   ],

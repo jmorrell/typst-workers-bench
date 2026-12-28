@@ -9,6 +9,7 @@ export interface FetcherBinding {
 export interface ArenaEnv {
   ASSETS: FetcherBinding;
   RUST?: FetcherBinding;
+  RUST_O3?: FetcherBinding;
   BLOOD?: FetcherBinding;
   MBT_WASM_GC?: FetcherBinding;
 }
@@ -198,6 +199,7 @@ export default {
         engines: resolveEngines(env),
         presets: PRESETS.map(({ id, label, pages }) => ({ id, label, pages })),
         defaultPreset: PRESETS[0].id,
+        hasRustO3: Boolean(env.RUST_O3),
       });
       return new Response(html, {
         headers: {
@@ -251,20 +253,31 @@ export default {
       if (!meta) {
         return Response.json({ error: `unknown engine "${engineId}"` }, { status: 404 });
       }
-      const binding = env[meta.bindingKey];
+      let presetId = url.searchParams.get("preset") || PRESETS[0].id;
+      let rustProfile: "o3" | "oz" =
+        url.searchParams.get("rustProfile") === "oz" ? "oz" : "o3";
+      if (request.headers.get("content-type")?.includes("application/json")) {
+        const body = (await request.json().catch(() => null)) as {
+          preset?: unknown;
+          rustProfile?: unknown;
+        } | null;
+        if (body && typeof body.preset === "string" && body.preset.length > 0) {
+          presetId = body.preset;
+        }
+        if (body && (body.rustProfile === "oz" || body.rustProfile === "o3")) {
+          rustProfile = body.rustProfile;
+        }
+      }
+
+      const binding =
+        engineId === "rust" && rustProfile === "o3" && env.RUST_O3
+          ? env.RUST_O3
+          : env[meta.bindingKey];
       if (!binding) {
         return Response.json(
           { error: `engine "${engineId}" is not bound on Cloudflare edge` },
           { status: 503 },
         );
-      }
-
-      let presetId = url.searchParams.get("preset") || PRESETS[0].id;
-      if (request.headers.get("content-type")?.includes("application/json")) {
-        const body = (await request.json().catch(() => null)) as { preset?: unknown } | null;
-        if (body && typeof body.preset === "string" && body.preset.length > 0) {
-          presetId = body.preset;
-        }
       }
 
       const preset = PRESETS.find((p) => p.id === presetId);
