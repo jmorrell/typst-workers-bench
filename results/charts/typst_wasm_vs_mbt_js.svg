@@ -1,89 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="520" viewBox="0 0 1420 520">
-<rect width="1420" height="520" fill="#FFFFFF" rx="16"/>
-<text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="24" font-weight="800" fill="#0F172A">Wasm vs. JS/TS in Local workerd: 01 Magazine Essay (11 pages)</text>
-<text x="32" y="65" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="500" fill="#475569">Rust (1.100.1) · Blood (0.0.19) · MoonBit WasmGC vs. MoonBit JS/TS (0.1.20261207, same ef74eb87 code) · 4/4 byte-identical SVG · Lower is better</text>
-<rect x="32.0" y="84" width="13" height="13" rx="3.5" fill="#EA580C"/>
-<text x="51.0" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Rust WASM</text>
-<rect x="148.2" y="84" width="13" height="13" rx="3.5" fill="#DC2626"/>
-<text x="167.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">Blood WASM</text>
-<rect x="272.2" y="84" width="13" height="13" rx="3.5" fill="#7C3AED"/>
-<text x="291.2" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit WasmGC</text>
-<rect x="427.4" y="84" width="13" height="13" rx="3.5" fill="#0284C7"/>
-<text x="446.4" y="95" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B">MoonBit JS/TS</text>
-<rect x="32" y="114" width="666" height="380" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-<text x="52" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">PDF Compile Time (Local workerd, ms)</text>
-<text x="52" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Same MoonBit codebase: WasmGC is 4.0x faster cold &amp; 4.2x faster warm than JS</text>
-<line x1="164.0" y1="182" x2="164.0" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="164.0" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
-<line x1="255.6" y1="182" x2="255.6" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="255.6" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">300ms</text>
-<line x1="347.2" y1="182" x2="347.2" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="347.2" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">600ms</text>
-<line x1="438.8" y1="182" x2="438.8" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="438.8" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">900ms</text>
-<line x1="530.4" y1="182" x2="530.4" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="530.4" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1200ms</text>
-<line x1="622.0" y1="182" x2="622.0" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="622.0" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1500ms</text>
-<text x="152" y="242.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cold Compile</text>
-<text x="152" y="258.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">1st request</text>
-<rect x="164" y="194.0" width="142.9" height="21.8" rx="4" fill="#EA580C"/>
-<text x="313.9" y="209.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">468ms</text>
-<rect x="164" y="220.8" width="161.2" height="21.8" rx="4" fill="#DC2626"/>
-<text x="332.2" y="236.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">528ms</text>
-<rect x="164" y="247.5" width="96.2" height="21.8" rx="4" fill="#7C3AED"/>
-<text x="267.2" y="263.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">315ms</text>
-<rect x="164" y="274.2" width="381.7" height="21.8" rx="4" fill="#0284C7"/>
-<text x="552.7" y="289.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">1250ms</text>
-<line x1="48" y1="308.0" x2="682" y2="308.0" stroke="#E2E8F0" stroke-width="1"/>
-<text x="152" y="368.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Warm Compile</text>
-<text x="152" y="384.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Median of 3</text>
-<rect x="164" y="320.0" width="71.4" height="21.8" rx="4" fill="#EA580C"/>
-<text x="242.4" y="335.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">234ms</text>
-<rect x="164" y="346.8" width="75.1" height="21.8" rx="4" fill="#DC2626"/>
-<text x="246.1" y="362.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">246ms</text>
-<rect x="164" y="373.5" width="48.2" height="21.8" rx="4" fill="#7C3AED"/>
-<text x="219.2" y="389.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">158ms</text>
-<rect x="164" y="400.2" width="202.4" height="21.8" rx="4" fill="#0284C7"/>
-<text x="373.4" y="415.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">663ms</text>
-<text x="52" y="469" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#475569" font-weight="600">All 3 Wasm engines beat MoonBit JS warm by 2.7x–4.2x (SVG: WasmGC 159ms vs JS 651ms).</text>
-<text x="52" y="484" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Standalone workerd serve --experimental (unconstrained, caches evicted between runs).</text>
-<rect x="722" y="114" width="666" height="380" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
-<text x="742" y="144" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="700" fill="#0F172A">Whole-Process Peak Footprint (Local workerd, MiB)</text>
-<text x="742" y="163" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#64748B">Parsing MoonBit's 53.1M JS bundle uses 5.2x more cold-init RAM than WasmGC</text>
-<line x1="854.0" y1="182" x2="854.0" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="854.0" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0M</text>
-<line x1="945.6" y1="182" x2="945.6" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="945.6" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">175M</text>
-<line x1="1037.2" y1="182" x2="1037.2" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1037.2" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">350M</text>
-<line x1="1128.8" y1="182" x2="1128.8" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1128.8" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">525M</text>
-<line x1="1220.4" y1="182" x2="1220.4" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1220.4" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">700M</text>
-<line x1="1312.0" y1="182" x2="1312.0" y2="434" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
-<text x="1312.0" y="450" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">875M</text>
-<text x="842" y="242.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Cold Init</text>
-<text x="842" y="258.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">Module + 17 fonts</text>
-<rect x="854" y="194.0" width="110.5" height="21.8" rx="4" fill="#EA580C"/>
-<text x="971.5" y="209.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">211M</text>
-<rect x="854" y="220.8" width="67.2" height="21.8" rx="4" fill="#DC2626"/>
-<text x="928.2" y="236.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">128M</text>
-<rect x="854" y="247.5" width="62.9" height="21.8" rx="4" fill="#7C3AED"/>
-<text x="923.9" y="263.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">120M</text>
-<rect x="854" y="274.2" width="326.3" height="21.8" rx="4" fill="#0284C7"/>
-<text x="1187.3" y="289.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">623M</text>
-<line x1="738" y1="308.0" x2="1372" y2="308.0" stroke="#E2E8F0" stroke-width="1"/>
-<text x="842" y="368.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">01 Magazine</text>
-<text x="842" y="384.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#64748B">11p · PDF compile</text>
-<rect x="854" y="320.0" width="197.6" height="21.8" rx="4" fill="#EA580C"/>
-<text x="1058.6" y="335.7" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">378M</text>
-<rect x="854" y="346.8" width="303.6" height="21.8" rx="4" fill="#DC2626"/>
-<text x="1164.6" y="362.4" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">580M</text>
-<rect x="854" y="373.5" width="187.8" height="21.8" rx="4" fill="#7C3AED"/>
-<text x="1048.8" y="389.2" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="700" fill="#0F172A">359M</text>
-<rect x="854" y="400.2" width="422.6" height="21.8" rx="4" fill="#0284C7"/>
-<text x="1283.6" y="415.9" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.8" font-weight="500" fill="#475569">807M</text>
-<text x="742" y="469" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#475569" font-weight="600">01 Magazine peak: WasmGC 359M vs MoonBit JS 807M (2.3x lower).</text>
-<text x="742" y="484" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="10.5" fill="#64748B">Direct /usr/bin/time -l ri_phys_footprint · Upload size: WasmGC 7.9M (4.22M gz) vs JS 53.1M (7.58M gz).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340">
+<rect width="860" height="340" fill="#FFFFFF" rx="16"/>
+<text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="22" font-weight="800" fill="#0F172A">Local workerd Cold Compile: 01 Magazine Essay (11p)</text>
+<text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" fill="#64748B">Rust, Blood &amp; MoonBit Wasm vs. MoonBit compiled to JS/TS · PDF · Lower is faster</text>
+<rect x="32" y="82" width="796" height="234" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="182.0" y1="104" x2="182.0" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="182.0" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">0ms</text>
+<line x1="294.8" y1="104" x2="294.8" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="294.8" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">300ms</text>
+<line x1="407.6" y1="104" x2="407.6" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="407.6" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">600ms</text>
+<line x1="520.4" y1="104" x2="520.4" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="520.4" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">900ms</text>
+<line x1="633.2" y1="104" x2="633.2" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="633.2" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1200ms</text>
+<line x1="746.0" y1="104" x2="746.0" y2="262" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="746.0" y="279" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748B">1500ms</text>
+<text x="168" y="128.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" fill="#334155">Rust WASM</text>
+<rect x="182.0" y="111.8" width="176.0" height="24.0" rx="5" fill="#EA580C"/>
+<text x="367.0" y="128.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569">468ms</text>
+<text x="168" y="167.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" fill="#334155">Blood WASM</text>
+<rect x="182.0" y="151.2" width="198.5" height="24.0" rx="5" fill="#DC2626"/>
+<text x="389.5" y="167.8" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569">528ms</text>
+<text x="168" y="207.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="700" fill="#0F172A">MoonBit WasmGC</text>
+<rect x="182.0" y="190.8" width="118.4" height="24.0" rx="5" fill="#7C3AED"/>
+<text x="309.4" y="207.3" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0F172A">315ms</text>
+<text x="168" y="246.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" fill="#334155">MoonBit JS/TS</text>
+<rect x="182.0" y="230.2" width="470.0" height="24.0" rx="5" fill="#0284C7"/>
+<text x="661.0" y="246.8" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="500" fill="#475569">1250ms</text>
+<text x="52" y="304" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif" font-size="11" fill="#64748B">Same MoonBit codebase (ef74eb87): WasmGC is 4.0x faster cold than JS/TS · 4/4 byte-identical output.</text>
 </svg>
